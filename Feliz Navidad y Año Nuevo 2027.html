@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Navidad y Próspero Año Nuevo 2027!</title>
+    <style>
+        /* Variables de color y diseño festivo */
+        :root {
+            --bg-dark: #07121e;
+            --bg-card: rgba(15, 32, 48, 0.85);
+            --red: #d92534;
+            --red-glow: rgba(217, 37, 52, 0.5);
+            --emerald: #0f764a;
+            --emerald-light: #15a365;
+            --gold: #f5c451;
+            --gold-glow: rgba(245, 196, 81, 0.5);
+            --white: #f8fafc;
+            --muted: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background: radial-gradient(circle at top, #122a40 0%, var(--bg-dark) 75%);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        /* Canvas de Nieve y Fuegos Artificiales */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Guirnalda de luces navideñas superior */
+        .lights-string {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 36px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            z-index: 20;
+            pointer-events: none;
+            border-top: 2px solid #2c3e50;
+            overflow: hidden;
+        }
+
+        .bulb {
+            width: 14px;
+            height: 22px;
+            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+            margin-top: 4px;
+            position: relative;
+            animation: twinkle 1.8s infinite alternate ease-in-out;
+        }
+
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 3px;
+            width: 8px;
+            height: 6px;
+            background: #222;
+            border-radius: 2px;
+        }
+
+        .bulb.red { background: #ff3b47; box-shadow: 0 0 12px #ff3b47; animation-delay: 0s; }
+        .bulb.gold { background: #ffd154; box-shadow: 0 0 12px #ffd154; animation-delay: 0.4s; }
+        .bulb.green { background: #22e081; box-shadow: 0 0 12px #22e081; animation-delay: 0.8s; }
+        .bulb.blue { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: 1.2s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.45; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 64px 20px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* Cabecera y Hero */
+        header {
+            text-align: center;
+            padding: 36px 24px;
+            background: linear-gradient(145deg, rgba(217, 37, 52, 0.18), rgba(15, 118, 74, 0.18));
+            border: 1px solid rgba(245, 196, 81, 0.35);
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(245, 196, 81, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            background: linear-gradient(90deg, #fff, var(--gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 24px rgba(245, 196, 81, 0.25);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            max-width: 680px;
+            margin: 0 auto 28px;
+        }
+
+        /* Cuenta regresiva */
+        .countdown-title {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(64px, 110px));
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .time-box {
+            background: rgba(7, 18, 30, 0.75);
+            border: 1px solid rgba(245, 196, 81, 0.4);
+            border-radius: 16px;
+            padding: 14px 8px;
+            box-shadow: inset 0 0 12px rgba(245, 196, 81, 0.1);
+        }
+
+        .time-val {
+            font-size: clamp(1.6rem, 4vw, 2.3rem);
+            font-weight: 800;
+            color: var(--white);
+            display: block;
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 0.75rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* Botones festivos */
+        .btn {
+            cursor: pointer;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f5c451, #d99b1e);
+            color: #111827;
+            box-shadow: 0 6px 20px var(--gold-glow);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 196, 81, 0.75);
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, #e63946, #b91c1c);
+            box-shadow: 0 6px 18px var(--red-glow);
+        }
+
+        .btn-red:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(217, 37, 52, 0.7);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, var(--emerald-light), var(--emerald));
+            box-shadow: 0 6px 18px rgba(15, 118, 74, 0.45);
+        }
+
+        .btn-green:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(21, 163, 101, 0.65);
+        }
+
+        /* Tarjetas de sección */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 28px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.5rem, 3.5vw, 2rem);
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        /* Generador de deseos */
+        .wish-box {
+            background: rgba(7, 18, 30, 0.7);
+            border: 1px dashed var(--gold);
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 18px;
+            min-height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wish-text {
+            font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+            font-style: italic;
+            color: var(--white);
+            transition: opacity 0.3s ease;
+        }
+
+        /* Pestañas de juegos */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .tab-btn {
+            padding: 12px 22px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--red), #9b1c26);
+            border-color: var(--gold);
+            box-shadow: 0 6px 18px var(--red-glow);
+        }
+
+        .game-panel {
+            display: none;
+        }
+
+        .game-panel.active {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Barra de estado de los juegos */
+        .game-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: rgba(7, 18, 30, 0.75);
+            padding: 12px 18px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .stat span {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        /* Juego 1: Atrapa los Regalos */
+        .catch-board {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            background: radial-gradient(circle at center, #13314c 0%, #091826 100%);
+            border: 2px solid rgba(245, 196, 81, 0.45);
+            border-radius: 18px;
+            overflow: hidden;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .catch-item {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            font-size: 2.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+            animation: popIn 0.2s ease-out;
+            transition: transform 0.1s ease;
+        }
+
+        .catch-item:active {
+            transform: scale(0.85);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .catch-message {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(7, 18, 30, 0.8);
+            text-align: center;
+            padding: 20px;
+            gap: 12px;
+        }
+
+        /* Juego 2: Memoria Navideña */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1 / 1;
+            perspective: 800px;
+            cursor: pointer;
+        }
+
+        .memory-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .memory-card.flipped .memory-inner,
+        .memory-card.matched .memory-inner {
+            transform: rotateY(180deg);
+        }
+
+        .memory-front, .memory-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 14px;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .memory-front {
+            background: linear-gradient(135deg, var(--emerald), #0a5233);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .memory-back {
+            background: linear-gradient(135deg, #ffffff, #e2e8f0);
+            border: 2px solid var(--red);
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched .memory-back {
+            background: linear-gradient(135deg, #fef08a, #facc15);
+            border-color: var(--emerald);
+        }
+
+        .game-banner {
+            text-align: center;
+            margin-top: 14px;
+            font-weight: 700;
+            color: var(--gold);
+            min-height: 24px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            padding: 12px 0 24px;
+        }
+
+        @media (max-width: 520px) {
+            .countdown-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+            }
+            .card {
+                padding: 20px 14px;
+            }
+            .memory-grid {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas de fondo para nieve y fuegos artificiales -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Luces navideñas animadas -->
+    <div class="lights-string" id="lights-string" aria-hidden="true"></div>
+
+    <main class="container">
+        <!-- Cabecera y Cuenta Regresiva -->
+        <header>
+            <span class="badge">✨ Celebración de Fin de Año ✨</span>
+            <h1>¡Feliz Navidad y Próspero Año Nuevo 2027!</h1>
+            <p class="subtitle">
+                Que la magia de la Navidad ilumine tu hogar y que el 2027 llegue lleno de salud, alegría, paz y grandes momentos inolvidables.
+            </p>
+
+            <div class="countdown-title">⏳ Cuenta regresiva para el 2027</div>
+            <div class="countdown-grid" id="countdown">
+                <div class="time-box">
+                    <span class="time-val" id="days">00</span>
+                    <span class="time-label">Días</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-val" id="hours">00</span>
+                    <span class="time-label">Horas</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-val" id="minutes">00</span>
+                    <span class="time-label">Min</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-val" id="seconds">00</span>
+                    <span class="time-label">Seg</span>
+                </div>
+            </div>
+
+            <button class="btn btn-gold" id="fireworks-btn">
+                🎆 ¡Lanzar Fuegos Artificiales!
+            </button>
+        </header>
+
+        <!-- Generador de Deseos -->
+        <section class="card">
+            <div class="section-header">
+                <h2>🌟 Generador de Deseos y Propósitos 2027</h2>
+                <p>Pulsa el botón para recibir una frase inspiradora o propósito para el nuevo año.</p>
+            </div>
+            <div class="wish-box">
+                <p class="wish-text" id="wish-text">
+                    "Haz clic en el botón de abajo y descubre tu deseo especial para el 2027."
+                </p>
+            </div>
+            <div style="text-align: center;">
+                <button class="btn btn-green" id="wish-btn">
+                    ✨ Generar Nuevo Deseo
+                </button>
+            </div>
+        </section>
+
+        <!-- Juegos Simples Interactivos -->
+        <section class="card">
+            <div class="section-header">
+                <h2>🎮 Juegos Simples Interactivos</h2>
+                <p>Elige un mini-juego y diviértete celebrando las fiestas.</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="catch-game">🎁 Atrapa los Regalos</button>
+                <button class="tab-btn" data-tab="memory-game">🎄 Memoria Navideña</button>
+            </div>
+
+            <!-- Juego 1: Atrapa los Regalos -->
+            <div class="game-panel active" id="catch-game">
+                <div class="game-stats">
+                    <div class="stat">Puntos: <span id="catch-score">0</span></div>
+                    <div class="stat">Tiempo: <span id="catch-time">30</span>s</div>
+                    <button class="btn btn-red" id="catch-start-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+                        ▶️ Iniciar Juego
+                    </button>
+                </div>
+                <div class="catch-board" id="catch-board">
+                    <div class="catch-message" id="catch-overlay">
+                        <div style="font-size: 2.5rem;">🎁 vs 🪨</div>
+                        <p>¡Haz clic solo en los <strong>regalos (+10)</strong> antes de que desaparezcan!<br>Evita el <strong>carbón (-5)</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Juego 2: Memoria Navideña -->
+            <div class="game-panel" id="memory-game">
+                <div class="game-stats">
+                    <div class="stat">Movimientos: <span id="memory-moves">0</span></div>
+                    <div class="stat">Parejas: <span id="memory-pairs">0</span> / 6</div>
+                    <button class="btn btn-green" id="memory-reset-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+                        🔄 Reiniciar
+                    </button>
+                </div>
+                <div class="memory-grid" id="memory-grid"></div>
+                <div class="game-banner" id="memory-banner"></div>
+            </div>
+        </section>
+
+        <footer>
+            Hecho con cariño para celebrar Navidad y Año Nuevo 2027 ✨🥂
+        </footer>
+    </main>
+
+    <script>
+        /* =========================================================
+           1. LUCES NAVIDEÑAS DINÁMICAS
+        ========================================================= */
+        (function createLights() {
+            const container = document.getElementById('lights-string');
+            const colors = ['red', 'gold', 'green', 'blue'];
+            const count = Math.max(12, Math.floor(window.innerWidth / 55));
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = 'bulb ' + colors[i % colors.length];
+                container.appendChild(bulb);
+            }
+        })();
+
+        /* =========================================================
+           2. NIEVE + FUEGOS ARTIFICIALES EN CANVAS
+        ========================================================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let cw = canvas.width = window.innerWidth;
+        let ch = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            cw = canvas.width = window.innerWidth;
+            ch = canvas.height = window.innerHeight;
+        });
+
+        // Copos de nieve
+        const snowflakes = Array.from({ length: 85 }, () => ({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            r: Math.random() * 2.8 + 1.2,
+            speedY: Math.random() * 1.2 + 0.5,
+            speedX: Math.random() * 0.6 - 0.3,
+            opacity: Math.random() * 0.65 + 0.25
+        }));
+
+        // Partículas de fuegos artificiales
+        let fireworks = [];
+        const fwColors = ['#f5c451', '#ff4d5a', '#22e081', '#38bdf8', '#ffffff', '#fb923c'];
+
+        function launchFirework(x, y) {
+            const targetX = x !== undefined ? x : Math.random() * cw * 0.8 + cw * 0.1;
+            const targetY = y !== undefined ? y : Math.random() * ch * 0.45 + ch * 0.1;
+            const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+            const particlesCount = 48;
+            for (let i = 0; i < particlesCount; i++) {
+                const angle = (Math.PI * 2 * i) / particlesCount + (Math.random() * 0.2 - 0.1);
+                const speed = Math.random() * 4.5 + 1.5;
+                fireworks.push({
+                    x: targetX,
+                    y: targetY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.012,
+                    color,
+                    size: Math.random() * 2.5 + 1.5
+                });
+            }
+        }
+
+        document.getElementById('fireworks-btn').addEventListener('click', () => {
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => launchFirework(), i * 240);
+            }
+        });
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, cw, ch);
+
+            // Dibujar nieve
+            for (let flake of snowflakes) {
+                flake.y += flake.speedY;
+                flake.x += flake.speedX;
+                if (flake.y > ch) {
+                    flake.y = -5;
+                    flake.x = Math.random() * cw;
+                }
+                if (flake.x > cw) flake.x = 0;
+                if (flake.x < 0) flake.x = cw;
+
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                ctx.fill();
+            }
+
+            // Dibujar fuegos artificiales
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                const p = fireworks[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.045; // gravedad
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    fireworks.splice(i, 1);
+                    continue;
+                }
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.alpha;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        /* =========================================================
+           3. CUENTA REGRESIVA A AÑO NUEVO 2027
+        ========================================================= */
+        const newYearDate = new Date('2027-01-01T00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = newYearDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* =========================================================
+           4. GENERADOR DE DESEOS Y PROPÓSITOS
+        ========================================================= */
+        const wishes = [
+            "Que el 2027 te regale salud, serenidad y motivos diarios para sonreír.",
+            "Propósito 2027: Cuidar tu mente, disfrutar lo simple y abrazar más fuerte a quienes quieres.",
+            "Que tus sueños encuentren caminos claros y cada esfuerzo se convierta en un gran logro.",
+            "Que nunca te falten risas sinceras, buena compañía ni una taza caliente en las noches frías.",
+            "Este 2027 es un libro en blanco: escríbelo con valentía, gratitud y mucha alegría.",
+            "Que la paz de la Navidad permanezca en tu corazón durante los 365 días del nuevo año.",
+            "Propósito 2027: Aprender algo nuevo que te apasione y celebrar cada pequeño avance.",
+            "Que la prosperidad toque tu puerta y la abundancia de amor llene cada rincón de tu hogar."
+        ];
+        let lastWishIndex = -1;
+        const wishTextEl = document.getElementById('wish-text');
+
+        document.getElementById('wish-btn').addEventListener('click', () => {
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * wishes.length);
+            } while (idx === lastWishIndex && wishes.length > 1);
+            lastWishIndex = idx;
+            wishTextEl.style.opacity = 0;
+            setTimeout(() => {
+                wishTextEl.textContent = `"${wishes[idx]}"`;
+                wishTextEl.style.opacity = 1;
+            }, 180);
+        });
+
+        /* =========================================================
+           5. PESTAÑAS DE JUEGOS
+        ========================================================= */
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const gamePanels = document.querySelectorAll('.game-panel');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                gamePanels.forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        /* =========================================================
+           6. JUEGO 1: ATRAPA LOS REGALOS
+        ========================================================= */
+        const catchBoard = document.getElementById('catch-board');
+        const catchScoreEl = document.getElementById('catch-score');
+        const catchTimeEl = document.getElementById('catch-time');
+        const catchStartBtn = document.getElementById('catch-start-btn');
+        const catchOverlay = document.getElementById('catch-overlay');
+
+        let catchScore = 0;
+        let catchTimeLeft = 30;
+        let catchTimer = null;
+        let spawnTimer = null;
+        let isCatchPlaying = false;
+
+        function clearCatchItems() {
+            catchBoard.querySelectorAll('.catch-item').forEach(el => el.remove());
+        }
+
+        function spawnCatchItem() {
+            if (!isCatchPlaying) return;
+            const item = document.createElement('button');
+            const isGift = Math.random() < 0.72;
+            item.className = 'catch-item';
+            item.textContent = isGift ? '🎁' : '🪨';
+            item.title = isGift ? 'Regalo (+10)' : 'Carbón (-5)';
+
+            const maxX = Math.max(20, catchBoard.clientWidth - 70);
+            const maxY = Math.max(20, catchBoard.clientHeight - 70);
+            item.style.left = `${Math.random() * maxX + 6}px`;
+            item.style.top = `${Math.random() * maxY + 6}px`;
+
+            item.addEventListener('click', () => {
+                if (!isCatchPlaying) return;
+                catchScore += isGift ? 10 : -5;
+                if (catchScore < 0) catchScore = 0;
+                catchScoreEl.textContent = catchScore;
+                item.remove();
+            });
+
+            catchBoard.appendChild(item);
+
+            // Desaparece después de 1.15 segundos
+            setTimeout(() => {
+                if (item.parentNode) item.remove();
+            }, 1150);
+        }
+
+        function startCatchGame() {
+            clearInterval(catchTimer);
+            clearInterval(spawnTimer);
+            clearCatchItems();
+
+            catchScore = 0;
+            catchTimeLeft = 30;
+            isCatchPlaying = true;
+            catchScoreEl.textContent = '0';
+            catchTimeEl.textContent = '30';
+            catchOverlay.style.display = 'none';
+            catchStartBtn.textContent = '🔄 Reiniciar';
+
+            spawnCatchItem();
+            spawnTimer = setInterval(spawnCatchItem, 650);
+
+            catchTimer = setInterval(() => {
+                catchTimeLeft--;
+                catchTimeEl.textContent = catchTimeLeft;
+                if (catchTimeLeft <= 0) {
+                    isCatchPlaying = false;
+                    clearInterval(catchTimer);
+                    clearInterval(spawnTimer);
+                    clearCatchItems();
+                    catchOverlay.style.display = 'flex';
+                    catchOverlay.innerHTML = `
+                        <div style="font-size: 2.2rem;">🎉 ¡Tiempo terminado!</div>
+                        <p style="font-size: 1.2rem;">Tu puntuación final es: <strong style="color:#f5c451;">${catchScore} puntos</strong></p>
+                    `;
+                    launchFirework();
+                }
+            }, 1000);
+        }
+
+        catchStartBtn.addEventListener('click', startCatchGame);
+
+        /* =========================================================
+           7. JUEGO 2: MEMORIA NAVIDEÑA
+        ========================================================= */
+        const memoryGrid = document.getElementById('memory-grid');
+        const memoryMovesEl = document.getElementById('memory-moves');
+        const memoryPairsEl = document.getElementById('memory-pairs');
+        const memoryBanner = document.getElementById('memory-banner');
+        const memoryResetBtn = document.getElementById('memory-reset-btn');
+
+        const emojis = ['🎄', '⭐', '⛄', '🔔', '🎁', '🎅'];
+        let firstCard = null;
+        let secondCard = null;
+        let lockBoard = false;
+        let moves = 0;
+        let matchedPairs = 0;
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function initMemoryGame() {
+            memoryGrid.innerHTML = '';
+            firstCard = null;
+            secondCard = null;
+            lockBoard = false;
+            moves = 0;
+            matchedPairs = 0;
+            memoryMovesEl.textContent = '0';
+            memoryPairsEl.textContent = '0';
+            memoryBanner.textContent = '';
+
+            const deck = shuffle([...emojis, ...emojis]);
+            deck.forEach(emoji => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.emoji = emoji;
+                card.innerHTML = `
+                    <div class="memory-inner">
+                        <div class="memory-front">❄️</div>
+                        <div class="memory-back">${emoji}</div>
+                    </div>
+                `;
+                card.addEventListener('click', () => flipCard(card));
+                memoryGrid.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (lockBoard || card === firstCard || card.classList.contains('matched')) return;
+
+            card.classList.add('flipped');
+
+            if (!firstCard) {
+                firstCard = card;
+                return;
+            }
+
+            secondCard = card;
+            moves++;
+            memoryMovesEl.textContent = moves;
+            checkMatch();
+        }
+
+        function checkMatch() {
+            const isMatch = firstCard.dataset.emoji === secondCard.dataset.emoji;
+            if (isMatch) {
+                firstCard.classList.add('matched');
+                secondCard.classList.add('matched');
+                matchedPairs++;
+                memoryPairsEl.textContent = matchedPairs;
+                resetTurn();
+
+                if (matchedPairs === emojis.length) {
+                    memoryBanner.textContent = `🎉 ¡Felicidades! Completaste el juego en ${moves} movimientos.`;
+                    for (let i = 0; i < 3; i++) {
+                        setTimeout(() => launchFirework(), i * 220);
+                    }
+                }
+            } else {
+                lockBoard = true;
+                setTimeout(() => {
+                    firstCard.classList.remove('flipped');
+                    secondCard.classList.remove('flipped');
+                    resetTurn();
+                }, 750);
+            }
+        }
+
+        function resetTurn() {
+            [firstCard, secondCard] = [null, null];
+            lockBoard = false;
+        }
+
+        memoryResetBtn.addEventListener('click', initMemoryGame);
+
+        /* Inicio de animaciones y juegos */
+        window.onload = function () {
+            initMemoryGame();
+            animateCanvas();
+        };
+    </script>
+</body>
+</html>
