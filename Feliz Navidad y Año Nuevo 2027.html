@@ -1,1332 +1,921 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Feliz Navidad y Próspero Año Nuevo 2027!</title>
+    <title>¡Feliz Navidad y Próspero Año Nuevo 2027! — SYNERGIA S.A.</title>
     <style>
-        /* Variables de color y diseño festivo */
         :root {
             --bg-dark: #07121e;
-            --bg-card: rgba(15, 32, 48, 0.85);
+            --bg-card: rgba(15, 32, 48, 0.86);
             --red: #d92534;
-            --red-glow: rgba(217, 37, 52, 0.5);
+            --red-glow: rgba(217, 37, 52, 0.45);
             --emerald: #0f764a;
             --emerald-light: #15a365;
             --gold: #f5c451;
-            --gold-glow: rgba(245, 196, 81, 0.5);
+            --gold-glow: rgba(245, 196, 81, 0.45);
             --white: #f8fafc;
             --muted: #cbd5e1;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        .hidden { display: none !important; }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
             background: radial-gradient(circle at top, #122a40 0%, var(--bg-dark) 75%);
             color: var(--white);
             min-height: 100vh;
             overflow-x: hidden;
-            line-height: 1.5;
-            position: relative;
+            line-height: 1.55;
         }
 
-        /* Canvas de Nieve y Fuegos Artificiales */
         #bg-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
             z-index: 1;
         }
 
-        /* Guirnalda de luces navideñas superior */
         .lights-string {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 36px;
+            top: 0; left: 0;
+            width: 100%; height: 36px;
             display: flex;
             justify-content: space-around;
-            align-items: flex-start;
             z-index: 20;
             pointer-events: none;
             border-top: 2px solid #2c3e50;
-            overflow: hidden;
         }
 
         .bulb {
-            width: 14px;
-            height: 22px;
+            width: 14px; height: 22px;
             border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
             margin-top: 4px;
-            position: relative;
             animation: twinkle 1.8s infinite alternate ease-in-out;
         }
-
-        .bulb::before {
-            content: '';
-            position: absolute;
-            top: -5px;
-            left: 3px;
-            width: 8px;
-            height: 6px;
-            background: #222;
-            border-radius: 2px;
-        }
-
-        .bulb.red {
-            background: #ff3b47;
-            box-shadow: 0 0 12px #ff3b47;
-            animation-delay: 0s;
-        }
-
-        .bulb.gold {
-            background: #ffd154;
-            box-shadow: 0 0 12px #ffd154;
-            animation-delay: 0.4s;
-        }
-
-        .bulb.green {
-            background: #22e081;
-            box-shadow: 0 0 12px #22e081;
-            animation-delay: 0.8s;
-        }
-
-        .bulb.blue {
-            background: #38bdf8;
-            box-shadow: 0 0 12px #38bdf8;
-            animation-delay: 1.2s;
-        }
+        .bulb.red { background: #ff3b47; box-shadow: 0 0 12px #ff3b47; }
+        .bulb.gold { background: #ffd154; box-shadow: 0 0 12px #ffd154; animation-delay: .4s; }
+        .bulb.green { background: #22e081; box-shadow: 0 0 12px #22e081; animation-delay: .8s; }
+        .bulb.blue { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: 1.2s; }
 
         @keyframes twinkle {
-            0% {
-                opacity: 0.45;
-                transform: scale(0.95);
-            }
-
-            100% {
-                opacity: 1;
-                transform: scale(1.05);
-            }
+            0% { opacity: .45; transform: scale(.95); }
+            100% { opacity: 1; transform: scale(1.06); }
         }
 
-        /* Contenedor principal */
         .container {
             position: relative;
             z-index: 10;
             max-width: 1024px;
             margin: 0 auto;
-            padding: 64px 20px 60px;
+            padding: 64px 20px 56px;
             display: flex;
             flex-direction: column;
-            gap: 28px;
+            gap: 24px;
         }
 
-        /* Cabecera y Hero */
+        header, .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(245, 196, 81, 0.25);
+            border-radius: 24px;
+            padding: 28px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+        }
+
         header {
             text-align: center;
-            padding: 36px 24px;
-            background: linear-gradient(145deg, rgba(217, 37, 52, 0.18), rgba(15, 118, 74, 0.18));
-            border: 1px solid rgba(245, 196, 81, 0.35);
-            border-radius: 24px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+            background: linear-gradient(145deg, rgba(217, 37, 52, 0.2), rgba(15, 118, 74, 0.2));
         }
 
         .badge {
             display: inline-block;
             padding: 6px 16px;
             border-radius: 999px;
-            background: rgba(245, 196, 81, 0.15);
             border: 1px solid var(--gold);
             color: var(--gold);
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            margin-bottom: 14px;
+            font-size: .88rem;
+            font-weight: 700;
+            margin-bottom: 12px;
         }
 
         h1 {
-            font-size: clamp(2rem, 5vw, 3.3rem);
+            font-size: clamp(2rem, 5vw, 3.2rem);
             font-weight: 800;
-            line-height: 1.15;
             background: linear-gradient(90deg, #fff, var(--gold), #fff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 4px 24px rgba(245, 196, 81, 0.25);
             margin-bottom: 10px;
         }
 
-        .subtitle {
-            color: var(--muted);
-            font-size: clamp(1rem, 2.5vw, 1.2rem);
-            max-width: 680px;
-            margin: 0 auto 28px;
-        }
+        .subtitle { color: var(--muted); max-width: 700px; margin: 0 auto 22px; }
 
-        /* Cuenta regresiva */
-        .countdown-title {
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--gold);
-            margin-bottom: 12px;
-            font-weight: 700;
-        }
-
-        .countdown-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(64px, 110px));
-            gap: 12px;
-            justify-content: center;
-            margin-bottom: 24px;
-        }
-
-        .time-box {
-            background: rgba(7, 18, 30, 0.75);
-            border: 1px solid rgba(245, 196, 81, 0.4);
-            border-radius: 16px;
-            padding: 14px 8px;
-            box-shadow: inset 0 0 12px rgba(245, 196, 81, 0.1);
-        }
-
-        .time-val {
-            font-size: clamp(1.6rem, 4vw, 2.3rem);
-            font-weight: 800;
-            color: var(--white);
-            display: block;
-            line-height: 1;
-        }
-
-        .time-label {
-            font-size: 0.75rem;
-            color: var(--gold);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 6px;
-            display: block;
-        }
-
-        /* Botones festivos */
-        .btn {
-            cursor: pointer;
-            border: none;
-            border-radius: 999px;
-            padding: 12px 24px;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--white);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
-            user-select: none;
-        }
-
-        .btn:active {
-            transform: scale(0.95);
-        }
-
-        .btn-gold {
-            background: linear-gradient(135deg, #f5c451, #d99b1e);
-            color: #111827;
-            box-shadow: 0 6px 20px var(--gold-glow);
-        }
-
-        .btn-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(245, 196, 81, 0.75);
-        }
-
-        .btn-red {
-            background: linear-gradient(135deg, #e63946, #b91c1c);
-            box-shadow: 0 6px 18px var(--red-glow);
-        }
-
-        .btn-red:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(217, 37, 52, 0.7);
-        }
-
-        .btn-green {
-            background: linear-gradient(135deg, var(--emerald-light), var(--emerald));
-            box-shadow: 0 6px 18px rgba(15, 118, 74, 0.45);
-        }
-
-        .btn-green:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(21, 163, 101, 0.65);
-        }
-
-        /* Tarjetas de sección */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 24px;
-            padding: 28px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .section-header h2 {
-            font-size: clamp(1.5rem, 3.5vw, 2rem);
-            color: var(--gold);
-            margin-bottom: 6px;
-        }
-
-        .section-header p {
-            color: var(--muted);
-            font-size: 0.98rem;
-        }
-
-        /* Generador de deseos */
-        .wish-box {
-            background: rgba(7, 18, 30, 0.7);
-            border: 1px dashed var(--gold);
-            border-radius: 18px;
-            padding: 24px;
-            text-align: center;
-            margin-bottom: 18px;
-            min-height: 92px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .wish-text {
-            font-size: clamp(1.05rem, 2.6vw, 1.3rem);
-            font-style: italic;
-            color: var(--white);
-            transition: opacity 0.3s ease;
-        }
-
-        /* Pestañas de juegos */
-        .tabs {
+        .personalize-bar {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
             justify-content: center;
             margin-bottom: 22px;
         }
 
-        .tab-btn {
-            padding: 12px 22px;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: var(--white);
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(135deg, var(--red), #9b1c26);
-            border-color: var(--gold);
-            box-shadow: 0 6px 18px var(--red-glow);
-        }
-
-        .game-panel {
-            display: none;
-        }
-
-        .game-panel.active {
-            display: block;
-            animation: fadeIn 0.35s ease;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Barra de estado de los juegos */
-        .game-stats {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
+        .personalize-bar input {
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 196, 81, 0.45);
             background: rgba(7, 18, 30, 0.75);
-            padding: 12px 18px;
-            border-radius: 14px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            min-width: 240px;
         }
 
-        .stat {
-            font-size: 1.05rem;
-            font-weight: 700;
-        }
-
-        .stat span {
-            color: var(--gold);
-            font-size: 1.2rem;
-        }
-
-        /* Juego 1: Atrapa los Regalos */
-        .catch-board {
-            position: relative;
-            width: 100%;
-            height: 320px;
-            background: radial-gradient(circle at center, #13314c 0%, #091826 100%);
-            border: 2px solid rgba(245, 196, 81, 0.45);
-            border-radius: 18px;
-            overflow: hidden;
-            user-select: none;
-            touch-action: manipulation;
-        }
-
-        .catch-item {
-            position: absolute;
-            width: 58px;
-            height: 58px;
-            font-size: 2.3rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.08);
-            border: 2px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-            animation: popIn 0.2s ease-out;
-            transition: transform 0.1s ease;
-        }
-
-        .catch-item:active {
-            transform: scale(0.85);
-        }
-
-        @keyframes popIn {
-            0% {
-                transform: scale(0);
-                opacity: 0;
-            }
-
-            80% {
-                transform: scale(1.15);
-                opacity: 1;
-            }
-
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        .catch-message {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: rgba(7, 18, 30, 0.8);
-            text-align: center;
-            padding: 20px;
-            gap: 12px;
-        }
-
-        /* Juego 2: Memoria Navideña */
-        .memory-grid {
+        .countdown-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(68px, 110px));
             gap: 12px;
-            max-width: 480px;
-            margin: 0 auto;
-        }
-
-        .memory-card {
-            aspect-ratio: 1 / 1;
-            perspective: 800px;
-            cursor: pointer;
-        }
-
-        .memory-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-            transform-style: preserve-3d;
-        }
-
-        .memory-card.flipped .memory-inner,
-        .memory-card.matched .memory-inner {
-            transform: rotateY(180deg);
-        }
-
-        .memory-front,
-        .memory-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 14px;
-            backface-visibility: hidden;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: clamp(1.8rem, 5vw, 2.5rem);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+            margin: 12px auto 22px;
         }
 
-        .memory-front {
-            background: linear-gradient(135deg, var(--emerald), #0a5233);
-            border: 2px solid var(--gold);
-            color: var(--gold);
+        .time-box {
+            background: rgba(7, 18, 30, 0.8);
+            border: 1px solid rgba(245, 196, 81, 0.4);
+            border-radius: 16px;
+            padding: 12px 8px;
         }
+        .time-val { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; display: block; }
+        .time-label { font-size: .75rem; color: var(--gold); text-transform: uppercase; }
 
-        .memory-back {
-            background: linear-gradient(135deg, #ffffff, #e2e8f0);
-            border: 2px solid var(--red);
-            transform: rotateY(180deg);
+        .actions-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+        .btn {
+            cursor: pointer; border: none; border-radius: 999px;
+            padding: 11px 20px; font-weight: 700; color: var(--white);
+            display: inline-flex; align-items: center; gap: 8px;
+            transition: transform .15s ease, box-shadow .2s ease;
         }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-gold { background: linear-gradient(135deg, #f5c451, #d99b1e); color: #111827; box-shadow: 0 6px 18px var(--gold-glow); }
+        .btn-red { background: linear-gradient(135deg, #e63946, #b91c1c); box-shadow: 0 6px 18px var(--red-glow); }
+        .btn-green { background: linear-gradient(135deg, var(--emerald-light), var(--emerald)); }
+        .btn-ghost { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
 
-        .memory-card.matched .memory-back {
-            background: linear-gradient(135deg, #fef08a, #facc15);
-            border-color: var(--emerald);
-        }
+        .section-header { text-align: center; margin-bottom: 18px; }
+        .section-header h2 { color: var(--gold); font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 8px; }
+        .message-copy p { color: var(--muted); margin-bottom: 12px; text-align: left; }
 
-        .game-banner {
+        .wish-box {
+            background: rgba(7, 18, 30, 0.72);
+            border: 1px dashed var(--gold);
+            border-radius: 18px;
+            padding: 22px;
             text-align: center;
-            margin-top: 14px;
-            font-weight: 700;
-            color: var(--gold);
-            min-height: 24px;
+            margin-bottom: 16px;
+            font-style: italic;
+            font-size: 1.15rem;
         }
 
-        footer {
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.9rem;
-            padding: 12px 0 24px;
+        .tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+        .tab-btn {
+            padding: 10px 16px; border-radius: 12px; cursor: pointer;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+            color: var(--white); font-weight: 700;
+        }
+        .tab-btn.active { background: linear-gradient(135deg, var(--red), #9b1c26); border-color: var(--gold); }
+
+        .game-panel { display: none; }
+        .game-panel.active { display: block; }
+
+        .game-stats {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+            background: rgba(7, 18, 30, 0.75); padding: 12px 18px; border-radius: 14px; margin-bottom: 16px;
+        }
+        .stat span { color: var(--gold); font-weight: 800; }
+
+        /* Atrapa regalos */
+        .catch-board {
+            position: relative; width: 100%; height: 320px;
+            background: radial-gradient(circle at center, #13314c 0%, #091826 100%);
+            border: 2px solid rgba(245, 196, 81, 0.45); border-radius: 18px; overflow: hidden;
+        }
+        .catch-item {
+            position: absolute; width: 56px; height: 56px; font-size: 2.2rem;
+            border-radius: 50%; border: 2px solid rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.09); cursor: pointer;
+        }
+        .catch-message {
+            position: absolute; inset: 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 10px;
+            background: rgba(7, 18, 30, 0.82); text-align: center; padding: 20px;
         }
 
-        @media (max-width: 520px) {
-            .countdown-grid {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 8px;
-            }
-
-            .card {
-                padding: 20px 14px;
-            }
-
-            .memory-grid {
-                gap: 8px;
-            }
+        /* Memoria */
+        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 480px; margin: 0 auto; }
+        .memory-card { aspect-ratio: 1 / 1; perspective: 800px; cursor: pointer; }
+        .memory-inner { position: relative; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
+        .memory-card.flipped .memory-inner, .memory-card.matched .memory-inner { transform: rotateY(180deg); }
+        .memory-front, .memory-back {
+            position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden;
+            display: flex; align-items: center; justify-content: center; font-size: 2.2rem;
         }
+        .memory-front { background: linear-gradient(135deg, var(--emerald), #0a5233); border: 2px solid var(--gold); }
+        .memory-back { background: #fff; color: #0f172a; border: 2px solid var(--red); transform: rotateY(180deg); }
+        .memory-card.matched .memory-back { background: #fef08a; border-color: var(--emerald); }
+
+        /* Trivia */
+        .trivia-question { font-size: 1.2rem; margin-bottom: 14px; }
+        .trivia-options { display: grid; gap: 10px; }
+        .trivia-opt {
+            text-align: left; padding: 12px 16px; border-radius: 12px;
+            background: rgba(15, 23, 42, 0.9); border: 1px solid #475569; color: var(--white); cursor: pointer;
+        }
+        .trivia-opt.ok { background: #15803d; border-color: #4ade80; font-weight: 700; }
+        .trivia-opt.bad { background: #991b1b; border-color: #f87171; font-weight: 700; }
+        .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: rgba(245,196,81,0.12); border: 1px solid var(--gold); }
+
+        /* Ahorcado */
+        .hangman-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center; }
+        .snowman-box { background: rgba(7,18,30,.75); border-radius: 18px; padding: 16px; text-align: center; }
+        .hm-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0; font-size: 1.8rem; font-weight: 800; }
+        .hm-slot { width: 34px; border-bottom: 3px solid var(--gold); text-align: center; min-height: 40px; }
+        .hm-keyboard { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 16px; }
+        .hm-key { width: 38px; height: 40px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #fff; font-weight: 700; cursor: pointer; }
+        .hm-key.ok { background: #15803d; }
+        .hm-key.bad { background: #7f1d1d; opacity: .55; }
+
+        /* Tres en raya */
+        .ttt-score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 360px; margin: 0 auto 14px; text-align: center; }
+        .ttt-score > div { background: rgba(7,18,30,.8); padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); }
+        .ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 320px; margin: 0 auto 16px; }
+        .ttt-cell { height: 92px; border-radius: 16px; border: 2px solid rgba(245,196,81,.35); background: rgba(7,18,30,.85); font-size: 2.6rem; cursor: pointer; }
+        .ttt-cell.win { background: rgba(21,163,101,.35); border-color: #4ade80; }
+
+        /* Sopa de letras */
+        .ws-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: start; }
+        @media (max-width: 780px) { .ws-layout { grid-template-columns: 1fr; } }
+        .ws-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .ws-list li { padding: 8px 12px; border-radius: 10px; background: rgba(7,18,30,.75); font-weight: 700; }
+        .ws-list li.found { color: #86efac; text-decoration: line-through; border: 1px solid #4ade80; }
+        .ws-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; max-width: 440px; margin: 0 auto; touch-action: none; }
+        .ws-cell { aspect-ratio: 1/1; border-radius: 8px; background: #1e293b; border: 1px solid #475569; display: flex; align-items: center; justify-content: center; font-weight: 800; cursor: pointer; user-select: none; }
+        .ws-cell.selected { background: #d97706; color: #0f172a; }
+        .ws-cell.found { background: #15803d; border-color: #4ade80; }
+
+        .game-banner { text-align: center; margin-top: 12px; font-weight: 700; color: var(--gold); }
+        footer { text-align: center; color: var(--muted); font-size: .92rem; padding: 12px 0 24px; }
     </style>
 </head>
-
 <body>
-
-    <!-- Canvas de fondo para nieve y fuegos artificiales -->
     <canvas id="bg-canvas"></canvas>
-
-    <!-- Luces navideñas animadas -->
     <div class="lights-string" id="lights-string" aria-hidden="true"></div>
 
     <main class="container">
-        <!-- Cabecera y Cuenta Regresiva -->
         <header>
-            <span class="badge">✨ Celebración de Fin de Año ✨</span>
-            <h1>¡Feliz Navidad y Próspero Año Nuevo 2027!</h1>
-            <p class="subtitle">
-                Que la magia de la Navidad ilumine tu hogar y que el 2027 llegue lleno de salud, alegría, paz y grandes
-                momentos inolvidables.
-            </p>
+            <span class="badge">✨ Celebración de Fin de Año — SYNERGIA S.A. ✨</span>
+            <h1 id="hero-title">¡Feliz Navidad y Próspero Año Nuevo 2027!</h1>
+            <p class="subtitle">Que la magia de la Navidad ilumine tu hogar y que el 2027 llegue lleno de salud, alegría, paz y grandes momentos.</p>
 
-            <div class="countdown-title">⏳ Cuenta regresiva para el 2027</div>
-            <div class="countdown-grid" id="countdown">
-                <div class="time-box">
-                    <span class="time-val" id="days">00</span>
-                    <span class="time-label">Días</span>
-                </div>
-                <div class="time-box">
-                    <span class="time-val" id="hours">00</span>
-                    <span class="time-label">Horas</span>
-                </div>
-                <div class="time-box">
-                    <span class="time-val" id="minutes">00</span>
-                    <span class="time-label">Min</span>
-                </div>
-                <div class="time-box">
-                    <span class="time-val" id="seconds">00</span>
-                    <span class="time-label">Seg</span>
-                </div>
+            <div class="personalize-bar">
+                <input type="text" id="recipient-input" placeholder="Dedicatoria opcional (ej. Equipo de Ventas)" maxlength="50">
+                <button class="btn btn-ghost" id="copy-greeting-btn" type="button">📋 Copiar Saludo</button>
             </div>
 
-            <button class="btn btn-gold" id="fireworks-btn">
-                🎆 ¡Lanzar Fuegos Artificiales!
-            </button>
+            <div class="countdown-grid">
+                <div class="time-box"><span class="time-val" id="days">00</span><span class="time-label">Días</span></div>
+                <div class="time-box"><span class="time-val" id="hours">00</span><span class="time-label">Horas</span></div>
+                <div class="time-box"><span class="time-val" id="minutes">00</span><span class="time-label">Min</span></div>
+                <div class="time-box"><span class="time-val" id="seconds">00</span><span class="time-label">Seg</span></div>
+            </div>
+
+            <div class="actions-row">
+                <button class="btn btn-gold" id="fireworks-btn" type="button">🎆 Fuegos Artificiales</button>
+                <button class="btn btn-ghost" id="sound-btn" type="button" aria-pressed="true">🔊 Sonido: ON</button>
+            </div>
         </header>
-        <!--Feliz navidad-->
-        <section class="card">
-            <div class="section-header">
-                <h2>🌟 NAVIDAD: EL VALOR DE ESTAR JUNTOS</h2>
-                <p>La Navidad es mucho más que una celebración; es una oportunidad para detenernos por un momento, mirar
-                    el camino recorrido y recordar aquello que verdaderamente da sentido a nuestras vidas: la familia,
-                    el amor, la unión y las personas que nos acompañan en cada etapa de nuestro camino. <br><br>
 
-                    Es tiempo de reencontrarnos, de compartir una mesa, de disfrutar de un abrazo sincero y de crear
-                    recuerdos que permanezcan en nuestros corazones. Es también una ocasión para agradecer por las
-                    experiencias vividas, por los desafíos superados y por cada oportunidad que nos permitió aprender,
-                    crecer y seguir adelante. <br><br>
-
-                    En estas fechas tan especiales, queremos recordar que detrás de cada proyecto, cada esfuerzo y cada
-                    logro existen personas con sueños, familias que inspiran y seres queridos que nos brindan fortaleza
-                    para continuar. <br><br>
-
-                    A todos quienes forman parte de nuestra historia, gracias por su confianza, por su compromiso y por
-                    permitirnos compartir un año más de crecimiento y experiencias. <br><br>
-
-                    Deseamos que esta Navidad llegue a cada hogar con paz, alegría y esperanza; que no falten los
-                    motivos para sonreír, que los abrazos sean sinceros y que el amor de la familia sea siempre el
-                    regalo más valioso.</p>
-            </div>
-
+        <section class="card message-copy">
+            <div class="section-header"><h2>🌟 NAVIDAD: EL VALOR DE ESTAR JUNTOS</h2></div>
+            <p>La Navidad es mucho más que una celebración; es una oportunidad para detenernos, mirar el camino recorrido y recordar aquello que verdaderamente da sentido a nuestras vidas: la familia, el amor y la unión.</p>
+            <p>A todos quienes forman parte de nuestra historia, gracias por su confianza y compromiso. Deseamos que esta Navidad llegue a cada hogar con paz, alegría y esperanza.</p>
         </section>
 
-        <!-- Generador de Deseos -->
         <section class="card">
             <div class="section-header">
                 <h2>🌟 Generador de Deseos y Propósitos 2027</h2>
-                <p>Pulsa el botón para recibir una frase inspiradora o propósito para el nuevo año.</p>
+                <p>Descubre una frase inspiradora para el nuevo año.</p>
             </div>
-            <div class="wish-box">
-                <p class="wish-text" id="wish-text">
-                    "Haz clic en el botón de abajo y descubre tu deseo especial para el 2027."
-                </p>
-            </div>
-            <div style="text-align: center;">
-                <button class="btn btn-green" id="wish-btn">
-                    ✨ Generar Nuevo Deseo
-                </button>
+            <div class="wish-box" id="wish-text">"Haz clic en el botón de abajo y descubre tu deseo especial para el 2027."</div>
+            <div class="actions-row">
+                <button class="btn btn-green" id="wish-btn" type="button">✨ Generar Nuevo Deseo</button>
+                <button class="btn btn-ghost" id="copy-wish-btn" type="button">📋 Copiar Deseo</button>
             </div>
         </section>
-        <!--Feliz navidad-->
-        <section class="card">
-            <div class="section-header">
-                <h2>🌟 UN NUEVO AÑO, NUEVOS SUEÑOS Y OPORTUNIDADES</h2>
-                <p>Cada Año Nuevo representa una nueva oportunidad para comenzar, para transformar los aprendizajes en
-                    fortalezas y para mirar hacia adelante con ilusión y determinación.<br><br>
 
-                    Es el momento de renovar nuestros sueños, establecer nuevos propósitos y continuar construyendo
-                    aquello en lo que creemos. Que cada desafío se convierta en una oportunidad, cada esfuerzo nos
-                    acerque a nuestras metas y cada paso esté acompañado de confianza, perseverancia y esperanza.<br><br>
-
-                    En SYNERGIA creemos que el verdadero crecimiento no se mide únicamente por los objetivos alcanzados,
-                    sino también por las relaciones que construimos, la confianza que cultivamos y el impacto positivo
-                    que dejamos en las personas que nos rodean.<br><br>
-
-                    Por ello, renovamos nuestro compromiso de seguir trabajando con responsabilidad, innovación y
-                    dedicación, valorando a cada persona que forma parte de nuestro camino: accionistas, clientes,
-                    proveedores, colaboradores y aliados estratégicos.<br><br>
-
-                    A ustedes y a sus familias les deseamos un año lleno de salud, bienestar, prosperidad y nuevas
-                    oportunidades. Que nunca falten los sueños por cumplir, los proyectos por realizar y las personas
-                    con quienes compartir cada alegría.<br><br>
-
-                    Que la luz de la Navidad permanezca en sus hogares durante todo el año y que el nuevo año nos regale
-                    nuevas razones para crecer, agradecer y seguir construyendo juntos.<br><br></p>
-                <h3>CON LOS MEJORES DESEOS,</h3>
-                <h2>¡FELIZ NAVIDAD Y PRÓSPERO AÑO NUEVO!</h2>
-                <h4>SYNERGIA S.A.</h4>
-            </div>
-
+        <section class="card message-copy">
+            <div class="section-header"><h2>🌟 UN NUEVO AÑO, NUEVOS SUEÑOS Y OPORTUNIDADES</h2></div>
+            <p>En <strong>SYNERGIA S.A.</strong> renovamos nuestro compromiso de seguir trabajando con responsabilidad, innovación y cercanía junto a accionistas, clientes, proveedores y colaboradores.</p>
+            <p style="text-align:center; color:var(--gold); font-weight:800; margin-top:14px;">¡FELIZ NAVIDAD Y PRÓSPERO AÑO NUEVO 2027! — SYNERGIA S.A.</p>
         </section>
 
-        <!-- Juegos Simples Interactivos -->
         <section class="card">
             <div class="section-header">
-                <h2>🎮 Juegos Simples Interactivos</h2>
-                <p>Elige un mini-juego y diviértete celebrando las fiestas.</p>
+                <h2>🎮 Juegos Interactivos</h2>
+                <p>Elige un mini-juego y celebra las fiestas.</p>
             </div>
 
-            <div class="tabs">
-                <button class="tab-btn active" data-tab="catch-game">🎁 Atrapa los Regalos</button>
-                <button class="tab-btn" data-tab="memory-game">🎄 Memoria Navideña</button>
-                <button onclick="openGame('trivia')" id="tab-trivia"
-                    class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-red-700 text-white border border-yellow-400 shadow-lg">
-                    ❓ Trivia Navideña
-                </button>
-                <button onclick="openGame('hangman')" id="tab-hangman"
-                    class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-200 border border-slate-600 hover:border-yellow-400/60">
-                    ⛄ Ahorcado Festivo
-                </button>
-                <button onclick="openGame('tictactoe')" id="tab-tictactoe"
-                    class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-200 border border-slate-600 hover:border-yellow-400/60">
-                    🎅 Tres en Raya
-                </button>
-                <button onclick="openGame('wordsearch')" id="tab-wordsearch"
-                    class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-200 border border-slate-600 hover:border-yellow-400/60">
-                    🔎 Sopa de Letras
-                </button>
-
+            <div class="tabs" role="tablist">
+                <button class="tab-btn active" data-tab="catch-game" type="button">🎁 Atrapa los Regalos</button>
+                <button class="tab-btn" data-tab="memory-game" type="button">🎄 Memoria</button>
+                <button class="tab-btn" data-tab="trivia" type="button">❓ Trivia</button>
+                <button class="tab-btn" data-tab="hangman" type="button">⛄ Ahorcado</button>
+                <button class="tab-btn" data-tab="tictactoe" type="button">🎅 Tres en Raya</button>
+                <button class="tab-btn" data-tab="wordsearch" type="button">🔎 Sopa de Letras</button>
             </div>
 
-            <!-- Juego 1: Atrapa los Regalos -->
+            <!-- 1. Atrapa regalos -->
             <div class="game-panel active" id="catch-game">
                 <div class="game-stats">
-                    <div class="stat">Puntos: <span id="catch-score">0</span></div>
-                    <div class="stat">Tiempo: <span id="catch-time">30</span>s</div>
-                    <button class="btn btn-red" id="catch-start-btn" style="padding: 8px 18px; font-size: 0.9rem;">
-                        ▶️ Iniciar Juego
-                    </button>
+                    <div>Puntos: <span id="catch-score">0</span></div>
+                    <div>Tiempo: <span id="catch-time">30</span>s</div>
+                    <button class="btn btn-red" id="catch-start-btn" type="button">▶️ Iniciar</button>
                 </div>
                 <div class="catch-board" id="catch-board">
                     <div class="catch-message" id="catch-overlay">
-                        <div style="font-size: 2.5rem;">🎁 vs 🪨</div>
-                        <p>¡Haz clic solo en los <strong>regalos (+10)</strong> antes de que desaparezcan!<br>Evita el
-                            <strong>carbón (-5)</strong>.</p>
+                        <div style="font-size:2.3rem;">🎁 vs 🪨</div>
+                        <p>Atrapa regalos (+10) y evita el carbón (-5).</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Juego 2: Memoria Navideña -->
+            <!-- 2. Memoria -->
             <div class="game-panel" id="memory-game">
                 <div class="game-stats">
-                    <div class="stat">Movimientos: <span id="memory-moves">0</span></div>
-                    <div class="stat">Parejas: <span id="memory-pairs">0</span> / 6</div>
-                    <button class="btn btn-green" id="memory-reset-btn" style="padding: 8px 18px; font-size: 0.9rem;">
-                        🔄 Reiniciar
-                    </button>
+                    <div>Movimientos: <span id="memory-moves">0</span></div>
+                    <div>Parejas: <span id="memory-pairs">0</span> / 6</div>
+                    <button class="btn btn-green" id="memory-reset-btn" type="button">🔄 Reiniciar</button>
                 </div>
                 <div class="memory-grid" id="memory-grid"></div>
                 <div class="game-banner" id="memory-banner"></div>
             </div>
 
+            <!-- 3. Trivia -->
+            <div class="game-panel" id="trivia">
+                <div class="game-stats">
+                    <div>Pregunta: <span id="trivia-counter">1 / 10</span></div>
+                    <div>Puntos: <span id="trivia-score">0</span></div>
+                    <button class="btn btn-green" id="trivia-reset-btn" type="button">🔄 Reiniciar</button>
+                </div>
+                <div id="trivia-play-area">
+                    <h3 class="trivia-question" id="trivia-question"></h3>
+                    <div class="trivia-options" id="trivia-options"></div>
+                    <div class="feedback hidden" id="trivia-feedback"></div>
+                    <div class="actions-row" style="margin-top:14px;">
+                        <button class="btn btn-green hidden" id="trivia-next-btn" type="button">Siguiente ➡️</button>
+                    </div>
+                </div>
+                <div class="hidden" id="trivia-end-area" style="text-align:center;">
+                    <div style="font-size:3.5rem;">🏆</div>
+                    <p id="trivia-final-msg" class="game-banner"></p>
+                </div>
+            </div>
 
+            <!-- 4. Ahorcado -->
+            <div class="game-panel" id="hangman">
+                <div class="game-stats">
+                    <div>Errores: <span id="hm-errors">0</span> / 6</div>
+                    <div id="hm-hint" style="color:var(--gold); font-weight:700;"></div>
+                    <button class="btn btn-gold" id="hm-reset-btn" type="button">🔄 Nueva Palabra</button>
+                </div>
+                <div class="hangman-layout">
+                    <div class="snowman-box">
+                        <svg viewBox="0 0 220 220" width="200" height="200">
+                            <ellipse cx="110" cy="200" rx="85" ry="12" fill="#e2e8f0" opacity=".3"/>
+                            <circle id="sm-part-1" cx="110" cy="158" r="38" fill="#f8fafc" style="display:none"/>
+                            <circle id="sm-part-2" cx="110" cy="105" r="28" fill="#f8fafc" style="display:none"/>
+                            <circle id="sm-part-3" cx="110" cy="64" r="20" fill="#f8fafc" style="display:none"/>
+                            <g id="sm-part-4" style="display:none">
+                                <circle cx="103" cy="60" r="2.5" fill="#0f172a"/><circle cx="117" cy="60" r="2.5" fill="#0f172a"/>
+                                <polygon points="110,64 128,68 110,70" fill="#f97316"/>
+                            </g>
+                            <g id="sm-part-5" style="display:none">
+                                <line x1="82" y1="100" x2="45" y2="80" stroke="#78350f" stroke-width="4"/>
+                                <line x1="138" y1="100" x2="175" y2="80" stroke="#78350f" stroke-width="4"/>
+                            </g>
+                            <g id="sm-part-6" style="display:none">
+                                <rect x="86" y="42" width="48" height="6" fill="#0f172a"/>
+                                <rect x="95" y="18" width="30" height="26" fill="#0f172a"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div style="text-align:center;">
+                        <div class="hm-word" id="hm-word"></div>
+                        <div class="feedback hidden" id="hm-status"></div>
+                    </div>
+                </div>
+                <div class="hm-keyboard" id="hm-keyboard"></div>
+            </div>
+
+            <!-- 5. Tres en raya -->
+            <div class="game-panel" id="tictactoe">
+                <div class="actions-row" style="margin-bottom:12px;">
+                    <button class="btn btn-red" id="ttt-mode-ai" type="button">🤖 Vs. IA</button>
+                    <button class="btn btn-ghost" id="ttt-mode-pvp" type="button">👥 2 Jugadores</button>
+                    <button class="btn btn-gold" id="ttt-reset-btn" type="button">🔄 Reiniciar</button>
+                </div>
+                <div class="ttt-score">
+                    <div>🎅 <strong id="ttt-score-x">0</strong></div>
+                    <div>Empates <strong id="ttt-score-draw">0</strong></div>
+                    <div>🎄 <strong id="ttt-score-o">0</strong></div>
+                </div>
+                <div class="game-banner" id="ttt-status">Turno de: 🎅</div>
+                <div class="ttt-board" id="ttt-board"></div>
+            </div>
+
+            <!-- 6. Sopa de letras -->
+            <div class="game-panel" id="wordsearch">
+                <div class="game-stats">
+                    <div>Encontradas: <span id="ws-found-count">0</span> / 6</div>
+                    <button class="btn btn-gold" id="ws-reset-btn" type="button">🔄 Nueva Sopa</button>
+                </div>
+                <div class="ws-layout">
+                    <ul class="ws-list" id="ws-word-list"></ul>
+                    <div>
+                        <div class="ws-grid" id="ws-grid"></div>
+                        <div class="game-banner hidden" id="ws-win">🎉 ¡Encontraste todas las palabras!</div>
+                    </div>
+                </div>
+            </div>
         </section>
-        
-        <!-- Área Principal de Juegos -->
-        <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8">
 
-            <!-- ===================================================
-                 JUEGO 1: TRIVIA NAVIDEÑA Y DE AÑO NUEVO (10 PREGUNTAS)
-            ==================================================== -->
-            <section id="panel-trivia" class="game-panel active">
-                <div class="glass-card rounded-3xl p-6 sm:p-8">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-yellow-500/20">
-                        <div>
-                            <h2 class="font-festive text-3xl sm:text-4xl text-yellow-300 font-bold">Trivia Navideña y Año Nuevo</h2>
-                            <p class="text-xs sm:text-sm text-slate-300">10 preguntas rápidas de cultura festiva</p>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span id="trivia-counter" class="px-3 py-1 rounded-full bg-yellow-500/15 border border-yellow-400/40 text-yellow-300 text-xs sm:text-sm font-semibold">
-                                1 / 10
-                            </span>
-                            <span class="px-3 py-1 rounded-full bg-green-900/50 border border-green-400/40 text-green-300 text-xs sm:text-sm font-bold">
-                                Puntos: <span id="trivia-score">0</span>
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Contenedor de pregunta -->
-                    <div id="trivia-play-area">
-                        <h3 id="trivia-question" class="text-lg sm:text-2xl font-bold text-white mb-6 leading-snug">
-                            Cargando pregunta...
-                        </h3>
-                        <div id="trivia-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <!-- Opciones generadas por JS -->
-                        </div>
-                        <div id="trivia-feedback" class="hidden mt-5 p-4 rounded-2xl text-sm leading-relaxed"></div>
-                        <div class="mt-6 flex justify-end">
-                            <button id="trivia-next-btn" onclick="nextTrivia()" class="hidden btn-gold px-6 py-2.5 rounded-xl font-bold text-sm sm:text-base">
-                                Siguiente ➡️
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Resultado final -->
-                    <div id="trivia-end-area" class="hidden text-center py-6">
-                        <div id="trivia-medal" class="text-6xl mb-3">🏆</div>
-                        <h3 class="font-festive text-4xl text-yellow-300 font-bold mb-2">¡Trivia Completada!</h3>
-                        <p id="trivia-final-msg" class="text-slate-200 text-base sm:text-lg mb-6"></p>
-                        <button onclick="initTrivia()" class="btn-red px-8 py-3 rounded-2xl font-bold text-white text-base">
-                            🔄 Volver a Jugar
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===================================================
-                 JUEGO 2: AHORCADO FESTIVO (MUÑECO DE NIEVE SVG)
-            ==================================================== -->
-            <section id="panel-hangman" class="game-panel">
-                <div class="glass-card rounded-3xl p-6 sm:p-8">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-yellow-500/20">
-                        <div>
-                            <h2 class="font-festive text-3xl sm:text-4xl text-yellow-300 font-bold">Ahorcado Festivo</h2>
-                            <p class="text-xs sm:text-sm text-slate-300">Adivina la palabra antes de que se arme todo el muñeco de nieve</p>
-                        </div>
-                        <button onclick="initHangman()" class="btn-gold px-4 py-2 rounded-xl font-bold text-sm">
-                            🔄 Nueva Palabra
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                        <!-- Dibujo SVG progresivo del Muñeco de Nieve (6 errores máx.) -->
-                        <div class="bg-slate-900/70 border border-yellow-500/25 rounded-2xl p-4 flex flex-col items-center justify-center">
-                            <svg id="snowman-svg" viewBox="0 0 220 220" class="w-48 h-48 sm:w-56 sm:h-56">
-                                <!-- Base de nieve -->
-                                <ellipse cx="110" cy="200" rx="85" ry="12" fill="#e2e8f0" opacity="0.3"/>
-                                <!-- Parte 1: Cuerpo inferior -->
-                                <circle id="sm-part-1" cx="110" cy="158" r="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" style="display:none"/>
-                                <!-- Parte 2: Torso -->
-                                <circle id="sm-part-2" cx="110" cy="105" r="28" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" style="display:none"/>
-                                <!-- Parte 3: Cabeza -->
-                                <circle id="sm-part-3" cx="110" cy="64" r="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" style="display:none"/>
-                                <!-- Parte 4: Ojos, nariz zanahoria y botones -->
-                                <g id="sm-part-4" style="display:none">
-                                    <circle cx="103" cy="60" r="2.5" fill="#0f172a"/>
-                                    <circle cx="117" cy="60" r="2.5" fill="#0f172a"/>
-                                    <polygon points="110,64 128,68 110,70" fill="#f97316"/>
-                                    <circle cx="110" cy="96" r="3" fill="#0f172a"/>
-                                    <circle cx="110" cy="108" r="3" fill="#0f172a"/>
-                                    <circle cx="110" cy="120" r="3" fill="#0f172a"/>
-                                </g>
-                                <!-- Parte 5: Brazos de rama y bufanda roja -->
-                                <g id="sm-part-5" style="display:none">
-                                    <line x1="82" y1="100" x2="45" y2="80" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
-                                    <line x1="138" y1="100" x2="175" y2="80" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
-                                    <rect x="92" y="79" width="36" height="8" rx="4" fill="#dc2626"/>
-                                    <rect x="115" y="83" width="9" height="22" rx="3" fill="#dc2626"/>
-                                </g>
-                                <!-- Parte 6: Sombrero de copa (Fin del juego) -->
-                                <g id="sm-part-6" style="display:none">
-                                    <rect x="86" y="42" width="48" height="6" rx="2" fill="#0f172a"/>
-                                    <rect x="95" y="18" width="30" height="26" rx="2" fill="#0f172a"/>
-                                    <rect x="95" y="36" width="30" height="6" fill="#dc2626"/>
-                                </g>
-                            </svg>
-                            <div class="mt-2 text-sm font-semibold text-slate-300">
-                                Errores: <span id="hm-errors" class="text-red-400 font-bold">0</span> / 6
-                            </div>
-                        </div>
-
-                        <!-- Palabra y estado -->
-                        <div class="flex flex-col items-center text-center">
-                            <p id="hm-hint" class="text-xs sm:text-sm text-yellow-200 bg-yellow-500/10 border border-yellow-500/30 px-4 py-1.5 rounded-full mb-5">
-                                Pista: ...
-                            </p>
-                            <div id="hm-word" class="flex flex-wrap justify-center gap-2 mb-6 text-2xl sm:text-3xl font-bold tracking-wider">
-                                <!-- Guiones y letras -->
-                            </div>
-                            <div id="hm-status" class="hidden w-full p-3 rounded-xl font-bold text-sm mb-4"></div>
-                        </div>
-                    </div>
-
-                    <!-- Teclado en pantalla -->
-                    <div id="hm-keyboard" class="mt-6 flex flex-wrap justify-center gap-1.5 sm:gap-2">
-                        <!-- Letras A-Z + Ñ generadas por JS -->
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===================================================
-                 JUEGO 3: TRES EN RAYA FESTIVO (🎅 VS 🎄)
-            ==================================================== -->
-            <section id="panel-tictactoe" class="game-panel">
-                <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-xl mx-auto text-center">
-                    <div class="mb-5 pb-4 border-b border-yellow-500/20">
-                        <h2 class="font-festive text-3xl sm:text-4xl text-yellow-300 font-bold">Tres en Raya Festivo</h2>
-                        <p class="text-xs sm:text-sm text-slate-300 mt-1">🎅 Santa vs. 🎄 Árbol</p>
-                    </div>
-
-                    <!-- Selector de modo -->
-                    <div class="flex justify-center gap-2 mb-5">
-                        <button onclick="setTicMode('ai')" id="ttt-mode-ai" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-red-700 text-white border border-yellow-400">
-                            🤖 Vs. IA
-                        </button>
-                        <button onclick="setTicMode('pvp')" id="ttt-mode-pvp" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800 text-slate-300 border border-slate-600">
-                            👥 2 Jugadores
-                        </button>
-                    </div>
-
-                    <!-- Marcador -->
-                    <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-5 max-w-sm mx-auto">
-                        <div class="bg-slate-900/80 border border-red-500/30 rounded-xl p-2">
-                            <div class="text-xl">🎅</div>
-                            <div id="ttt-score-x" class="text-xl font-bold text-yellow-400">0</div>
-                        </div>
-                        <div class="bg-slate-900/80 border border-slate-600 rounded-xl p-2">
-                            <div class="text-xs text-slate-400 uppercase font-semibold mt-1">Empates</div>
-                            <div id="ttt-score-draw" class="text-xl font-bold text-slate-300">0</div>
-                        </div>
-                        <div class="bg-slate-900/80 border border-green-500/30 rounded-xl p-2">
-                            <div class="text-xl">🎄</div>
-                            <div id="ttt-score-o" class="text-xl font-bold text-green-400">0</div>
-                        </div>
-                    </div>
-
-                    <p id="ttt-status" class="text-sm sm:text-base font-bold text-yellow-200 mb-4">
-                        Turno de: 🎅
-                    </p>
-
-                    <!-- Tablero 3x3 -->
-                    <div id="ttt-board" class="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-xs mx-auto mb-6">
-                        <!-- 9 celdas generadas por JS -->
-                    </div>
-
-                    <button onclick="resetTicBoard()" class="btn-gold px-6 py-2.5 rounded-xl font-bold text-sm">
-                        🔄 Reiniciar Tablero
-                    </button>
-                </div>
-            </section>
-
-            <!-- ===================================================
-                 JUEGO 4: SOPA DE LETRAS EXPRÉS (8x8)
-            ==================================================== -->
-            <section id="panel-wordsearch" class="game-panel">
-                <div class="glass-card rounded-3xl p-5 sm:p-8">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-yellow-500/20">
-                        <div>
-                            <h2 class="font-festive text-3xl sm:text-4xl text-yellow-300 font-bold">Sopa de Letras Exprés</h2>
-                            <p class="text-xs sm:text-sm text-slate-300">Selecciona o arrastra sobre las letras para encontrar las 6 palabras</p>
-                        </div>
-                        <button onclick="initWordSearch()" class="btn-gold px-4 py-2 rounded-xl font-bold text-sm">
-                            🔄 Nueva Sopa
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-                        <!-- Lista de palabras -->
-                        <div class="bg-slate-900/70 border border-yellow-500/25 rounded-2xl p-4 order-2 lg:order-1">
-                            <h3 class="text-sm font-bold text-yellow-300 uppercase tracking-wider mb-3">
-                                Palabras ocultas (<span id="ws-found-count">0</span>/6)
-                            </h3>
-                            <ul id="ws-word-list" class="grid grid-cols-2 lg:grid-cols-1 gap-2 text-sm font-bold">
-                                <!-- Palabras generadas por JS -->
-                            </ul>
-                            <p class="text-xs text-slate-400 mt-4 leading-relaxed">
-                                💡 Puedes <b>arrastrar</b> con el mouse/dedo en línea recta o hacer <b>clic</b> en la primera y luego en la última letra.
-                            </p>
-                        </div>
-
-                        <!-- Cuadrícula 8x8 -->
-                        <div class="lg:col-span-2 flex flex-col items-center order-1 lg:order-2">
-                            <div id="ws-grid" class="grid grid-cols-8 gap-1 sm:gap-1.5 bg-slate-900/90 p-2 sm:p-3 rounded-2xl border border-yellow-500/30 w-full max-w-md">
-                                <!-- Celdas generadas por JS -->
-                            </div>
-                            <div id="ws-win" class="hidden mt-5 w-full max-w-md p-4 rounded-2xl bg-green-900/60 border border-yellow-400 text-center">
-                                <p class="font-festive text-3xl text-yellow-300 font-bold">¡Encontraste todas las palabras! 🎉</p>
-                                <button onclick="initWordSearch()" class="btn-red mt-3 px-6 py-2 rounded-xl font-bold text-sm text-white">
-                                    Jugar otra vez
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-        </main>
-
-        <footer>
-            Hecho con cariño para celebrar Navidad y Año Nuevo 2027 ✨🥂
-        </footer>
+        <footer>Hecho con cariño para celebrar Navidad y Año Nuevo 2027 ✨🥂 — SYNERGIA S.A.</footer>
     </main>
 
     <script>
-        /* =========================================================
-           1. LUCES NAVIDEÑAS DINÁMICAS
-        ========================================================= */
-        (function createLights() {
-            const container = document.getElementById('lights-string');
+        /* Sonido simple con Web Audio API */
+        let soundEnabled = true;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+        function playTone(freq = 580, duration = 0.12) {
+            if (!soundEnabled || !AudioCtx) return;
+            audioCtx = audioCtx || new AudioCtx();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.frequency.value = freq;
+            gain.gain.value = 0.06;
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + duration);
+        }
+
+        document.getElementById('sound-btn').addEventListener('click', (e) => {
+            soundEnabled = !soundEnabled;
+            e.currentTarget.textContent = soundEnabled ? '🔊 Sonido: ON' : '🔇 Sonido: OFF';
+            e.currentTarget.setAttribute('aria-pressed', String(soundEnabled));
+        });
+
+        /* Personalización y copiado */
+        const recipientInput = document.getElementById('recipient-input');
+        const heroTitle = document.getElementById('hero-title');
+        recipientInput.addEventListener('input', () => {
+            const val = recipientInput.value.trim();
+            heroTitle.textContent = val
+                ? `¡Feliz Navidad y Próspero Año Nuevo 2027, ${val}!`
+                : '¡Feliz Navidad y Próspero Año Nuevo 2027!';
+        });
+
+        async function copyText(text, btn) {
+            try {
+                await navigator.clipboard.writeText(text);
+                const prev = btn.textContent;
+                btn.textContent = '✅ Copiado';
+                setTimeout(() => (btn.textContent = prev), 1400);
+            } catch { /* ignorar si el navegador bloquea */ }
+        }
+
+        document.getElementById('copy-greeting-btn').addEventListener('click', (e) => {
+            copyText(`${heroTitle.textContent} — Con los mejores deseos de SYNERGIA S.A.`, e.currentTarget);
+        });
+
+        /* Luces */
+        (() => {
+            const el = document.getElementById('lights-string');
             const colors = ['red', 'gold', 'green', 'blue'];
             const count = Math.max(12, Math.floor(window.innerWidth / 55));
             for (let i = 0; i < count; i++) {
                 const bulb = document.createElement('div');
-                bulb.className = 'bulb ' + colors[i % colors.length];
-                container.appendChild(bulb);
+                bulb.className = `bulb ${colors[i % colors.length]}`;
+                el.appendChild(bulb);
             }
         })();
 
-        /* =========================================================
-           2. NIEVE + FUEGOS ARTIFICIALES EN CANVAS
-        ========================================================= */
+        /* Canvas unificado: nieve + fuegos artificiales */
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let cw = canvas.width = window.innerWidth;
         let ch = canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => { cw = canvas.width = window.innerWidth; ch = canvas.height = window.innerHeight; });
 
-        window.addEventListener('resize', () => {
-            cw = canvas.width = window.innerWidth;
-            ch = canvas.height = window.innerHeight;
-        });
-
-        // Copos de nieve
-        const snowflakes = Array.from({ length: 85 }, () => ({
-            x: Math.random() * cw,
-            y: Math.random() * ch,
-            r: Math.random() * 2.8 + 1.2,
-            speedY: Math.random() * 1.2 + 0.5,
-            speedX: Math.random() * 0.6 - 0.3,
-            opacity: Math.random() * 0.65 + 0.25
+        const flakes = Array.from({ length: reducedMotion ? 20 : 75 }, () => ({
+            x: Math.random() * cw, y: Math.random() * ch,
+            r: Math.random() * 2.5 + 1, vy: Math.random() * 1.1 + 0.4, vx: Math.random() * 0.6 - 0.3,
+            a: Math.random() * 0.6 + 0.25
         }));
+        let particles = [];
+        const palette = ['#f5c451', '#ff4d5a', '#22e081', '#38bdf8', '#ffffff'];
 
-        // Partículas de fuegos artificiales
-        let fireworks = [];
-        const fwColors = ['#f5c451', '#ff4d5a', '#22e081', '#38bdf8', '#ffffff', '#fb923c'];
-
-        function launchFirework(x, y) {
-            const targetX = x !== undefined ? x : Math.random() * cw * 0.8 + cw * 0.1;
-            const targetY = y !== undefined ? y : Math.random() * ch * 0.45 + ch * 0.1;
-            const color = fwColors[Math.floor(Math.random() * fwColors.length)];
-            const particlesCount = 48;
-            for (let i = 0; i < particlesCount; i++) {
-                const angle = (Math.PI * 2 * i) / particlesCount + (Math.random() * 0.2 - 0.1);
-                const speed = Math.random() * 4.5 + 1.5;
-                fireworks.push({
-                    x: targetX,
-                    y: targetY,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    alpha: 1,
-                    decay: Math.random() * 0.015 + 0.012,
-                    color,
-                    size: Math.random() * 2.5 + 1.5
-                });
+        function launchFirework(x = Math.random() * cw * 0.8 + cw * 0.1, y = Math.random() * ch * 0.4 + ch * 0.1) {
+            playTone(740, 0.16);
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            for (let i = 0; i < 42; i++) {
+                const angle = (Math.PI * 2 * i) / 42;
+                const speed = Math.random() * 4.2 + 1.4;
+                particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, color });
             }
         }
-
         document.getElementById('fireworks-btn').addEventListener('click', () => {
-            for (let i = 0; i < 4; i++) {
-                setTimeout(() => launchFirework(), i * 240);
-            }
+            for (let i = 0; i < 3; i++) setTimeout(() => launchFirework(), i * 240);
         });
 
         function animateCanvas() {
             ctx.clearRect(0, 0, cw, ch);
-
-            // Dibujar nieve
-            for (let flake of snowflakes) {
-                flake.y += flake.speedY;
-                flake.x += flake.speedX;
-                if (flake.y > ch) {
-                    flake.y = -5;
-                    flake.x = Math.random() * cw;
-                }
-                if (flake.x > cw) flake.x = 0;
-                if (flake.x < 0) flake.x = cw;
-
-                ctx.beginPath();
-                ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
-                ctx.fill();
+            for (const f of flakes) {
+                f.y += f.vy; f.x += f.vx;
+                if (f.y > ch) { f.y = -5; f.x = Math.random() * cw; }
+                ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,255,255,${f.a})`; ctx.fill();
             }
-
-            // Dibujar fuegos artificiales
-            for (let i = fireworks.length - 1; i >= 0; i--) {
-                const p = fireworks[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += 0.045; // gravedad
-                p.alpha -= p.decay;
-
-                if (p.alpha <= 0) {
-                    fireworks.splice(i, 1);
-                    continue;
-                }
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = p.color;
-                ctx.globalAlpha = p.alpha;
-                ctx.fill();
-                ctx.globalAlpha = 1;
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.alpha -= 0.016;
+                if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+                ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+                ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2); ctx.fill();
             }
-
+            ctx.globalAlpha = 1;
             requestAnimationFrame(animateCanvas);
         }
 
-        /* =========================================================
-           3. CUENTA REGRESIVA A AÑO NUEVO 2027
-        ========================================================= */
-        const newYearDate = new Date('2027-01-01T00:00:00').getTime();
-
+        /* Cuenta regresiva */
+        const target2027 = new Date('2027-01-01T00:00:00').getTime();
         function updateCountdown() {
-            const now = Date.now();
-            const diff = newYearDate - now;
-
-            if (diff <= 0) {
-                document.getElementById('days').textContent = '00';
-                document.getElementById('hours').textContent = '00';
-                document.getElementById('minutes').textContent = '00';
-                document.getElementById('seconds').textContent = '00';
-                return;
-            }
-
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((diff / (1000 * 60)) % 60);
-            const seconds = Math.floor((diff / 1000) % 60);
-
-            document.getElementById('days').textContent = String(days).padStart(2, '0');
-            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            const diff = Math.max(0, target2027 - Date.now());
+            const pad = (n) => String(Math.floor(n)).padStart(2, '0');
+            document.getElementById('days').textContent = pad(diff / 86400000);
+            document.getElementById('hours').textContent = pad((diff / 3600000) % 24);
+            document.getElementById('minutes').textContent = pad((diff / 60000) % 60);
+            document.getElementById('seconds').textContent = pad((diff / 1000) % 60);
         }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
+        updateCountdown(); setInterval(updateCountdown, 1000);
 
-        /* =========================================================
-           4. GENERADOR DE DESEOS Y PROPÓSITOS
-        ========================================================= */
+        /* Deseos */
         const wishes = [
-            "Que el 2027 te regale salud, serenidad y motivos diarios para sonreír.",
-            "Propósito 2027: Cuidar tu mente, disfrutar lo simple y abrazar más fuerte a quienes quieres.",
-            "Que tus sueños encuentren caminos claros y cada esfuerzo se convierta en un gran logro.",
-            "Que nunca te falten risas sinceras, buena compañía ni una taza caliente en las noches frías.",
-            "Este 2027 es un libro en blanco: escríbelo con valentía, gratitud y mucha alegría.",
-            "Que la paz de la Navidad permanezca en tu corazón durante los 365 días del nuevo año.",
-            "Propósito 2027: Aprender algo nuevo que te apasione y celebrar cada pequeño avance.",
-            "Que la prosperidad toque tu puerta y la abundancia de amor llene cada rincón de tu hogar."
+            'Que el 2027 te regale salud, serenidad y motivos diarios para sonreír.',
+            'Propósito 2027: Cuidar tu mente, disfrutar lo simple y abrazar más fuerte.',
+            'Que cada desafío se convierta en aprendizaje y cada meta en celebración.',
+            'Que la paz de la Navidad permanezca en tu hogar los 365 días.'
         ];
-        let lastWishIndex = -1;
-        const wishTextEl = document.getElementById('wish-text');
-
+        const wishEl = document.getElementById('wish-text');
         document.getElementById('wish-btn').addEventListener('click', () => {
-            let idx;
-            do {
-                idx = Math.floor(Math.random() * wishes.length);
-            } while (idx === lastWishIndex && wishes.length > 1);
-            lastWishIndex = idx;
-            wishTextEl.style.opacity = 0;
-            setTimeout(() => {
-                wishTextEl.textContent = `"${wishes[idx]}"`;
-                wishTextEl.style.opacity = 1;
-            }, 180);
+            const msg = wishes[Math.floor(Math.random() * wishes.length)];
+            wishEl.textContent = `"${msg}"`;
+            playTone(660, 0.1);
         });
+        document.getElementById('copy-wish-btn').addEventListener('click', (e) => copyText(wishEl.textContent, e.currentTarget));
 
-        /* =========================================================
-           5. PESTAÑAS DE JUEGOS
-        ========================================================= */
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const gamePanels = document.querySelectorAll('.game-panel');
-
-        tabBtns.forEach(btn => {
+        /* Pestañas + limpieza de juego 1 */
+        let catchTimer, spawnTimer, isCatchPlaying = false;
+        function stopCatchGame() {
+            isCatchPlaying = false;
+            clearInterval(catchTimer); clearInterval(spawnTimer);
+        }
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
-                tabBtns.forEach(b => b.classList.remove('active'));
-                gamePanels.forEach(p => p.classList.remove('active'));
+                stopCatchGame();
+                document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+                document.querySelectorAll('.game-panel').forEach((p) => p.classList.remove('active'));
                 btn.classList.add('active');
                 document.getElementById(btn.dataset.tab).classList.add('active');
             });
         });
 
-        /* =========================================================
-           6. JUEGO 1: ATRAPA LOS REGALOS
-        ========================================================= */
+        /* Juego 1: Atrapa regalos */
         const catchBoard = document.getElementById('catch-board');
-        const catchScoreEl = document.getElementById('catch-score');
-        const catchTimeEl = document.getElementById('catch-time');
-        const catchStartBtn = document.getElementById('catch-start-btn');
         const catchOverlay = document.getElementById('catch-overlay');
-
-        let catchScore = 0;
-        let catchTimeLeft = 30;
-        let catchTimer = null;
-        let spawnTimer = null;
-        let isCatchPlaying = false;
-
-        function clearCatchItems() {
-            catchBoard.querySelectorAll('.catch-item').forEach(el => el.remove());
-        }
-
-        function spawnCatchItem() {
-            if (!isCatchPlaying) return;
-            const item = document.createElement('button');
-            const isGift = Math.random() < 0.72;
-            item.className = 'catch-item';
-            item.textContent = isGift ? '🎁' : '🪨';
-            item.title = isGift ? 'Regalo (+10)' : 'Carbón (-5)';
-
-            const maxX = Math.max(20, catchBoard.clientWidth - 70);
-            const maxY = Math.max(20, catchBoard.clientHeight - 70);
-            item.style.left = `${Math.random() * maxX + 6}px`;
-            item.style.top = `${Math.random() * maxY + 6}px`;
-
-            item.addEventListener('click', () => {
-                if (!isCatchPlaying) return;
-                catchScore += isGift ? 10 : -5;
-                if (catchScore < 0) catchScore = 0;
-                catchScoreEl.textContent = catchScore;
-                item.remove();
-            });
-
-            catchBoard.appendChild(item);
-
-            // Desaparece después de 1.15 segundos
-            setTimeout(() => {
-                if (item.parentNode) item.remove();
-            }, 1150);
-        }
-
-        function startCatchGame() {
-            clearInterval(catchTimer);
-            clearInterval(spawnTimer);
-            clearCatchItems();
-
-            catchScore = 0;
-            catchTimeLeft = 30;
+        document.getElementById('catch-start-btn').addEventListener('click', () => {
+            stopCatchGame();
+            catchBoard.querySelectorAll('.catch-item').forEach((n) => n.remove());
+            let score = 0, time = 30;
             isCatchPlaying = true;
-            catchScoreEl.textContent = '0';
-            catchTimeEl.textContent = '30';
-            catchOverlay.style.display = 'none';
-            catchStartBtn.textContent = '🔄 Reiniciar';
+            document.getElementById('catch-score').textContent = '0';
+            document.getElementById('catch-time').textContent = '30';
+            catchOverlay.classList.add('hidden');
 
-            spawnCatchItem();
-            spawnTimer = setInterval(spawnCatchItem, 650);
-
+            const spawn = () => {
+                if (!isCatchPlaying) return;
+                const isGift = Math.random() < 0.72;
+                const item = document.createElement('button');
+                item.type = 'button'; item.className = 'catch-item'; item.textContent = isGift ? '🎁' : '🪨';
+                item.style.left = `${Math.random() * Math.max(10, catchBoard.clientWidth - 66)}px`;
+                item.style.top = `${Math.random() * Math.max(10, catchBoard.clientHeight - 66)}px`;
+                item.addEventListener('click', () => {
+                    score = Math.max(0, score + (isGift ? 10 : -5));
+                    document.getElementById('catch-score').textContent = String(score);
+                    playTone(isGift ? 820 : 240, 0.08);
+                    item.remove();
+                });
+                catchBoard.appendChild(item);
+                setTimeout(() => item.remove(), 1150);
+            };
+            spawn();
+            spawnTimer = setInterval(spawn, 650);
             catchTimer = setInterval(() => {
-                catchTimeLeft--;
-                catchTimeEl.textContent = catchTimeLeft;
-                if (catchTimeLeft <= 0) {
-                    isCatchPlaying = false;
-                    clearInterval(catchTimer);
-                    clearInterval(spawnTimer);
-                    clearCatchItems();
-                    catchOverlay.style.display = 'flex';
-                    catchOverlay.innerHTML = `
-                        <div style="font-size: 2.2rem;">🎉 ¡Tiempo terminado!</div>
-                        <p style="font-size: 1.2rem;">Tu puntuación final es: <strong style="color:#f5c451;">${catchScore} puntos</strong></p>
-                    `;
+                time--; document.getElementById('catch-time').textContent = String(time);
+                if (time <= 0) {
+                    stopCatchGame();
+                    catchOverlay.classList.remove('hidden');
+                    catchOverlay.innerHTML = `<div style="font-size:2rem;">🎉 ¡Tiempo terminado!</div><p>Puntaje: <strong>${score}</strong></p>`;
                     launchFirework();
                 }
             }, 1000);
-        }
+        });
 
-        catchStartBtn.addEventListener('click', startCatchGame);
-
-        /* =========================================================
-           7. JUEGO 2: MEMORIA NAVIDEÑA
-        ========================================================= */
-        const memoryGrid = document.getElementById('memory-grid');
-        const memoryMovesEl = document.getElementById('memory-moves');
-        const memoryPairsEl = document.getElementById('memory-pairs');
-        const memoryBanner = document.getElementById('memory-banner');
-        const memoryResetBtn = document.getElementById('memory-reset-btn');
-
+        /* Juego 2: Memoria */
         const emojis = ['🎄', '⭐', '⛄', '🔔', '🎁', '🎅'];
-        let firstCard = null;
-        let secondCard = null;
-        let lockBoard = false;
-        let moves = 0;
-        let matchedPairs = 0;
-
-        function shuffle(arr) {
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            return arr;
-        }
-
+        let firstCard = null, secondCard = null, lockMem = false, memMoves = 0, memPairs = 0;
         function initMemoryGame() {
-            memoryGrid.innerHTML = '';
-            firstCard = null;
-            secondCard = null;
-            lockBoard = false;
-            moves = 0;
-            matchedPairs = 0;
-            memoryMovesEl.textContent = '0';
-            memoryPairsEl.textContent = '0';
-            memoryBanner.textContent = '';
-
-            const deck = shuffle([...emojis, ...emojis]);
-            deck.forEach(emoji => {
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = ''; firstCard = secondCard = null; lockMem = false; memMoves = memPairs = 0;
+            document.getElementById('memory-moves').textContent = '0';
+            document.getElementById('memory-pairs').textContent = '0';
+            document.getElementById('memory-banner').textContent = '';
+            const deck = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+            deck.forEach((emo) => {
                 const card = document.createElement('div');
-                card.className = 'memory-card';
-                card.dataset.emoji = emoji;
-                card.innerHTML = `
-                    <div class="memory-inner">
-                        <div class="memory-front">❄️</div>
-                        <div class="memory-back">${emoji}</div>
-                    </div>
-                `;
-                card.addEventListener('click', () => flipCard(card));
-                memoryGrid.appendChild(card);
+                card.className = 'memory-card'; card.dataset.emoji = emo;
+                card.innerHTML = `<div class="memory-inner"><div class="memory-front">❄️</div><div class="memory-back">${emo}</div></div>`;
+                card.addEventListener('click', () => {
+                    if (lockMem || card === firstCard || card.classList.contains('matched')) return;
+                    card.classList.add('flipped');
+                    if (!firstCard) { firstCard = card; return; }
+                    secondCard = card; memMoves++;
+                    document.getElementById('memory-moves').textContent = String(memMoves);
+                    if (firstCard.dataset.emoji === secondCard.dataset.emoji) {
+                        firstCard.classList.add('matched'); secondCard.classList.add('matched');
+                        memPairs++; document.getElementById('memory-pairs').textContent = String(memPairs);
+                        firstCard = secondCard = null; playTone(760, 0.12);
+                        if (memPairs === emojis.length) {
+                            document.getElementById('memory-banner').textContent = `🎉 ¡Completado en ${memMoves} movimientos!`;
+                            launchFirework();
+                        }
+                    } else {
+                        lockMem = true;
+                        setTimeout(() => { firstCard.classList.remove('flipped'); secondCard.classList.remove('flipped'); firstCard = secondCard = null; lockMem = false; }, 700);
+                    }
+                });
+                grid.appendChild(card);
             });
         }
+        document.getElementById('memory-reset-btn').addEventListener('click', initMemoryGame);
 
-        function flipCard(card) {
-            if (lockBoard || card === firstCard || card.classList.contains('matched')) return;
-
-            card.classList.add('flipped');
-
-            if (!firstCard) {
-                firstCard = card;
-                return;
-            }
-
-            secondCard = card;
-            moves++;
-            memoryMovesEl.textContent = moves;
-            checkMatch();
+        /* Juego 3: Trivia */
+        const triviaData = [
+            { q: '¿En qué fecha se celebra la Nochebuena?', opts: ['24 de diciembre', '25 de diciembre', '31 de diciembre', '6 de enero'], ans: 0 },
+            { q: '¿Qué fruta se come en las 12 campanadas?', opts: ['Manzanas', 'Uvas', 'Fresas', 'Peras'], ans: 1 },
+            { q: '¿De qué color es la nariz de Rodolfo?', opts: ['Dorada', 'Azul', 'Roja', 'Blanca'], ans: 2 },
+            { q: '¿Qué objeto va en la punta del árbol?', opts: ['Reloj', 'Estrella', 'Campana', 'Libro'], ans: 1 },
+            { q: '¿Cómo se llaman los cantos navideños?', opts: ['Baladas', 'Villancicos', 'Trovas', 'Sonetos'], ans: 1 }
+        ];
+        let tIdx = 0, tScore = 0;
+        function initTrivia() {
+            tIdx = tScore = 0;
+            document.getElementById('trivia-score').textContent = '0';
+            document.getElementById('trivia-play-area').classList.remove('hidden');
+            document.getElementById('trivia-end-area').classList.add('hidden');
+            renderTrivia();
         }
+        function renderTrivia() {
+            const item = triviaData[tIdx];
+            document.getElementById('trivia-counter').textContent = `${tIdx + 1} / ${triviaData.length}`;
+            document.getElementById('trivia-question').textContent = item.q;
+            document.getElementById('trivia-feedback').classList.add('hidden');
+            document.getElementById('trivia-next-btn').classList.add('hidden');
+            const box = document.getElementById('trivia-options'); box.innerHTML = '';
+            item.opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button'; btn.className = 'trivia-opt'; btn.textContent = opt;
+                btn.addEventListener('click', () => {
+                    box.querySelectorAll('button').forEach((b) => (b.disabled = true));
+                    const fb = document.getElementById('trivia-feedback'); fb.classList.remove('hidden');
+                    if (i === item.ans) { tScore++; document.getElementById('trivia-score').textContent = String(tScore); btn.classList.add('ok'); fb.textContent = '✅ ¡Correcto!'; playTone(780, 0.1); }
+                    else { btn.classList.add('bad'); box.children[item.ans].classList.add('ok'); fb.textContent = `❌ Era: ${item.opts[item.ans]}`; playTone(260, 0.12); }
+                    document.getElementById('trivia-next-btn').classList.remove('hidden');
+                });
+                box.appendChild(btn);
+            });
+        }
+        document.getElementById('trivia-next-btn').addEventListener('click', () => {
+            tIdx++;
+            if (tIdx < triviaData.length) renderTrivia();
+            else {
+                document.getElementById('trivia-play-area').classList.add('hidden');
+                document.getElementById('trivia-end-area').classList.remove('hidden');
+                document.getElementById('trivia-final-msg').textContent = `Acertaste ${tScore} de ${triviaData.length} preguntas.`;
+                if (tScore >= 3) launchFirework();
+            }
+        });
+        document.getElementById('trivia-reset-btn').addEventListener('click', initTrivia);
 
-        function checkMatch() {
-            const isMatch = firstCard.dataset.emoji === secondCard.dataset.emoji;
-            if (isMatch) {
-                firstCard.classList.add('matched');
-                secondCard.classList.add('matched');
-                matchedPairs++;
-                memoryPairsEl.textContent = matchedPairs;
-                resetTurn();
+        /* Juego 4: Ahorcado (con teclado físico) */
+        const hmWords = [
+            { w: 'VILLANCICO', h: 'Canto navideño' }, { w: 'NOCHEBUENA', h: '24 de diciembre' },
+            { w: 'TRINEO', h: 'Vehículo de Santa' }, { w: 'BRINDIS', h: 'Medianoche de Año Nuevo' }
+        ];
+        let hmTarget = '', hmGuessed = new Set(), hmErrors = 0, hmOver = false;
+        function initHangman() {
+            const pick = hmWords[Math.floor(Math.random() * hmWords.length)];
+            hmTarget = pick.w; hmGuessed.clear(); hmErrors = 0; hmOver = false;
+            document.getElementById('hm-errors').textContent = '0';
+            document.getElementById('hm-hint').textContent = `💡 Pista: ${pick.h}`;
+            document.getElementById('hm-status').classList.add('hidden');
+            for (let i = 1; i <= 6; i++) document.getElementById(`sm-part-${i}`).style.display = 'none';
+            const kb = document.getElementById('hm-keyboard'); kb.innerHTML = '';
+            'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').forEach((l) => {
+                const b = document.createElement('button');
+                b.type = 'button'; b.className = 'hm-key'; b.textContent = l; b.dataset.letter = l;
+                b.addEventListener('click', () => guessHangman(l));
+                kb.appendChild(b);
+            });
+            renderHangmanWord();
+        }
+        function renderHangmanWord() {
+            const el = document.getElementById('hm-word'); el.innerHTML = '';
+            hmTarget.split('').forEach((ch) => {
+                const s = document.createElement('span'); s.className = 'hm-slot';
+                s.textContent = hmGuessed.has(ch) || hmOver ? ch : '';
+                el.appendChild(s);
+            });
+        }
+        function guessHangman(letter) {
+            if (hmOver || hmGuessed.has(letter)) return;
+            hmGuessed.add(letter);
+            const btn = document.querySelector(`.hm-key[data-letter="${letter}"]`);
+            if (hmTarget.includes(letter)) { btn?.classList.add('ok'); playTone(680, 0.08); }
+            else {
+                btn?.classList.add('bad'); hmErrors++;
+                document.getElementById('hm-errors').textContent = String(hmErrors);
+                document.getElementById(`sm-part-${hmErrors}`).style.display = 'inline';
+                playTone(250, 0.1);
+            }
+            const status = document.getElementById('hm-status');
+            if (hmTarget.split('').every((c) => hmGuessed.has(c))) {
+                hmOver = true; status.classList.remove('hidden'); status.textContent = '🎉 ¡Ganaste!'; launchFirework();
+            } else if (hmErrors >= 6) {
+                hmOver = true; status.classList.remove('hidden'); status.textContent = `⛄ Era: ${hmTarget}`;
+            }
+            renderHangmanWord();
+        }
+        window.addEventListener('keydown', (e) => {
+            if (!document.getElementById('hangman').classList.contains('active')) return;
+            const k = e.key.toUpperCase();
+            if (/^[A-ZÑ]$/.test(k)) guessHangman(k);
+        });
+        document.getElementById('hm-reset-btn').addEventListener('click', initHangman);
 
-                if (matchedPairs === emojis.length) {
-                    memoryBanner.textContent = `🎉 ¡Felicidades! Completaste el juego en ${moves} movimientos.`;
-                    for (let i = 0; i < 3; i++) {
-                        setTimeout(() => launchFirework(), i * 220);
-                    }
-                }
-            } else {
-                lockBoard = true;
+        /* Juego 5: Tres en raya (IA con prioridad ganar/bloquear) */
+        let tttBoard = Array(9).fill(''), tttTurn = 'X', tttMode = 'ai', tttActive = true;
+        const tttScore = { X: 0, O: 0, D: 0 };
+        const winLines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+        function resetTic() { tttBoard.fill(''); tttTurn = 'X'; tttActive = true; document.getElementById('ttt-status').textContent = 'Turno de: 🎅'; renderTic(); }
+        function renderTic(combo = []) {
+            const b = document.getElementById('ttt-board'); b.innerHTML = '';
+            tttBoard.forEach((v, i) => {
+                const cell = document.createElement('button'); cell.type = 'button';
+                cell.className = `ttt-cell ${combo.includes(i) ? 'win' : ''}`;
+                cell.textContent = v === 'X' ? '🎅' : v === 'O' ? '🎄' : '';
+                cell.addEventListener('click', () => playTic(i));
+                b.appendChild(cell);
+            });
+        }
+        function findWinLine(player) { return winLines.find((l) => l.every((i) => tttBoard[i] === player)); }
+        function playTic(i) {
+            if (!tttActive || tttBoard[i]) return;
+            tttBoard[i] = tttTurn;
+            const win = findWinLine(tttTurn);
+            if (win) {
+                tttActive = false; tttScore[tttTurn]++;
+                document.getElementById(`ttt-score-${tttTurn.toLowerCase()}`).textContent = String(tttScore[tttTurn]);
+                document.getElementById('ttt-status').textContent = `¡Gana ${tttTurn === 'X' ? '🎅' : '🎄'}!`;
+                renderTic(win); launchFirework(); return;
+            }
+            if (!tttBoard.includes('')) {
+                tttActive = false; tttScore.D++;
+                document.getElementById('ttt-score-draw').textContent = String(tttScore.D);
+                document.getElementById('ttt-status').textContent = '¡Empate!'; renderTic(); return;
+            }
+            tttTurn = tttTurn === 'X' ? 'O' : 'X';
+            document.getElementById('ttt-status').textContent = `Turno de: ${tttTurn === 'X' ? '🎅' : '🎄'}`;
+            renderTic();
+            if (tttMode === 'ai' && tttTurn === 'O' && tttActive) {
                 setTimeout(() => {
-                    firstCard.classList.remove('flipped');
-                    secondCard.classList.remove('flipped');
-                    resetTurn();
-                }, 750);
+                    const empty = tttBoard.map((v, idx) => (v ? null : idx)).filter((v) => v !== null);
+                    const pickLine = (p) => {
+                        for (const [a,b,c] of winLines) {
+                            const line = [tttBoard[a], tttBoard[b], tttBoard[c]];
+                            if (line.filter((x) => x === p).length === 2 && line.includes('')) return [a,b,c][line.indexOf('')];
+                        }
+                        return -1;
+                    };
+                    const move = pickLine('O') !== -1 ? pickLine('O') : pickLine('X') !== -1 ? pickLine('X') : (tttBoard[4] ? empty[Math.floor(Math.random() * empty.length)] : 4);
+                    playTic(move);
+                }, 260);
             }
         }
+        document.getElementById('ttt-reset-btn').addEventListener('click', resetTic);
+        document.getElementById('ttt-mode-ai').addEventListener('click', () => { tttMode = 'ai'; resetTic(); });
+        document.getElementById('ttt-mode-pvp').addEventListener('click', () => { tttMode = 'pvp'; resetTic(); });
 
-        function resetTurn() {
-            [firstCard, secondCard] = [null, null];
-            lockBoard = false;
+        /* Juego 6: Sopa de letras (listener único) */
+        const wsWords = ['PAZ', 'AMOR', 'NIEVE', 'LUZ', 'ARBOL', 'RENO'];
+        let wsGrid = [], wsFound = new Set(), wsSelecting = false, wsStart = null, wsCells = [];
+        window.addEventListener('pointerup', () => {
+            if (!wsSelecting) return;
+            wsSelecting = false;
+            const word = wsCells.map((p) => wsGrid[p.r][p.c]).join('');
+            const rev = word.split('').reverse().join('');
+            const match = wsWords.find((w) => !wsFound.has(w) && (w === word || w === rev));
+            if (match) {
+                wsFound.add(match);
+                wsCells.forEach((p) => {
+                    const cell = document.querySelector(`.ws-cell[data-r="${p.r}"][data-c="${p.c}"]`);
+                    cell?.classList.remove('selected'); cell?.classList.add('found');
+                });
+                document.getElementById('ws-found-count').textContent = String(wsFound.size);
+                renderWsList(); playTone(800, 0.12);
+                if (wsFound.size === wsWords.length) { document.getElementById('ws-win').classList.remove('hidden'); launchFirework(); }
+            } else {
+                document.querySelectorAll('.ws-cell.selected').forEach((c) => c.classList.remove('selected'));
+            }
+            wsCells = [];
+        });
+        function initWordSearch() {
+            wsFound.clear(); wsGrid = Array.from({ length: 8 }, () => Array(8).fill(''));
+            document.getElementById('ws-found-count').textContent = '0';
+            document.getElementById('ws-win').classList.add('hidden');
+            const dirs = [[0,1],[1,0],[1,1],[0,-1]];
+            wsWords.forEach((word) => {
+                for (let t = 0; t < 150; t++) {
+                    const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+                    const r0 = Math.floor(Math.random() * 8), c0 = Math.floor(Math.random() * 8);
+                    const r1 = r0 + dr * (word.length - 1), c1 = c0 + dc * (word.length - 1);
+                    if (r1 < 0 || r1 >= 8 || c1 < 0 || c1 >= 8) continue;
+                    if ([...word].some((ch, k) => wsGrid[r0+dr*k][c0+dc*k] && wsGrid[r0+dr*k][c0+dc*k] !== ch)) continue;
+                    [...word].forEach((ch, k) => { wsGrid[r0+dr*k][c0+dc*k] = ch; });
+                    break;
+                }
+            });
+            const abc = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
+            for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (!wsGrid[r][c]) wsGrid[r][c] = abc[Math.floor(Math.random() * abc.length)];
+            renderWsList();
+            const grid = document.getElementById('ws-grid'); grid.innerHTML = '';
+            for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+                const div = document.createElement('div');
+                div.className = 'ws-cell'; div.textContent = wsGrid[r][c]; div.dataset.r = String(r); div.dataset.c = String(c);
+                div.addEventListener('pointerdown', (e) => { e.preventDefault(); wsSelecting = true; wsStart = { r, c }; highlightWs(r, c, r, c); });
+                div.addEventListener('pointerenter', () => { if (wsSelecting && wsStart) highlightWs(wsStart.r, wsStart.c, r, c); });
+                grid.appendChild(div);
+            }
         }
+        function highlightWs(r1, c1, r2, c2) {
+            document.querySelectorAll('.ws-cell.selected').forEach((c) => c.classList.remove('selected'));
+            wsCells = [];
+            const dr = r2 - r1, dc = c2 - c1, steps = Math.max(Math.abs(dr), Math.abs(dc));
+            if (steps === 0) wsCells.push({ r: r1, c: c1 });
+            else if (dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc)) {
+                for (let k = 0; k <= steps; k++) wsCells.push({ r: r1 + Math.sign(dr)*k, c: c1 + Math.sign(dc)*k });
+            }
+            wsCells.forEach((p) => document.querySelector(`.ws-cell[data-r="${p.r}"][data-c="${p.c}"]`)?.classList.add('selected'));
+        }
+        function renderWsList() {
+            const ul = document.getElementById('ws-word-list'); ul.innerHTML = '';
+            wsWords.forEach((w) => {
+                const li = document.createElement('li');
+                li.textContent = wsFound.has(w) ? `✅ ${w}` : `• ${w}`;
+                if (wsFound.has(w)) li.classList.add('found');
+                ul.appendChild(li);
+            });
+        }
+        document.getElementById('ws-reset-btn').addEventListener('click', initWordSearch);
 
-        memoryResetBtn.addEventListener('click', initMemoryGame);
-
-        /* Inicio de animaciones y juegos */
-        window.onload = function () {
-            initMemoryGame();
+        /* Inicialización única */
+        window.addEventListener('DOMContentLoaded', () => {
             animateCanvas();
-        };
+            initMemoryGame();
+            initTrivia();
+            initHangman();
+            resetTic();
+            initWordSearch();
+        });
     </script>
 </body>
-
 </html>
