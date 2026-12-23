@@ -1,3 +1,14 @@
+
+
+
+
+Nataly Casana Alavi
+
+
+Feliz_Navidad_y_Ano_Nuevo_2027_v4
+
+Exportar
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,28 +17,53 @@
     <title>¡Feliz Navidad y Próspero Año Nuevo 2027! — SYNERGIA S.A.</title>
     <style>
         :root {
-            --bg-dark: #07121e;
-            --bg-card: rgba(15, 32, 48, 0.86);
-            --red: #d92534;
-            --red-glow: rgba(217, 37, 52, 0.45);
-            --emerald: #0f764a;
-            --emerald-light: #15a365;
+            --bg-dark: #050b16;
+            --bg-card: rgba(11, 22, 40, 0.78);
+            --bg-card-strong: rgba(8, 17, 32, 0.90);
+            --cyan: #38bdf8;
+            --cyan-glow: rgba(56, 189, 248, 0.32);
+            --red: #e11d48;
+            --red-glow: rgba(225, 29, 72, 0.38);
+            --emerald: #059669;
+            --emerald-light: #10b981;
             --gold: #f5c451;
-            --gold-glow: rgba(245, 196, 81, 0.45);
+            --gold-soft: #fef08a;
+            --gold-glow: rgba(245, 196, 81, 0.34);
             --white: #f8fafc;
             --muted: #cbd5e1;
+            --border-glass: rgba(245, 196, 81, 0.24);
+            --border-cyan: rgba(56, 189, 248, 0.22);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         .hidden { display: none !important; }
 
+        html { scroll-behavior: smooth; }
+
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-            background: radial-gradient(circle at top, #122a40 0%, var(--bg-dark) 75%);
+            background:
+                radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14) 0%, transparent 38%),
+                radial-gradient(circle at 88% 12%, rgba(225, 29, 72, 0.13) 0%, transparent 38%),
+                radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, #0a1628 0%, var(--bg-dark) 100%);
             color: var(--white);
             min-height: 100vh;
             overflow-x: hidden;
-            line-height: 1.55;
+            line-height: 1.65;
+        }
+
+        /* Sutil retícula futurista de fondo */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
         }
 
         #bg-canvas {
@@ -39,249 +75,452 @@
             z-index: 1;
         }
 
+        /* Barra superior fija limpia y elegante */
+        .top-nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 30;
+            background: rgba(5, 11, 22, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(245, 196, 81, 0.22);
+            padding: 12px 20px;
+        }
+
+        .top-nav-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .nav-brand {
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            color: var(--gold-soft);
+            font-size: 0.92rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 7px 15px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover, .nav-link:focus-visible {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: var(--cyan);
+            box-shadow: 0 0 14px var(--cyan-glow);
+            transform: translateY(-1px);
+            outline: none;
+        }
+
+        /* Guirnalda de luces minimalista */
         .lights-string {
             position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 36px;
+            top: 56px; left: 0;
+            width: 100%; height: 22px;
             display: flex;
             justify-content: space-around;
-            z-index: 20;
+            z-index: 15;
             pointer-events: none;
-            border-top: 2px solid #2c3e50;
         }
-
         .bulb {
-            width: 14px; height: 22px;
+            width: 9px; height: 14px;
             border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-            margin-top: 4px;
-            animation: twinkle 1.8s infinite alternate ease-in-out;
+            animation: twinkle 2s infinite alternate ease-in-out;
         }
-        .bulb.red { background: #ff3b47; box-shadow: 0 0 12px #ff3b47; }
-        .bulb.gold { background: #ffd154; box-shadow: 0 0 12px #ffd154; animation-delay: .4s; }
-        .bulb.green { background: #22e081; box-shadow: 0 0 12px #22e081; animation-delay: .8s; }
-        .bulb.blue { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: 1.2s; }
+        .bulb.gold { background: #fde047; box-shadow: 0 0 12px #fde047; }
+        .bulb.cyan { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: .5s; }
+        .bulb.red { background: #fb7185; box-shadow: 0 0 12px #fb7185; animation-delay: 1s; }
+        .bulb.green { background: #34d399; box-shadow: 0 0 12px #34d399; animation-delay: 1.5s; }
 
         @keyframes twinkle {
-            0% { opacity: .45; transform: scale(.95); }
-            100% { opacity: 1; transform: scale(1.06); }
+            0% { opacity: .4; transform: scale(.9); }
+            100% { opacity: 1; transform: scale(1.1); }
         }
 
         .container {
             position: relative;
             z-index: 10;
-            max-width: 1024px;
+            max-width: 1060px;
             margin: 0 auto;
-            padding: 64px 20px 56px;
+            padding: 108px 20px 64px;
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 28px;
         }
+
+        section[id], header[id] { scroll-margin-top: 90px; }
 
         header, .card {
             background: var(--bg-card);
-            border: 1px solid rgba(245, 196, 81, 0.25);
-            border-radius: 24px;
-            padding: 28px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+            border: 1px solid var(--border-glass);
+            border-radius: 28px;
+            padding: 34px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Línea de luz superior en tarjetas */
+        header::before, .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 15%; right: 15%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent);
+            opacity: 0.7;
         }
 
         header {
             text-align: center;
-            background: linear-gradient(145deg, rgba(217, 37, 52, 0.2), rgba(15, 118, 74, 0.2));
+            padding: 46px 28px 38px;
+            background:
+                linear-gradient(145deg, rgba(225, 29, 72, 0.14), rgba(56, 189, 248, 0.10), rgba(16, 185, 129, 0.12)),
+                var(--bg-card-strong);
         }
 
         .badge {
             display: inline-block;
-            padding: 6px 16px;
+            padding: 6px 20px;
             border-radius: 999px;
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            font-size: .88rem;
+            border: 1px solid rgba(245, 196, 81, 0.55);
+            background: rgba(245, 196, 81, 0.08);
+            color: var(--gold-soft);
+            font-size: .84rem;
             font-weight: 700;
-            margin-bottom: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            box-shadow: 0 0 18px rgba(245, 196, 81, 0.12);
         }
 
         h1 {
-            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-size: clamp(2.1rem, 5.2vw, 3.35rem);
             font-weight: 800;
-            background: linear-gradient(90deg, #fff, var(--gold), #fff);
+            line-height: 1.14;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, #ffffff 0%, #fde68a 35%, #38bdf8 70%, #ffffff 100%);
+            background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
+            animation: shimmer 8s linear infinite;
         }
 
-        .subtitle { color: var(--muted); max-width: 700px; margin: 0 auto 22px; }
-
-        .personalize-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 22px;
+        @keyframes shimmer {
+            to { background-position: 200% center; }
         }
 
-        .personalize-bar input {
-            padding: 10px 16px;
-            border-radius: 999px;
-            border: 1px solid rgba(245, 196, 81, 0.45);
-            background: rgba(7, 18, 30, 0.75);
-            color: var(--white);
-            min-width: 240px;
+        .subtitle {
+            color: var(--muted);
+            max-width: 720px;
+            margin: 0 auto 28px;
+            font-size: 1.08rem;
         }
 
+        /* Contador estilo tablero futurista elegante */
         .countdown-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(68px, 110px));
-            gap: 12px;
+            grid-template-columns: repeat(4, minmax(72px, 122px));
+            gap: 14px;
             justify-content: center;
-            margin: 12px auto 22px;
+            margin: 10px auto 28px;
         }
 
         .time-box {
-            background: rgba(7, 18, 30, 0.8);
-            border: 1px solid rgba(245, 196, 81, 0.4);
-            border-radius: 16px;
-            padding: 12px 8px;
+            background: linear-gradient(180deg, rgba(15, 32, 58, 0.85), rgba(5, 11, 22, 0.95));
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            border-radius: 20px;
+            padding: 16px 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.08);
         }
-        .time-val { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; display: block; }
-        .time-label { font-size: .75rem; color: var(--gold); text-transform: uppercase; }
+        .time-val {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 800;
+            display: block;
+            font-variant-numeric: tabular-nums;
+            color: #fff;
+            text-shadow: 0 0 16px var(--cyan-glow);
+        }
+        .time-label {
+            font-size: .74rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+        }
 
-        .actions-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .actions-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 
         .btn {
             cursor: pointer; border: none; border-radius: 999px;
-            padding: 11px 20px; font-weight: 700; color: var(--white);
-            display: inline-flex; align-items: center; gap: 8px;
-            transition: transform .15s ease, box-shadow .2s ease;
+            padding: 12px 24px; min-height: 48px;
+            font-weight: 700; font-size: 0.96rem;
+            color: var(--white);
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            transition: transform .16s ease, box-shadow .2s ease, background .2s ease;
         }
         .btn:hover { transform: translateY(-2px); }
-        .btn-gold { background: linear-gradient(135deg, #f5c451, #d99b1e); color: #111827; box-shadow: 0 6px 18px var(--gold-glow); }
-        .btn-red { background: linear-gradient(135deg, #e63946, #b91c1c); box-shadow: 0 6px 18px var(--red-glow); }
-        .btn-green { background: linear-gradient(135deg, var(--emerald-light), var(--emerald)); }
-        .btn-ghost { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+        .btn:active { transform: translateY(0); }
+        .btn:focus-visible, .tab-btn:focus-visible, .memory-card:focus-visible, .trivia-opt:focus-visible, .hm-key:focus-visible, .ttt-cell:focus-visible {
+            outline: 2px solid var(--cyan);
+            outline-offset: 2px;
+        }
+        .btn-gold { background: linear-gradient(135deg, #fde047, #d99b1e); color: #0f172a; box-shadow: 0 8px 22px var(--gold-glow); }
+        .btn-red { background: linear-gradient(135deg, #f43f5e, #be123c); box-shadow: 0 8px 22px var(--red-glow); }
+        .btn-green { background: linear-gradient(135deg, var(--emerald-light), var(--emerald)); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28); }
+        .btn-ghost { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.22); }
+        .btn-ghost:hover { background: rgba(56, 189, 248, 0.16); border-color: var(--cyan); }
+
+        /* Dos columnas editoriales */
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
 
         .section-header { text-align: center; margin-bottom: 18px; }
-        .section-header h2 { color: var(--gold); font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 8px; }
-        .message-copy p { color: var(--muted); margin-bottom: 12px; text-align: left; }
+        .section-header h2 {
+            color: var(--gold-soft);
+            font-size: clamp(1.36rem, 2.8vw, 1.82rem);
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+        .section-header p { color: var(--muted); font-size: 0.98rem; }
+        .message-copy p { color: var(--muted); margin-bottom: 14px; text-align: left; font-size: 1.03rem; }
+        .signature-line {
+            text-align: center !important;
+            color: var(--gold) !important;
+            font-weight: 800;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(245, 196, 81, 0.24);
+            letter-spacing: 0.04em;
+        }
 
         .wish-box {
-            background: rgba(7, 18, 30, 0.72);
-            border: 1px dashed var(--gold);
-            border-radius: 18px;
-            padding: 22px;
+            background: rgba(5, 11, 22, 0.78);
+            border: 1px dashed rgba(56, 189, 248, 0.6);
+            border-radius: 22px;
+            padding: 26px;
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
             font-style: italic;
-            font-size: 1.15rem;
+            font-size: 1.18rem;
+            min-height: 98px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.06);
+            transition: opacity 0.2s ease;
         }
 
-        .tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+        /* Tarjetas de acceso a juegos: amigables para niños y elegantes para adultos */
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
         .tab-btn {
-            padding: 10px 16px; border-radius: 12px; cursor: pointer;
-            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
-            color: var(--white); font-weight: 700;
+            padding: 15px 12px;
+            min-height: 70px;
+            border-radius: 18px;
+            cursor: pointer;
+            background: rgba(5, 11, 22, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.94rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
-        .tab-btn.active { background: linear-gradient(135deg, var(--red), #9b1c26); border-color: var(--gold); }
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--cyan);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.18);
+        }
+        .tab-btn .tab-emoji { font-size: 1.6rem; line-height: 1; }
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.92), rgba(159, 18, 57, 0.95));
+            border-color: var(--gold);
+            box-shadow: 0 8px 24px var(--red-glow), inset 0 1px 0 rgba(255,255,255,0.2);
+        }
 
-        .game-panel { display: none; }
+        .game-panel { display: none; animation: fadeIn 0.26s ease; }
         .game-panel.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
         .game-stats {
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-            background: rgba(7, 18, 30, 0.75); padding: 12px 18px; border-radius: 14px; margin-bottom: 16px;
+            background: rgba(5, 11, 22, 0.82);
+            border: 1px solid var(--border-cyan);
+            padding: 14px 18px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+            font-size: 1.02rem;
         }
-        .stat span { color: var(--gold); font-weight: 800; }
+        .game-stats span { color: var(--gold-soft); font-weight: 800; }
 
-        /* Atrapa regalos */
+        /* 1. Atrapa regalos */
         .catch-board {
-            position: relative; width: 100%; height: 320px;
-            background: radial-gradient(circle at center, #13314c 0%, #091826 100%);
-            border: 2px solid rgba(245, 196, 81, 0.45); border-radius: 18px; overflow: hidden;
+            position: relative; width: 100%; height: 340px;
+            background: radial-gradient(circle at center, #112d4e 0%, #050d1a 100%);
+            border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 22px; overflow: hidden;
         }
         .catch-item {
-            position: absolute; width: 56px; height: 56px; font-size: 2.2rem;
-            border-radius: 50%; border: 2px solid rgba(255,255,255,0.25);
-            background: rgba(255,255,255,0.09); cursor: pointer;
+            position: absolute; width: 66px; height: 66px; font-size: 2.35rem;
+            border-radius: 50%; border: 2px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12); cursor: pointer;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+            transition: transform 0.12s ease;
         }
+        .catch-item:hover { transform: scale(1.14); }
         .catch-message {
             position: absolute; inset: 0; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; gap: 10px;
-            background: rgba(7, 18, 30, 0.82); text-align: center; padding: 20px;
+            align-items: center; justify-content: center; gap: 12px;
+            background: rgba(5, 11, 22, 0.86); text-align: center; padding: 20px;
         }
 
-        /* Memoria */
-        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 480px; margin: 0 auto; }
-        .memory-card { aspect-ratio: 1 / 1; perspective: 800px; cursor: pointer; }
+        /* 2. Memoria */
+        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 500px; margin: 0 auto; }
+        .memory-card {
+            aspect-ratio: 1 / 1; perspective: 800px; cursor: pointer;
+            background: transparent; border: none; padding: 0;
+        }
         .memory-inner { position: relative; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
         .memory-card.flipped .memory-inner, .memory-card.matched .memory-inner { transform: rotateY(180deg); }
         .memory-front, .memory-back {
-            position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden;
-            display: flex; align-items: center; justify-content: center; font-size: 2.2rem;
+            position: absolute; inset: 0; border-radius: 18px; backface-visibility: hidden;
+            display: flex; align-items: center; justify-content: center; font-size: 2.3rem;
         }
-        .memory-front { background: linear-gradient(135deg, var(--emerald), #0a5233); border: 2px solid var(--gold); }
-        .memory-back { background: #fff; color: #0f172a; border: 2px solid var(--red); transform: rotateY(180deg); }
-        .memory-card.matched .memory-back { background: #fef08a; border-color: var(--emerald); }
+        .memory-front {
+            background: linear-gradient(135deg, #065f46, #0f766e);
+            border: 1px solid rgba(245, 196, 81, 0.7);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+        }
+        .memory-back { background: #ffffff; color: #0f172a; border: 2px solid var(--red); transform: rotateY(180deg); }
+        .memory-card.matched .memory-back { background: #fef08a; border-color: var(--emerald-light); }
 
-        /* Trivia */
-        .trivia-question { font-size: 1.2rem; margin-bottom: 14px; }
-        .trivia-options { display: grid; gap: 10px; }
+        /* 3. Trivia */
+        .trivia-question { font-size: 1.24rem; margin-bottom: 16px; }
+        .trivia-options { display: grid; gap: 12px; }
         .trivia-opt {
-            text-align: left; padding: 12px 16px; border-radius: 12px;
-            background: rgba(15, 23, 42, 0.9); border: 1px solid #475569; color: var(--white); cursor: pointer;
+            text-align: left; padding: 15px 18px; min-height: 54px; border-radius: 14px;
+            background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.4); color: var(--white);
+            cursor: pointer; font-size: 1.02rem; font-weight: 600;
+            transition: border-color 0.15s ease, background 0.15s ease;
         }
-        .trivia-opt.ok { background: #15803d; border-color: #4ade80; font-weight: 700; }
-        .trivia-opt.bad { background: #991b1b; border-color: #f87171; font-weight: 700; }
-        .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: rgba(245,196,81,0.12); border: 1px solid var(--gold); }
+        .trivia-opt:hover:not(:disabled) { border-color: var(--cyan); background: rgba(30, 41, 59, 0.96); }
+        .trivia-opt.ok { background: #059669; border-color: #6ee7b7; font-weight: 700; }
+        .trivia-opt.bad { background: #be123c; border-color: #fda4af; font-weight: 700; }
+        .feedback {
+            margin-top: 16px; padding: 14px 18px; border-radius: 14px;
+            background: rgba(245,196,81,0.12); border: 1px solid var(--gold); font-weight: 700;
+        }
 
-        /* Ahorcado */
+        /* 4. Ahorcado */
         .hangman-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center; }
-        .snowman-box { background: rgba(7,18,30,.75); border-radius: 18px; padding: 16px; text-align: center; }
-        .hm-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0; font-size: 1.8rem; font-weight: 800; }
-        .hm-slot { width: 34px; border-bottom: 3px solid var(--gold); text-align: center; min-height: 40px; }
-        .hm-keyboard { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 16px; }
-        .hm-key { width: 38px; height: 40px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #fff; font-weight: 700; cursor: pointer; }
-        .hm-key.ok { background: #15803d; }
-        .hm-key.bad { background: #7f1d1d; opacity: .55; }
+        .snowman-box { background: rgba(5,11,22,.82); border-radius: 20px; padding: 16px; text-align: center; border: 1px solid var(--border-cyan); }
+        .hm-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0; font-size: 1.9rem; font-weight: 800; }
+        .hm-slot { width: 36px; border-bottom: 3px solid var(--cyan); text-align: center; min-height: 44px; }
+        .hm-keyboard { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+        .hm-key { width: 44px; height: 46px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.45); background: #132238; color: #fff; font-weight: 800; font-size: 1.02rem; cursor: pointer; transition: all 0.15s ease; }
+        .hm-key:hover { border-color: var(--cyan); }
+        .hm-key.ok { background: #059669; border-color: #6ee7b7; }
+        .hm-key.bad { background: #881337; opacity: .5; }
 
-        /* Tres en raya */
-        .ttt-score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 360px; margin: 0 auto 14px; text-align: center; }
-        .ttt-score > div { background: rgba(7,18,30,.8); padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); }
-        .ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 320px; margin: 0 auto 16px; }
-        .ttt-cell { height: 92px; border-radius: 16px; border: 2px solid rgba(245,196,81,.35); background: rgba(7,18,30,.85); font-size: 2.6rem; cursor: pointer; }
-        .ttt-cell.win { background: rgba(21,163,101,.35); border-color: #4ade80; }
+        /* 5. Tres en raya */
+        .ttt-score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 380px; margin: 0 auto 14px; text-align: center; }
+        .ttt-score > div { background: rgba(5,11,22,.85); padding: 12px; border-radius: 16px; border: 1px solid var(--border-cyan); }
+        .ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 340px; margin: 0 auto 16px; }
+        .ttt-cell { height: 98px; border-radius: 20px; border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(5,11,22,.88); font-size: 2.8rem; cursor: pointer; transition: all 0.15s ease; }
+        .ttt-cell:hover { border-color: var(--gold); box-shadow: 0 0 14px var(--gold-glow); }
+        .ttt-cell.win { background: rgba(16,185,129,.35); border-color: #6ee7b7; }
 
-        /* Sopa de letras */
+        /* 6. Sopa de letras */
         .ws-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: start; }
         @media (max-width: 780px) { .ws-layout { grid-template-columns: 1fr; } }
         .ws-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        .ws-list li { padding: 8px 12px; border-radius: 10px; background: rgba(7,18,30,.75); font-weight: 700; }
-        .ws-list li.found { color: #86efac; text-decoration: line-through; border: 1px solid #4ade80; }
-        .ws-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; max-width: 440px; margin: 0 auto; touch-action: none; }
-        .ws-cell { aspect-ratio: 1/1; border-radius: 8px; background: #1e293b; border: 1px solid #475569; display: flex; align-items: center; justify-content: center; font-weight: 800; cursor: pointer; user-select: none; }
-        .ws-cell.selected { background: #d97706; color: #0f172a; }
-        .ws-cell.found { background: #15803d; border-color: #4ade80; }
+        .ws-list li { padding: 10px 12px; border-radius: 12px; background: rgba(5,11,22,.82); font-weight: 700; border: 1px solid rgba(255,255,255,0.12); }
+        .ws-list li.found { color: #6ee7b7; text-decoration: line-through; border-color: #34d399; }
+        .ws-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; max-width: 460px; margin: 0 auto; touch-action: none; }
+        .ws-cell { aspect-ratio: 1/1; border-radius: 10px; background: #132238; border: 1px solid rgba(148, 163, 184, 0.4); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.05rem; cursor: pointer; user-select: none; }
+        .ws-cell.selected { background: var(--gold); color: #0f172a; }
+        .ws-cell.found { background: #059669; border-color: #6ee7b7; }
 
-        .game-banner { text-align: center; margin-top: 12px; font-weight: 700; color: var(--gold); }
-        footer { text-align: center; color: var(--muted); font-size: .92rem; padding: 12px 0 24px; }
+        .game-banner { text-align: center; margin-top: 14px; font-weight: 800; color: var(--gold-soft); min-height: 26px; font-size: 1.06rem; }
+        footer { text-align: center; color: var(--muted); font-size: .95rem; padding: 14px 0 28px; }
+
+        @media (max-width: 640px) {
+            .top-nav-inner { justify-content: center; }
+            .container { padding-top: 138px; }
+            .lights-string { top: 96px; }
+            header, .card { padding: 24px 16px; }
+        }
+
+        @media print {
+            body { background: #fff !important; color: #0f172a !important; }
+            body::before, .top-nav, #bg-canvas, .lights-string, .actions-row, #games-section { display: none !important; }
+            .container { padding-top: 20px; }
+            header, .card { background: #fff !important; border: 2px solid #d99b1e !important; box-shadow: none !important; }
+            header::before, .card::before { display: none; }
+            h1 { -webkit-text-fill-color: #b45309 !important; background: none !important; animation: none; }
+            .subtitle, .message-copy p, footer { color: #334155 !important; }
+            .section-header h2, .time-label, .signature-line { color: #92400e !important; }
+            .time-val { color: #0f172a !important; text-shadow: none; }
+        }
     </style>
 </head>
 <body>
+    <!-- Barra de navegación limpia y fija -->
+    <nav class="top-nav" aria-label="Accesos rápidos">
+        <div class="top-nav-inner">
+            <a class="nav-brand" href="#inicio">SYNERGIA S.A.</a>
+            <div class="nav-links">
+                <a class="nav-link" href="#inicio">🏠 Inicio</a>
+                <a class="nav-link" href="#mensaje">💌 Mensaje</a>
+                <a class="nav-link" href="#deseos">🌟 Deseos</a>
+                <a class="nav-link" href="#games-section">🎮 Juegos</a>
+            </div>
+        </div>
+    </nav>
+
     <canvas id="bg-canvas"></canvas>
     <div class="lights-string" id="lights-string" aria-hidden="true"></div>
 
     <main class="container">
-        <header>
-            <span class="badge">✨ Celebración de Fin de Año — SYNERGIA S.A. ✨</span>
+        <header id="inicio">
+            <div><span class="badge">✨ Celebración de Fin de Año — SYNERGIA S.A. ✨</span></div>
             <h1 id="hero-title">¡Feliz Navidad y Próspero Año Nuevo 2027!</h1>
             <p class="subtitle">Que la magia de la Navidad ilumine tu hogar y que el 2027 llegue lleno de salud, alegría, paz y grandes momentos.</p>
 
-            <div class="personalize-bar">
-                <input type="text" id="recipient-input" placeholder="Dedicatoria opcional (ej. Equipo de Ventas)" maxlength="50">
-                <button class="btn btn-ghost" id="copy-greeting-btn" type="button">📋 Copiar Saludo</button>
-            </div>
-
-            <div class="countdown-grid">
+            <div class="countdown-grid" aria-label="Cuenta regresiva para Año Nuevo 2027">
                 <div class="time-box"><span class="time-val" id="days">00</span><span class="time-label">Días</span></div>
                 <div class="time-box"><span class="time-val" id="hours">00</span><span class="time-label">Horas</span></div>
                 <div class="time-box"><span class="time-val" id="minutes">00</span><span class="time-label">Min</span></div>
@@ -291,16 +530,25 @@
             <div class="actions-row">
                 <button class="btn btn-gold" id="fireworks-btn" type="button">🎆 Fuegos Artificiales</button>
                 <button class="btn btn-ghost" id="sound-btn" type="button" aria-pressed="true">🔊 Sonido: ON</button>
+                <button class="btn btn-ghost" id="print-btn" type="button">🖨️ Imprimir Tarjeta</button>
             </div>
         </header>
 
-        <section class="card message-copy">
-            <div class="section-header"><h2>🌟 NAVIDAD: EL VALOR DE ESTAR JUNTOS</h2></div>
-            <p>La Navidad es mucho más que una celebración; es una oportunidad para detenernos, mirar el camino recorrido y recordar aquello que verdaderamente da sentido a nuestras vidas: la familia, el amor y la unión.</p>
-            <p>A todos quienes forman parte de nuestra historia, gracias por su confianza y compromiso. Deseamos que esta Navidad llegue a cada hogar con paz, alegría y esperanza.</p>
-        </section>
+        <div class="editorial-grid" id="mensaje">
+            <section class="card message-copy">
+                <div class="section-header"><h2>🌟 El Valor de Estar Juntos</h2></div>
+                <p>La Navidad es mucho más que una celebración; es una oportunidad para detenernos, mirar el camino recorrido y recordar aquello que verdaderamente da sentido a nuestras vidas: la familia, el amor y la unión.</p>
+                <p>A todos quienes forman parte de nuestra historia, gracias por su confianza y compromiso. Deseamos que esta Navidad llegue a cada hogar con paz, alegría y esperanza.</p>
+            </section>
 
-        <section class="card">
+            <section class="card message-copy">
+                <div class="section-header"><h2>🌟 Nuevos Sueños y Oportunidades</h2></div>
+                <p>En <strong>SYNERGIA S.A.</strong> renovamos nuestro compromiso de seguir trabajando con responsabilidad, innovación y cercanía junto a accionistas, clientes, proveedores y colaboradores.</p>
+                <p class="signature-line">¡FELIZ NAVIDAD Y PRÓSPERO AÑO NUEVO 2027! — SYNERGIA S.A.</p>
+            </section>
+        </div>
+
+        <section class="card" id="deseos">
             <div class="section-header">
                 <h2>🌟 Generador de Deseos y Propósitos 2027</h2>
                 <p>Descubre una frase inspiradora para el nuevo año.</p>
@@ -312,29 +560,35 @@
             </div>
         </section>
 
-        <section class="card message-copy">
-            <div class="section-header"><h2>🌟 UN NUEVO AÑO, NUEVOS SUEÑOS Y OPORTUNIDADES</h2></div>
-            <p>En <strong>SYNERGIA S.A.</strong> renovamos nuestro compromiso de seguir trabajando con responsabilidad, innovación y cercanía junto a accionistas, clientes, proveedores y colaboradores.</p>
-            <p style="text-align:center; color:var(--gold); font-weight:800; margin-top:14px;">¡FELIZ NAVIDAD Y PRÓSPERO AÑO NUEVO 2027! — SYNERGIA S.A.</p>
-        </section>
-
-        <section class="card">
+        <section class="card" id="games-section">
             <div class="section-header">
                 <h2>🎮 Juegos Interactivos</h2>
-                <p>Elige un mini-juego y celebra las fiestas.</p>
+                <p>Elige un mini-juego y celebra las fiestas en familia.</p>
             </div>
 
-            <div class="tabs" role="tablist">
-                <button class="tab-btn active" data-tab="catch-game" type="button">🎁 Atrapa los Regalos</button>
-                <button class="tab-btn" data-tab="memory-game" type="button">🎄 Memoria</button>
-                <button class="tab-btn" data-tab="trivia" type="button">❓ Trivia</button>
-                <button class="tab-btn" data-tab="hangman" type="button">⛄ Ahorcado</button>
-                <button class="tab-btn" data-tab="tictactoe" type="button">🎅 Tres en Raya</button>
-                <button class="tab-btn" data-tab="wordsearch" type="button">🔎 Sopa de Letras</button>
+            <div class="tabs" role="tablist" aria-label="Mini-juegos navideños">
+                <button class="tab-btn active" role="tab" aria-selected="true" data-tab="catch-game" type="button">
+                    <span class="tab-emoji">🎁</span><span>Atrapa Regalos</span>
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="memory-game" type="button">
+                    <span class="tab-emoji">🎄</span><span>Memoria</span>
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="trivia" type="button">
+                    <span class="tab-emoji">❓</span><span>Trivia</span>
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="hangman" type="button">
+                    <span class="tab-emoji">⛄</span><span>Ahorcado</span>
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="tictactoe" type="button">
+                    <span class="tab-emoji">🎅</span><span>Tres en Raya</span>
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="wordsearch" type="button">
+                    <span class="tab-emoji">🔎</span><span>Sopa de Letras</span>
+                </button>
             </div>
 
             <!-- 1. Atrapa regalos -->
-            <div class="game-panel active" id="catch-game">
+            <div class="game-panel active" role="tabpanel" id="catch-game">
                 <div class="game-stats">
                     <div>Puntos: <span id="catch-score">0</span></div>
                     <div>Tiempo: <span id="catch-time">30</span>s</div>
@@ -342,14 +596,14 @@
                 </div>
                 <div class="catch-board" id="catch-board">
                     <div class="catch-message" id="catch-overlay">
-                        <div style="font-size:2.3rem;">🎁 vs 🪨</div>
+                        <div style="font-size:2.4rem;">🎁 vs 🪨</div>
                         <p>Atrapa regalos (+10) y evita el carbón (-5).</p>
                     </div>
                 </div>
             </div>
 
             <!-- 2. Memoria -->
-            <div class="game-panel" id="memory-game">
+            <div class="game-panel" role="tabpanel" id="memory-game">
                 <div class="game-stats">
                     <div>Movimientos: <span id="memory-moves">0</span></div>
                     <div>Parejas: <span id="memory-pairs">0</span> / 6</div>
@@ -360,9 +614,9 @@
             </div>
 
             <!-- 3. Trivia -->
-            <div class="game-panel" id="trivia">
+            <div class="game-panel" role="tabpanel" id="trivia">
                 <div class="game-stats">
-                    <div>Pregunta: <span id="trivia-counter">1 / 10</span></div>
+                    <div>Pregunta: <span id="trivia-counter">1 / 5</span></div>
                     <div>Puntos: <span id="trivia-score">0</span></div>
                     <button class="btn btn-green" id="trivia-reset-btn" type="button">🔄 Reiniciar</button>
                 </div>
@@ -381,7 +635,7 @@
             </div>
 
             <!-- 4. Ahorcado -->
-            <div class="game-panel" id="hangman">
+            <div class="game-panel" role="tabpanel" id="hangman">
                 <div class="game-stats">
                     <div>Errores: <span id="hm-errors">0</span> / 6</div>
                     <div id="hm-hint" style="color:var(--gold); font-weight:700;"></div>
@@ -389,7 +643,7 @@
                 </div>
                 <div class="hangman-layout">
                     <div class="snowman-box">
-                        <svg viewBox="0 0 220 220" width="200" height="200">
+                        <svg viewBox="0 0 220 220" width="200" height="200" aria-label="Muñeco de nieve">
                             <ellipse cx="110" cy="200" rx="85" ry="12" fill="#e2e8f0" opacity=".3"/>
                             <circle id="sm-part-1" cx="110" cy="158" r="38" fill="#f8fafc" style="display:none"/>
                             <circle id="sm-part-2" cx="110" cy="105" r="28" fill="#f8fafc" style="display:none"/>
@@ -417,8 +671,8 @@
             </div>
 
             <!-- 5. Tres en raya -->
-            <div class="game-panel" id="tictactoe">
-                <div class="actions-row" style="margin-bottom:12px;">
+            <div class="game-panel" role="tabpanel" id="tictactoe">
+                <div class="actions-row" style="margin-bottom:14px;">
                     <button class="btn btn-red" id="ttt-mode-ai" type="button">🤖 Vs. IA</button>
                     <button class="btn btn-ghost" id="ttt-mode-pvp" type="button">👥 2 Jugadores</button>
                     <button class="btn btn-gold" id="ttt-reset-btn" type="button">🔄 Reiniciar</button>
@@ -433,7 +687,7 @@
             </div>
 
             <!-- 6. Sopa de letras -->
-            <div class="game-panel" id="wordsearch">
+            <div class="game-panel" role="tabpanel" id="wordsearch">
                 <div class="game-stats">
                     <div>Encontradas: <span id="ws-found-count">0</span> / 6</div>
                     <button class="btn btn-gold" id="ws-reset-btn" type="button">🔄 Nueva Sopa</button>
@@ -452,19 +706,25 @@
     </main>
 
     <script>
-        /* Sonido simple con Web Audio API */
+        /* Sonido con Web Audio API */
         let soundEnabled = true;
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         let audioCtx;
-        function playTone(freq = 580, duration = 0.12) {
+        function playTone(freq = 580, duration = 0.14) {
             if (!soundEnabled || !AudioCtx) return;
-            audioCtx = audioCtx || new AudioCtx();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.frequency.value = freq;
-            gain.gain.value = 0.06;
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(); osc.stop(audioCtx.currentTime + duration);
+            try {
+                audioCtx = audioCtx || new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + duration);
+            } catch { /* ignorar */ }
         }
 
         document.getElementById('sound-btn').addEventListener('click', (e) => {
@@ -472,41 +732,39 @@
             e.currentTarget.textContent = soundEnabled ? '🔊 Sonido: ON' : '🔇 Sonido: OFF';
             e.currentTarget.setAttribute('aria-pressed', String(soundEnabled));
         });
+        document.getElementById('print-btn').addEventListener('click', () => window.print());
 
-        /* Personalización y copiado */
-        const recipientInput = document.getElementById('recipient-input');
-        const heroTitle = document.getElementById('hero-title');
-        recipientInput.addEventListener('input', () => {
-            const val = recipientInput.value.trim();
-            heroTitle.textContent = val
-                ? `¡Feliz Navidad y Próspero Año Nuevo 2027, ${val}!`
-                : '¡Feliz Navidad y Próspero Año Nuevo 2027!';
-        });
-
+        /* Copiar texto con fallback para file:// */
         async function copyText(text, btn) {
+            const prev = btn.textContent;
+            let ok = false;
             try {
                 await navigator.clipboard.writeText(text);
-                const prev = btn.textContent;
-                btn.textContent = '✅ Copiado';
-                setTimeout(() => (btn.textContent = prev), 1400);
-            } catch { /* ignorar si el navegador bloquea */ }
+                ok = true;
+            } catch {
+                const ta = document.createElement('textarea');
+                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { ok = document.execCommand('copy'); } catch { ok = false; }
+                ta.remove();
+            }
+            btn.textContent = ok ? '✅ Copiado' : '⚠️ No disponible';
+            setTimeout(() => (btn.textContent = prev), 1500);
         }
 
-        document.getElementById('copy-greeting-btn').addEventListener('click', (e) => {
-            copyText(`${heroTitle.textContent} — Con los mejores deseos de SYNERGIA S.A.`, e.currentTarget);
-        });
-
-        /* Luces */
-        (() => {
+        /* Luces adaptables */
+        function buildLights() {
             const el = document.getElementById('lights-string');
-            const colors = ['red', 'gold', 'green', 'blue'];
-            const count = Math.max(12, Math.floor(window.innerWidth / 55));
+            el.innerHTML = '';
+            const colors = ['gold', 'cyan', 'red', 'green'];
+            const count = Math.max(10, Math.floor(window.innerWidth / 64));
             for (let i = 0; i < count; i++) {
                 const bulb = document.createElement('div');
                 bulb.className = `bulb ${colors[i % colors.length]}`;
                 el.appendChild(bulb);
             }
-        })();
+        }
+        buildLights();
 
         /* Canvas unificado: nieve + fuegos artificiales */
         const canvas = document.getElementById('bg-canvas');
@@ -514,17 +772,23 @@
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let cw = canvas.width = window.innerWidth;
         let ch = canvas.height = window.innerHeight;
-        window.addEventListener('resize', () => { cw = canvas.width = window.innerWidth; ch = canvas.height = window.innerHeight; });
+        let rafId = null;
 
-        const flakes = Array.from({ length: reducedMotion ? 20 : 75 }, () => ({
+        window.addEventListener('resize', () => {
+            cw = canvas.width = window.innerWidth;
+            ch = canvas.height = window.innerHeight;
+            buildLights();
+        });
+
+        const flakes = Array.from({ length: reducedMotion ? 16 : 64 }, () => ({
             x: Math.random() * cw, y: Math.random() * ch,
-            r: Math.random() * 2.5 + 1, vy: Math.random() * 1.1 + 0.4, vx: Math.random() * 0.6 - 0.3,
-            a: Math.random() * 0.6 + 0.25
+            r: Math.random() * 2.4 + 0.9, vy: Math.random() * 1.0 + 0.35, vx: Math.random() * 0.5 - 0.25,
+            a: Math.random() * 0.5 + 0.2
         }));
         let particles = [];
-        const palette = ['#f5c451', '#ff4d5a', '#22e081', '#38bdf8', '#ffffff'];
+        const palette = ['#fde047', '#38bdf8', '#fb7185', '#34d399', '#ffffff'];
 
-        function launchFirework(x = Math.random() * cw * 0.8 + cw * 0.1, y = Math.random() * ch * 0.4 + ch * 0.1) {
+        function launchFirework(x = Math.random() * cw * 0.8 + cw * 0.1, y = Math.random() * ch * 0.38 + ch * 0.1) {
             playTone(740, 0.16);
             const color = palette[Math.floor(Math.random() * palette.length)];
             for (let i = 0; i < 42; i++) {
@@ -538,6 +802,7 @@
         });
 
         function animateCanvas() {
+            if (document.hidden) { rafId = null; return; }
             ctx.clearRect(0, 0, cw, ch);
             for (const f of flakes) {
                 f.y += f.vy; f.x += f.vx;
@@ -553,49 +818,71 @@
                 ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2); ctx.fill();
             }
             ctx.globalAlpha = 1;
-            requestAnimationFrame(animateCanvas);
+            rafId = requestAnimationFrame(animateCanvas);
         }
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && !rafId) animateCanvas(); });
 
         /* Cuenta regresiva */
-        const target2027 = new Date('2027-01-01T00:00:00').getTime();
-        function updateCountdown() {
-            const diff = Math.max(0, target2027 - Date.now());
-            const pad = (n) => String(Math.floor(n)).padStart(2, '0');
-            document.getElementById('days').textContent = pad(diff / 86400000);
-            document.getElementById('hours').textContent = pad((diff / 3600000) % 24);
-            document.getElementById('minutes').textContent = pad((diff / 60000) % 60);
-            document.getElementById('seconds').textContent = pad((diff / 1000) % 60);
+        const daysEl = document.getElementById('days');
+        if (daysEl) {
+            const target2027 = new Date('2027-01-01T00:00:00').getTime();
+            function updateCountdown() {
+                const diff = Math.max(0, target2027 - Date.now());
+                const pad = (n) => String(Math.floor(n)).padStart(2, '0');
+                daysEl.textContent = pad(diff / 86400000);
+                document.getElementById('hours').textContent = pad((diff / 3600000) % 24);
+                document.getElementById('minutes').textContent = pad((diff / 60000) % 60);
+                document.getElementById('seconds').textContent = pad((diff / 1000) % 60);
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
         }
-        updateCountdown(); setInterval(updateCountdown, 1000);
 
-        /* Deseos */
+        /* Deseos sin repetir */
         const wishes = [
             'Que el 2027 te regale salud, serenidad y motivos diarios para sonreír.',
             'Propósito 2027: Cuidar tu mente, disfrutar lo simple y abrazar más fuerte.',
             'Que cada desafío se convierta en aprendizaje y cada meta en celebración.',
-            'Que la paz de la Navidad permanezca en tu hogar los 365 días.'
+            'Que la paz de la Navidad permanezca en tu hogar los 365 días del año.',
+            'Que la energía, la unión y la esperanza guíen cada uno de tus proyectos.'
         ];
+        let lastWishIdx = -1;
         const wishEl = document.getElementById('wish-text');
         document.getElementById('wish-btn').addEventListener('click', () => {
-            const msg = wishes[Math.floor(Math.random() * wishes.length)];
-            wishEl.textContent = `"${msg}"`;
+            let idx;
+            do { idx = Math.floor(Math.random() * wishes.length); } while (idx === lastWishIdx && wishes.length > 1);
+            lastWishIdx = idx;
+            wishEl.style.opacity = '0';
+            setTimeout(() => { wishEl.textContent = `"${wishes[idx]}"`; wishEl.style.opacity = '1'; }, 140);
             playTone(660, 0.1);
         });
         document.getElementById('copy-wish-btn').addEventListener('click', (e) => copyText(wishEl.textContent, e.currentTarget));
 
-        /* Pestañas + limpieza de juego 1 */
-        let catchTimer, spawnTimer, isCatchPlaying = false;
+        /* Pestañas de juegos */
+        let catchTimer = null, spawnTimer = null, isCatchPlaying = false;
+        const catchTimeouts = new Set();
         function stopCatchGame() {
             isCatchPlaying = false;
             clearInterval(catchTimer); clearInterval(spawnTimer);
+            catchTimeouts.forEach((id) => clearTimeout(id));
+            catchTimeouts.clear();
         }
-        document.querySelectorAll('.tab-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                stopCatchGame();
-                document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-                document.querySelectorAll('.game-panel').forEach((p) => p.classList.remove('active'));
-                btn.classList.add('active');
-                document.getElementById(btn.dataset.tab).classList.add('active');
+        const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+        function activateTab(btn) {
+            stopCatchGame();
+            tabButtons.forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle('active', active);
+                b.setAttribute('aria-selected', String(active));
+            });
+            document.querySelectorAll('.game-panel').forEach((p) => p.classList.remove('active'));
+            document.getElementById(btn.dataset.tab).classList.add('active');
+        }
+        tabButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => activateTab(btn));
+            btn.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') { const next = tabButtons[(idx + 1) % tabButtons.length]; next.focus(); activateTab(next); }
+                if (e.key === 'ArrowLeft') { const prev = tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length]; prev.focus(); activateTab(prev); }
             });
         });
 
@@ -605,19 +892,18 @@
         document.getElementById('catch-start-btn').addEventListener('click', () => {
             stopCatchGame();
             catchBoard.querySelectorAll('.catch-item').forEach((n) => n.remove());
-            let score = 0, time = 30;
-            isCatchPlaying = true;
+            let score = 0, time = 30; isCatchPlaying = true;
             document.getElementById('catch-score').textContent = '0';
             document.getElementById('catch-time').textContent = '30';
             catchOverlay.classList.add('hidden');
-
             const spawn = () => {
                 if (!isCatchPlaying) return;
                 const isGift = Math.random() < 0.72;
                 const item = document.createElement('button');
                 item.type = 'button'; item.className = 'catch-item'; item.textContent = isGift ? '🎁' : '🪨';
-                item.style.left = `${Math.random() * Math.max(10, catchBoard.clientWidth - 66)}px`;
-                item.style.top = `${Math.random() * Math.max(10, catchBoard.clientHeight - 66)}px`;
+                item.setAttribute('aria-label', isGift ? 'Regalo (+10)' : 'Carbón (-5)');
+                item.style.left = `${Math.random() * Math.max(10, catchBoard.clientWidth - 76)}px`;
+                item.style.top = `${Math.random() * Math.max(10, catchBoard.clientHeight - 76)}px`;
                 item.addEventListener('click', () => {
                     score = Math.max(0, score + (isGift ? 10 : -5));
                     document.getElementById('catch-score').textContent = String(score);
@@ -625,7 +911,8 @@
                     item.remove();
                 });
                 catchBoard.appendChild(item);
-                setTimeout(() => item.remove(), 1150);
+                const tId = setTimeout(() => { item.remove(); catchTimeouts.delete(tId); }, 1150);
+                catchTimeouts.add(tId);
             };
             spawn();
             spawnTimer = setInterval(spawn, 650);
@@ -633,8 +920,12 @@
                 time--; document.getElementById('catch-time').textContent = String(time);
                 if (time <= 0) {
                     stopCatchGame();
+                    catchBoard.querySelectorAll('.catch-item').forEach((n) => n.remove());
                     catchOverlay.classList.remove('hidden');
-                    catchOverlay.innerHTML = `<div style="font-size:2rem;">🎉 ¡Tiempo terminado!</div><p>Puntaje: <strong>${score}</strong></p>`;
+                    catchOverlay.replaceChildren();
+                    const t = document.createElement('div'); t.style.fontSize = '2rem'; t.textContent = '🎉 ¡Tiempo terminado!';
+                    const p = document.createElement('p'); p.textContent = `Puntaje final: ${score}`;
+                    catchOverlay.append(t, p);
                     launchFirework();
                 }
             }, 1000);
@@ -650,9 +941,10 @@
             document.getElementById('memory-pairs').textContent = '0';
             document.getElementById('memory-banner').textContent = '';
             const deck = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
-            deck.forEach((emo) => {
-                const card = document.createElement('div');
-                card.className = 'memory-card'; card.dataset.emoji = emo;
+            deck.forEach((emo, i) => {
+                const card = document.createElement('button');
+                card.type = 'button'; card.className = 'memory-card'; card.dataset.emoji = emo;
+                card.setAttribute('aria-label', `Carta ${i + 1}`);
                 card.innerHTML = `<div class="memory-inner"><div class="memory-front">❄️</div><div class="memory-back">${emo}</div></div>`;
                 card.addEventListener('click', () => {
                     if (lockMem || card === firstCard || card.classList.contains('matched')) return;
@@ -726,7 +1018,7 @@
         });
         document.getElementById('trivia-reset-btn').addEventListener('click', initTrivia);
 
-        /* Juego 4: Ahorcado (con teclado físico) */
+        /* Juego 4: Ahorcado */
         const hmWords = [
             { w: 'VILLANCICO', h: 'Canto navideño' }, { w: 'NOCHEBUENA', h: '24 de diciembre' },
             { w: 'TRINEO', h: 'Vehículo de Santa' }, { w: 'BRINDIS', h: 'Medianoche de Año Nuevo' }
@@ -782,11 +1074,16 @@
         });
         document.getElementById('hm-reset-btn').addEventListener('click', initHangman);
 
-        /* Juego 5: Tres en raya (IA con prioridad ganar/bloquear) */
-        let tttBoard = Array(9).fill(''), tttTurn = 'X', tttMode = 'ai', tttActive = true;
+        /* Juego 5: Tres en raya */
+        let tttBoard = Array(9).fill(''), tttTurn = 'X', tttMode = 'ai', tttActive = true, aiTimeout = null;
         const tttScore = { X: 0, O: 0, D: 0 };
         const winLines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-        function resetTic() { tttBoard.fill(''); tttTurn = 'X'; tttActive = true; document.getElementById('ttt-status').textContent = 'Turno de: 🎅'; renderTic(); }
+        function resetTic() {
+            clearTimeout(aiTimeout); aiTimeout = null;
+            tttBoard.fill(''); tttTurn = 'X'; tttActive = true;
+            document.getElementById('ttt-status').textContent = 'Turno de: 🎅';
+            renderTic();
+        }
         function renderTic(combo = []) {
             const b = document.getElementById('ttt-board'); b.innerHTML = '';
             tttBoard.forEach((v, i) => {
@@ -817,7 +1114,7 @@
             document.getElementById('ttt-status').textContent = `Turno de: ${tttTurn === 'X' ? '🎅' : '🎄'}`;
             renderTic();
             if (tttMode === 'ai' && tttTurn === 'O' && tttActive) {
-                setTimeout(() => {
+                aiTimeout = setTimeout(() => {
                     const empty = tttBoard.map((v, idx) => (v ? null : idx)).filter((v) => v !== null);
                     const pickLine = (p) => {
                         for (const [a,b,c] of winLines) {
@@ -832,10 +1129,16 @@
             }
         }
         document.getElementById('ttt-reset-btn').addEventListener('click', resetTic);
-        document.getElementById('ttt-mode-ai').addEventListener('click', () => { tttMode = 'ai'; resetTic(); });
-        document.getElementById('ttt-mode-pvp').addEventListener('click', () => { tttMode = 'pvp'; resetTic(); });
+        document.getElementById('ttt-mode-ai').addEventListener('click', (e) => {
+            tttMode = 'ai'; e.currentTarget.className = 'btn btn-red';
+            document.getElementById('ttt-mode-pvp').className = 'btn btn-ghost'; resetTic();
+        });
+        document.getElementById('ttt-mode-pvp').addEventListener('click', (e) => {
+            tttMode = 'pvp'; e.currentTarget.className = 'btn btn-red';
+            document.getElementById('ttt-mode-ai').className = 'btn btn-ghost'; resetTic();
+        });
 
-        /* Juego 6: Sopa de letras (listener único) */
+        /* Juego 6: Sopa de letras */
         const wsWords = ['PAZ', 'AMOR', 'NIEVE', 'LUZ', 'ARBOL', 'RENO'];
         let wsGrid = [], wsFound = new Set(), wsSelecting = false, wsStart = null, wsCells = [];
         window.addEventListener('pointerup', () => {
@@ -859,21 +1162,28 @@
             wsCells = [];
         });
         function initWordSearch() {
-            wsFound.clear(); wsGrid = Array.from({ length: 8 }, () => Array(8).fill(''));
+            wsFound.clear();
             document.getElementById('ws-found-count').textContent = '0';
             document.getElementById('ws-win').classList.add('hidden');
             const dirs = [[0,1],[1,0],[1,1],[0,-1]];
-            wsWords.forEach((word) => {
-                for (let t = 0; t < 150; t++) {
-                    const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
-                    const r0 = Math.floor(Math.random() * 8), c0 = Math.floor(Math.random() * 8);
-                    const r1 = r0 + dr * (word.length - 1), c1 = c0 + dc * (word.length - 1);
-                    if (r1 < 0 || r1 >= 8 || c1 < 0 || c1 >= 8) continue;
-                    if ([...word].some((ch, k) => wsGrid[r0+dr*k][c0+dc*k] && wsGrid[r0+dr*k][c0+dc*k] !== ch)) continue;
-                    [...word].forEach((ch, k) => { wsGrid[r0+dr*k][c0+dc*k] = ch; });
-                    break;
+            let allPlaced = false;
+            for (let attempt = 0; attempt < 20 && !allPlaced; attempt++) {
+                wsGrid = Array.from({ length: 8 }, () => Array(8).fill(''));
+                allPlaced = true;
+                for (const word of wsWords) {
+                    let placed = false;
+                    for (let t = 0; t < 180; t++) {
+                        const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+                        const r0 = Math.floor(Math.random() * 8), c0 = Math.floor(Math.random() * 8);
+                        const r1 = r0 + dr * (word.length - 1), c1 = c0 + dc * (word.length - 1);
+                        if (r1 < 0 || r1 >= 8 || c1 < 0 || c1 >= 8) continue;
+                        if ([...word].some((ch, k) => wsGrid[r0+dr*k][c0+dc*k] && wsGrid[r0+dr*k][c0+dc*k] !== ch)) continue;
+                        [...word].forEach((ch, k) => { wsGrid[r0+dr*k][c0+dc*k] = ch; });
+                        placed = true; break;
+                    }
+                    if (!placed) { allPlaced = false; break; }
                 }
-            });
+            }
             const abc = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
             for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (!wsGrid[r][c]) wsGrid[r][c] = abc[Math.floor(Math.random() * abc.length)];
             renderWsList();
