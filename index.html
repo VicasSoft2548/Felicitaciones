@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,10 +25,19 @@
             --border-cyan: rgba(56, 189, 248, 0.22);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        .hidden { display: none !important; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-        html { scroll-behavior: smooth; }
+        .hidden {
+            display: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
@@ -67,7 +77,9 @@
         /* Barra superior fija limpia y elegante */
         .top-nav {
             position: fixed;
-            top: 0; left: 0; right: 0;
+            top: 0;
+            left: 0;
+            right: 0;
             z-index: 30;
             background: rgba(5, 11, 22, 0.78);
             backdrop-filter: blur(16px);
@@ -113,7 +125,9 @@
             border: 1px solid rgba(255, 255, 255, 0.14);
             transition: all 0.2s ease;
         }
-        .nav-link:hover, .nav-link:focus-visible {
+
+        .nav-link:hover,
+        .nav-link:focus-visible {
             background: rgba(56, 189, 248, 0.18);
             border-color: var(--cyan);
             box-shadow: 0 0 14px var(--cyan-glow);
@@ -124,26 +138,56 @@
         /* Guirnalda de luces minimalista */
         .lights-string {
             position: fixed;
-            top: 56px; left: 0;
-            width: 100%; height: 22px;
+            top: 56px;
+            left: 0;
+            width: 100%;
+            height: 22px;
             display: flex;
             justify-content: space-around;
             z-index: 15;
             pointer-events: none;
         }
+
         .bulb {
-            width: 9px; height: 14px;
+            width: 9px;
+            height: 14px;
             border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
             animation: twinkle 2s infinite alternate ease-in-out;
         }
-        .bulb.gold { background: #fde047; box-shadow: 0 0 12px #fde047; }
-        .bulb.cyan { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: .5s; }
-        .bulb.red { background: #fb7185; box-shadow: 0 0 12px #fb7185; animation-delay: 1s; }
-        .bulb.green { background: #34d399; box-shadow: 0 0 12px #34d399; animation-delay: 1.5s; }
+
+        .bulb.gold {
+            background: #fde047;
+            box-shadow: 0 0 12px #fde047;
+        }
+
+        .bulb.cyan {
+            background: #38bdf8;
+            box-shadow: 0 0 12px #38bdf8;
+            animation-delay: .5s;
+        }
+
+        .bulb.red {
+            background: #fb7185;
+            box-shadow: 0 0 12px #fb7185;
+            animation-delay: 1s;
+        }
+
+        .bulb.green {
+            background: #34d399;
+            box-shadow: 0 0 12px #34d399;
+            animation-delay: 1.5s;
+        }
 
         @keyframes twinkle {
-            0% { opacity: .4; transform: scale(.9); }
-            100% { opacity: 1; transform: scale(1.1); }
+            0% {
+                opacity: .4;
+                transform: scale(.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
         }
 
         .container {
@@ -157,9 +201,13 @@
             gap: 28px;
         }
 
-        section[id], header[id] { scroll-margin-top: 90px; }
+        section[id],
+        header[id] {
+            scroll-margin-top: 90px;
+        }
 
-        header, .card {
+        header,
+        .card {
             background: var(--bg-card);
             border: 1px solid var(--border-glass);
             border-radius: 28px;
@@ -174,10 +222,13 @@
         }
 
         /* Línea de luz superior en tarjetas */
-        header::before, .card::before {
+        header::before,
+        .card::before {
             content: '';
             position: absolute;
-            top: 0; left: 15%; right: 15%;
+            top: 0;
+            left: 15%;
+            right: 15%;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent);
             opacity: 0.7;
@@ -220,7 +271,9 @@
         }
 
         @keyframes shimmer {
-            to { background-position: 200% center; }
+            to {
+                background-position: 200% center;
+            }
         }
 
         .subtitle {
@@ -244,8 +297,9 @@
             border: 1px solid rgba(56, 189, 248, 0.32);
             border-radius: 20px;
             padding: 16px 8px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
+
         .time-val {
             font-size: clamp(1.75rem, 4vw, 2.5rem);
             font-weight: 800;
@@ -254,6 +308,7 @@
             color: #fff;
             text-shadow: 0 0 16px var(--cyan-glow);
         }
+
         .time-label {
             font-size: .74rem;
             color: var(--gold);
@@ -262,27 +317,72 @@
             font-weight: 700;
         }
 
-        .actions-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
 
         .btn {
-            cursor: pointer; border: none; border-radius: 999px;
-            padding: 12px 24px; min-height: 48px;
-            font-weight: 700; font-size: 0.96rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            min-height: 48px;
+            font-weight: 700;
+            font-size: 0.96rem;
             color: var(--white);
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             transition: transform .16s ease, box-shadow .2s ease, background .2s ease;
         }
-        .btn:hover { transform: translateY(-2px); }
-        .btn:active { transform: translateY(0); }
-        .btn:focus-visible, .tab-btn:focus-visible, .memory-card:focus-visible, .trivia-opt:focus-visible, .hm-key:focus-visible, .ttt-cell:focus-visible {
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:focus-visible,
+        .tab-btn:focus-visible,
+        .memory-card:focus-visible,
+        .trivia-opt:focus-visible,
+        .hm-key:focus-visible,
+        .ttt-cell:focus-visible {
             outline: 2px solid var(--cyan);
             outline-offset: 2px;
         }
-        .btn-gold { background: linear-gradient(135deg, #fde047, #d99b1e); color: #0f172a; box-shadow: 0 8px 22px var(--gold-glow); }
-        .btn-red { background: linear-gradient(135deg, #f43f5e, #be123c); box-shadow: 0 8px 22px var(--red-glow); }
-        .btn-green { background: linear-gradient(135deg, var(--emerald-light), var(--emerald)); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28); }
-        .btn-ghost { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.22); }
-        .btn-ghost:hover { background: rgba(56, 189, 248, 0.16); border-color: var(--cyan); }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #fde047, #d99b1e);
+            color: #0f172a;
+            box-shadow: 0 8px 22px var(--gold-glow);
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, #f43f5e, #be123c);
+            box-shadow: 0 8px 22px var(--red-glow);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, var(--emerald-light), var(--emerald));
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: var(--cyan);
+        }
 
         /* Dos columnas editoriales */
         .editorial-grid {
@@ -291,15 +391,30 @@
             gap: 24px;
         }
 
-        .section-header { text-align: center; margin-bottom: 18px; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
         .section-header h2 {
             color: var(--gold-soft);
             font-size: clamp(1.36rem, 2.8vw, 1.82rem);
             margin-bottom: 6px;
             letter-spacing: -0.01em;
         }
-        .section-header p { color: var(--muted); font-size: 0.98rem; }
-        .message-copy p { color: var(--muted); margin-bottom: 14px; text-align: left; font-size: 1.03rem; }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .message-copy p {
+            color: var(--muted);
+            margin-bottom: 14px;
+            text-align: left;
+            font-size: 1.03rem;
+        }
+
         .signature-line {
             text-align: center !important;
             color: var(--gold) !important;
@@ -320,7 +435,9 @@
             font-style: italic;
             font-size: 1.18rem;
             min-height: 98px;
-            display: flex; align-items: center; justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.06);
             transition: opacity 0.2s ease;
         }
@@ -332,6 +449,7 @@
             gap: 12px;
             margin-bottom: 24px;
         }
+
         .tab-btn {
             padding: 15px 12px;
             min-height: 70px;
@@ -349,24 +467,51 @@
             gap: 6px;
             transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
+
         .tab-btn:hover {
             transform: translateY(-3px);
             border-color: var(--cyan);
             box-shadow: 0 8px 20px rgba(56, 189, 248, 0.18);
         }
-        .tab-btn .tab-emoji { font-size: 1.6rem; line-height: 1; }
+
+        .tab-btn .tab-emoji {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
         .tab-btn.active {
             background: linear-gradient(135deg, rgba(225, 29, 72, 0.92), rgba(159, 18, 57, 0.95));
             border-color: var(--gold);
-            box-shadow: 0 8px 24px var(--red-glow), inset 0 1px 0 rgba(255,255,255,0.2);
+            box-shadow: 0 8px 24px var(--red-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
-        .game-panel { display: none; animation: fadeIn 0.26s ease; }
-        .game-panel.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .game-panel {
+            display: none;
+            animation: fadeIn 0.26s ease;
+        }
+
+        .game-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
         .game-stats {
-            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
             background: rgba(5, 11, 22, 0.82);
             border: 1px solid var(--border-cyan);
             padding: 14px 18px;
@@ -374,118 +519,438 @@
             margin-bottom: 18px;
             font-size: 1.02rem;
         }
-        .game-stats span { color: var(--gold-soft); font-weight: 800; }
+
+        .game-stats span {
+            color: var(--gold-soft);
+            font-weight: 800;
+        }
 
         /* 1. Atrapa regalos */
         .catch-board {
-            position: relative; width: 100%; height: 340px;
+            position: relative;
+            width: 100%;
+            height: 340px;
             background: radial-gradient(circle at center, #112d4e 0%, #050d1a 100%);
-            border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 22px; overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 22px;
+            overflow: hidden;
         }
+
         .catch-item {
-            position: absolute; width: 66px; height: 66px; font-size: 2.35rem;
-            border-radius: 50%; border: 2px solid rgba(255,255,255,0.35);
-            background: rgba(255,255,255,0.12); cursor: pointer;
+            position: absolute;
+            width: 66px;
+            height: 66px;
+            font-size: 2.35rem;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.12);
+            cursor: pointer;
             box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
             transition: transform 0.12s ease;
         }
-        .catch-item:hover { transform: scale(1.14); }
+
+        .catch-item:hover {
+            transform: scale(1.14);
+        }
+
         .catch-message {
-            position: absolute; inset: 0; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; gap: 12px;
-            background: rgba(5, 11, 22, 0.86); text-align: center; padding: 20px;
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(5, 11, 22, 0.86);
+            text-align: center;
+            padding: 20px;
         }
 
         /* 2. Memoria */
-        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 500px; margin: 0 auto; }
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
         .memory-card {
-            aspect-ratio: 1 / 1; perspective: 800px; cursor: pointer;
-            background: transparent; border: none; padding: 0;
+            aspect-ratio: 1 / 1;
+            perspective: 800px;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            padding: 0;
         }
-        .memory-inner { position: relative; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
-        .memory-card.flipped .memory-inner, .memory-card.matched .memory-inner { transform: rotateY(180deg); }
-        .memory-front, .memory-back {
-            position: absolute; inset: 0; border-radius: 18px; backface-visibility: hidden;
-            display: flex; align-items: center; justify-content: center; font-size: 2.3rem;
+
+        .memory-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform .45s;
+            transform-style: preserve-3d;
         }
+
+        .memory-card.flipped .memory-inner,
+        .memory-card.matched .memory-inner {
+            transform: rotateY(180deg);
+        }
+
+        .memory-front,
+        .memory-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3rem;
+        }
+
         .memory-front {
             background: linear-gradient(135deg, #065f46, #0f766e);
             border: 1px solid rgba(245, 196, 81, 0.7);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
         }
-        .memory-back { background: #ffffff; color: #0f172a; border: 2px solid var(--red); transform: rotateY(180deg); }
-        .memory-card.matched .memory-back { background: #fef08a; border-color: var(--emerald-light); }
+
+        .memory-back {
+            background: #ffffff;
+            color: #0f172a;
+            border: 2px solid var(--red);
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched .memory-back {
+            background: #fef08a;
+            border-color: var(--emerald-light);
+        }
 
         /* 3. Trivia */
-        .trivia-question { font-size: 1.24rem; margin-bottom: 16px; }
-        .trivia-options { display: grid; gap: 12px; }
+        .trivia-question {
+            font-size: 1.24rem;
+            margin-bottom: 16px;
+        }
+
+        .trivia-options {
+            display: grid;
+            gap: 12px;
+        }
+
         .trivia-opt {
-            text-align: left; padding: 15px 18px; min-height: 54px; border-radius: 14px;
-            background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.4); color: var(--white);
-            cursor: pointer; font-size: 1.02rem; font-weight: 600;
+            text-align: left;
+            padding: 15px 18px;
+            min-height: 54px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            color: var(--white);
+            cursor: pointer;
+            font-size: 1.02rem;
+            font-weight: 600;
             transition: border-color 0.15s ease, background 0.15s ease;
         }
-        .trivia-opt:hover:not(:disabled) { border-color: var(--cyan); background: rgba(30, 41, 59, 0.96); }
-        .trivia-opt.ok { background: #059669; border-color: #6ee7b7; font-weight: 700; }
-        .trivia-opt.bad { background: #be123c; border-color: #fda4af; font-weight: 700; }
+
+        .trivia-opt:hover:not(:disabled) {
+            border-color: var(--cyan);
+            background: rgba(30, 41, 59, 0.96);
+        }
+
+        .trivia-opt.ok {
+            background: #059669;
+            border-color: #6ee7b7;
+            font-weight: 700;
+        }
+
+        .trivia-opt.bad {
+            background: #be123c;
+            border-color: #fda4af;
+            font-weight: 700;
+        }
+
         .feedback {
-            margin-top: 16px; padding: 14px 18px; border-radius: 14px;
-            background: rgba(245,196,81,0.12); border: 1px solid var(--gold); font-weight: 700;
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: rgba(245, 196, 81, 0.12);
+            border: 1px solid var(--gold);
+            font-weight: 700;
         }
 
         /* 4. Ahorcado */
-        .hangman-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center; }
-        .snowman-box { background: rgba(5,11,22,.82); border-radius: 20px; padding: 16px; text-align: center; border: 1px solid var(--border-cyan); }
-        .hm-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0; font-size: 1.9rem; font-weight: 800; }
-        .hm-slot { width: 36px; border-bottom: 3px solid var(--cyan); text-align: center; min-height: 44px; }
-        .hm-keyboard { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
-        .hm-key { width: 44px; height: 46px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.45); background: #132238; color: #fff; font-weight: 800; font-size: 1.02rem; cursor: pointer; transition: all 0.15s ease; }
-        .hm-key:hover { border-color: var(--cyan); }
-        .hm-key.ok { background: #059669; border-color: #6ee7b7; }
-        .hm-key.bad { background: #881337; opacity: .5; }
+        .hangman-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+
+        .snowman-box {
+            background: rgba(5, 11, 22, .82);
+            border-radius: 20px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid var(--border-cyan);
+        }
+
+        .hm-word {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 16px 0;
+            font-size: 1.9rem;
+            font-weight: 800;
+        }
+
+        .hm-slot {
+            width: 36px;
+            border-bottom: 3px solid var(--cyan);
+            text-align: center;
+            min-height: 44px;
+        }
+
+        .hm-keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .hm-key {
+            width: 44px;
+            height: 46px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            background: #132238;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.02rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .hm-key:hover {
+            border-color: var(--cyan);
+        }
+
+        .hm-key.ok {
+            background: #059669;
+            border-color: #6ee7b7;
+        }
+
+        .hm-key.bad {
+            background: #881337;
+            opacity: .5;
+        }
 
         /* 5. Tres en raya */
-        .ttt-score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 380px; margin: 0 auto 14px; text-align: center; }
-        .ttt-score > div { background: rgba(5,11,22,.85); padding: 12px; border-radius: 16px; border: 1px solid var(--border-cyan); }
-        .ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 340px; margin: 0 auto 16px; }
-        .ttt-cell { height: 98px; border-radius: 20px; border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(5,11,22,.88); font-size: 2.8rem; cursor: pointer; transition: all 0.15s ease; }
-        .ttt-cell:hover { border-color: var(--gold); box-shadow: 0 0 14px var(--gold-glow); }
-        .ttt-cell.win { background: rgba(16,185,129,.35); border-color: #6ee7b7; }
+        .ttt-score {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 380px;
+            margin: 0 auto 14px;
+            text-align: center;
+        }
+
+        .ttt-score>div {
+            background: rgba(5, 11, 22, .85);
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid var(--border-cyan);
+        }
+
+        .ttt-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 340px;
+            margin: 0 auto 16px;
+        }
+
+        .ttt-cell {
+            height: 98px;
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: rgba(5, 11, 22, .88);
+            font-size: 2.8rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .ttt-cell:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 14px var(--gold-glow);
+        }
+
+        .ttt-cell.win {
+            background: rgba(16, 185, 129, .35);
+            border-color: #6ee7b7;
+        }
 
         /* 6. Sopa de letras */
-        .ws-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: start; }
-        @media (max-width: 780px) { .ws-layout { grid-template-columns: 1fr; } }
-        .ws-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        .ws-list li { padding: 10px 12px; border-radius: 12px; background: rgba(5,11,22,.82); font-weight: 700; border: 1px solid rgba(255,255,255,0.12); }
-        .ws-list li.found { color: #6ee7b7; text-decoration: line-through; border-color: #34d399; }
-        .ws-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; max-width: 460px; margin: 0 auto; touch-action: none; }
-        .ws-cell { aspect-ratio: 1/1; border-radius: 10px; background: #132238; border: 1px solid rgba(148, 163, 184, 0.4); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.05rem; cursor: pointer; user-select: none; }
-        .ws-cell.selected { background: var(--gold); color: #0f172a; }
-        .ws-cell.found { background: #059669; border-color: #6ee7b7; }
+        .ws-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            align-items: start;
+        }
 
-        .game-banner { text-align: center; margin-top: 14px; font-weight: 800; color: var(--gold-soft); min-height: 26px; font-size: 1.06rem; }
-        footer { text-align: center; color: var(--muted); font-size: .95rem; padding: 14px 0 28px; }
+        @media (max-width: 780px) {
+            .ws-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ws-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .ws-list li {
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(5, 11, 22, .82);
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .ws-list li.found {
+            color: #6ee7b7;
+            text-decoration: line-through;
+            border-color: #34d399;
+        }
+
+        .ws-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+            max-width: 460px;
+            margin: 0 auto;
+            touch-action: none;
+        }
+
+        .ws-cell {
+            aspect-ratio: 1/1;
+            border-radius: 10px;
+            background: #132238;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.05rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .ws-cell.selected {
+            background: var(--gold);
+            color: #0f172a;
+        }
+
+        .ws-cell.found {
+            background: #059669;
+            border-color: #6ee7b7;
+        }
+
+        .game-banner {
+            text-align: center;
+            margin-top: 14px;
+            font-weight: 800;
+            color: var(--gold-soft);
+            min-height: 26px;
+            font-size: 1.06rem;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: .95rem;
+            padding: 14px 0 28px;
+        }
 
         @media (max-width: 640px) {
-            .top-nav-inner { justify-content: center; }
-            .container { padding-top: 138px; }
-            .lights-string { top: 96px; }
-            header, .card { padding: 24px 16px; }
+            .top-nav-inner {
+                justify-content: center;
+            }
+
+            .container {
+                padding-top: 138px;
+            }
+
+            .lights-string {
+                top: 96px;
+            }
+
+            header,
+            .card {
+                padding: 24px 16px;
+            }
         }
 
         @media print {
-            body { background: #fff !important; color: #0f172a !important; }
-            body::before, .top-nav, #bg-canvas, .lights-string, .actions-row, #games-section { display: none !important; }
-            .container { padding-top: 20px; }
-            header, .card { background: #fff !important; border: 2px solid #d99b1e !important; box-shadow: none !important; }
-            header::before, .card::before { display: none; }
-            h1 { -webkit-text-fill-color: #b45309 !important; background: none !important; animation: none; }
-            .subtitle, .message-copy p, footer { color: #334155 !important; }
-            .section-header h2, .time-label, .signature-line { color: #92400e !important; }
-            .time-val { color: #0f172a !important; text-shadow: none; }
+            body {
+                background: #fff !important;
+                color: #0f172a !important;
+            }
+
+            body::before,
+            .top-nav,
+            #bg-canvas,
+            .lights-string,
+            .actions-row,
+            #games-section {
+                display: none !important;
+            }
+
+            .container {
+                padding-top: 20px;
+            }
+
+            header,
+            .card {
+                background: #fff !important;
+                border: 2px solid #d99b1e !important;
+                box-shadow: none !important;
+            }
+
+            header::before,
+            .card::before {
+                display: none;
+            }
+
+            h1 {
+                -webkit-text-fill-color: #b45309 !important;
+                background: none !important;
+                animation: none;
+            }
+
+            .subtitle,
+            .message-copy p,
+            footer {
+                color: #334155 !important;
+            }
+
+            .section-header h2,
+            .time-label,
+            .signature-line {
+                color: #92400e !important;
+            }
+
+            .time-val {
+                color: #0f172a !important;
+                text-shadow: none;
+            }
         }
     </style>
 </head>
+
 <body>
     <!-- Barra de navegación limpia y fija -->
     <nav class="top-nav" aria-label="Accesos rápidos">
@@ -507,13 +972,18 @@
         <header id="inicio">
             <div><span class="badge">✨ Celebración de Fin de Año — SYNERGIA S.A. ✨</span></div>
             <h1 id="hero-title">¡Feliz Navidad y Próspero Año Nuevo 2027!</h1>
-            <p class="subtitle">Que la magia de la Navidad ilumine tu hogar y que el 2027 llegue lleno de salud, alegría, paz y grandes momentos.</p>
+            <p class="subtitle">Que la magia de la Navidad ilumine tu hogar y que el 2027 llegue lleno de salud,
+                alegría, paz y grandes momentos.</p>
 
             <div class="countdown-grid" aria-label="Cuenta regresiva para Año Nuevo 2027">
-                <div class="time-box"><span class="time-val" id="days">00</span><span class="time-label">Días</span></div>
-                <div class="time-box"><span class="time-val" id="hours">00</span><span class="time-label">Horas</span></div>
-                <div class="time-box"><span class="time-val" id="minutes">00</span><span class="time-label">Min</span></div>
-                <div class="time-box"><span class="time-val" id="seconds">00</span><span class="time-label">Seg</span></div>
+                <div class="time-box"><span class="time-val" id="days">00</span><span class="time-label">Días</span>
+                </div>
+                <div class="time-box"><span class="time-val" id="hours">00</span><span class="time-label">Horas</span>
+                </div>
+                <div class="time-box"><span class="time-val" id="minutes">00</span><span class="time-label">Min</span>
+                </div>
+                <div class="time-box"><span class="time-val" id="seconds">00</span><span class="time-label">Seg</span>
+                </div>
             </div>
 
             <div class="actions-row">
@@ -525,15 +995,66 @@
 
         <div class="editorial-grid" id="mensaje">
             <section class="card message-copy">
-                <div class="section-header"><h2>🌟 El Valor de Estar Juntos</h2></div>
-                <p>La Navidad es mucho más que una celebración; es una oportunidad para detenernos, mirar el camino recorrido y recordar aquello que verdaderamente da sentido a nuestras vidas: la familia, el amor y la unión.</p>
-                <p>A todos quienes forman parte de nuestra historia, gracias por su confianza y compromiso. Deseamos que esta Navidad llegue a cada hogar con paz, alegría y esperanza.</p>
+                <div class="section-header">
+                    <h2>🌟 El Valor de Estar Juntos</h2>
+                </div>
+                <p>La Navidad es mucho más que una celebración; es una
+                    oportunidad para detenernos por un momento, mirar el
+                    camino recorrido y recordar aquello que verdaderamente da
+                    sentido a nuestras vidas: la familia, el amor, la unión y las
+                    personas que nos acompañan en cada etapa de nuestro
+                    camino.</p>
+                <p>Es tiempo de reencontrarnos, de compartir una mesa, de
+                    disfrutar de un abrazo sincero y de crear recuerdos que
+                    permanezcan en nuestros corazones. Es también una ocasión
+                    para agradecer por las experiencias vividas, por los desafíos
+                    superados y por cada oportunidad que nos permitió aprender,
+                    crecer y seguir adelante.
+                </p>
+
+                <p>En estas fechas tan especiales, queremos recordar que detrás
+                    de cada proyecto, cada esfuerzo y cada logro existen personas
+                    con sueños, familias que inspiran y seres queridos que nos
+                    brindan fortaleza para continuar.</p>
+                <p>A todos quienes forman parte de nuestra historia, gracias por
+                    su confianza, por su compromiso y por permitirnos compartir
+                    un año más de crecimiento y experiencias.</p>
+                <p>Deseamos que esta Navidad llegue a cada hogar con paz,
+                    alegría y esperanza; que no falten los motivos para sonreír,
+                    que los abrazos sean sinceros y que el amor de la familia sea
+                    siempre el regalo más valioso.</p>
             </section>
 
             <section class="card message-copy">
-                <div class="section-header"><h2>🌟 Nuevos Sueños y Oportunidades</h2></div>
-                <p>En <strong>SYNERGIA S.A.</strong> renovamos nuestro compromiso de seguir trabajando con responsabilidad, innovación y cercanía junto a accionistas, clientes, proveedores y colaboradores.</p>
-                <p class="signature-line">¡FELIZ NAVIDAD Y PRÓSPERO AÑO NUEVO 2027! — SYNERGIA S.A.</p>
+                <div class="section-header">
+                    <h2>🌟 Nuevos Sueños y Oportunidades</h2>
+                </div>
+                <p>Deseamos que esta Navidad llegue a cada hogar con paz,
+                    alegría y esperanza; que no falten los motivos para sonreír,
+                    que los abrazos sean sinceros y que el amor de la familia sea
+                    siempre el regalo más valioso.</p>
+                <p>Es el momento de renovar nuestros sueños, establecer nuevos propósitos
+                    y continuar construyendo aquello en lo que creemos. Que cada desafío se
+                    convierta en una oportunidad, cada esfuerzo nos acerque a nuestras
+                    metas y cada paso esté acompañado de confianza, perseverancia y
+                    esperanza.</p>
+                <p>En SYNERGIA S.A. creemos que el verdadero crecimiento no se mide
+                    únicamente por los objetivos alcanzados, sino también por las relaciones
+                    que construimos, la confianza que cultivamos y el impacto positivo que
+                    dejamos en las personas que nos rodean.</p>
+                <p>Por ello, renovamos nuestro compromiso de seguir trabajando con
+                    responsabilidad, innovación y dedicación, valorando a cada persona que
+                    forma parte de nuestro camino: accionistas, clientes, proveedores,
+                    colaboradores y aliados estratégicos.</p>
+                <p>A ustedes y a sus familias les deseamos un año lleno de salud, bienestar,
+                    prosperidad y nuevas oportunidades. Que nunca falten los sueños por
+                    cumplir, los proyectos por realizar y las personas con quienes compartir
+                    cada alegría.
+                </p>
+                <p class="signature-line">CON LOS MEJORES DESEOS,
+                    ¡FELIZ NAVIDAD Y PRÓSPERO AÑO NUEVO!
+                </p>
+                <p class="signature-line">SYNERGIA S.A.</p>
             </section>
         </div>
 
@@ -542,7 +1063,8 @@
                 <h2>🌟 Generador de Deseos y Propósitos 2027</h2>
                 <p>Descubre una frase inspiradora para el nuevo año.</p>
             </div>
-            <div class="wish-box" id="wish-text">"Haz clic en el botón de abajo y descubre tu deseo especial para el 2027."</div>
+            <div class="wish-box" id="wish-text">"Haz clic en el botón de abajo y descubre tu deseo especial para el
+                2027."</div>
             <div class="actions-row">
                 <button class="btn btn-green" id="wish-btn" type="button">✨ Generar Nuevo Deseo</button>
                 <button class="btn btn-ghost" id="copy-wish-btn" type="button">📋 Copiar Deseo</button>
@@ -633,21 +1155,22 @@
                 <div class="hangman-layout">
                     <div class="snowman-box">
                         <svg viewBox="0 0 220 220" width="200" height="200" aria-label="Muñeco de nieve">
-                            <ellipse cx="110" cy="200" rx="85" ry="12" fill="#e2e8f0" opacity=".3"/>
-                            <circle id="sm-part-1" cx="110" cy="158" r="38" fill="#f8fafc" style="display:none"/>
-                            <circle id="sm-part-2" cx="110" cy="105" r="28" fill="#f8fafc" style="display:none"/>
-                            <circle id="sm-part-3" cx="110" cy="64" r="20" fill="#f8fafc" style="display:none"/>
+                            <ellipse cx="110" cy="200" rx="85" ry="12" fill="#e2e8f0" opacity=".3" />
+                            <circle id="sm-part-1" cx="110" cy="158" r="38" fill="#f8fafc" style="display:none" />
+                            <circle id="sm-part-2" cx="110" cy="105" r="28" fill="#f8fafc" style="display:none" />
+                            <circle id="sm-part-3" cx="110" cy="64" r="20" fill="#f8fafc" style="display:none" />
                             <g id="sm-part-4" style="display:none">
-                                <circle cx="103" cy="60" r="2.5" fill="#0f172a"/><circle cx="117" cy="60" r="2.5" fill="#0f172a"/>
-                                <polygon points="110,64 128,68 110,70" fill="#f97316"/>
+                                <circle cx="103" cy="60" r="2.5" fill="#0f172a" />
+                                <circle cx="117" cy="60" r="2.5" fill="#0f172a" />
+                                <polygon points="110,64 128,68 110,70" fill="#f97316" />
                             </g>
                             <g id="sm-part-5" style="display:none">
-                                <line x1="82" y1="100" x2="45" y2="80" stroke="#78350f" stroke-width="4"/>
-                                <line x1="138" y1="100" x2="175" y2="80" stroke="#78350f" stroke-width="4"/>
+                                <line x1="82" y1="100" x2="45" y2="80" stroke="#78350f" stroke-width="4" />
+                                <line x1="138" y1="100" x2="175" y2="80" stroke="#78350f" stroke-width="4" />
                             </g>
                             <g id="sm-part-6" style="display:none">
-                                <rect x="86" y="42" width="48" height="6" fill="#0f172a"/>
-                                <rect x="95" y="18" width="30" height="26" fill="#0f172a"/>
+                                <rect x="86" y="42" width="48" height="6" fill="#0f172a" />
+                                <rect x="95" y="18" width="30" height="26" fill="#0f172a" />
                             </g>
                         </svg>
                     </div>
@@ -1066,7 +1589,7 @@
         /* Juego 5: Tres en raya */
         let tttBoard = Array(9).fill(''), tttTurn = 'X', tttMode = 'ai', tttActive = true, aiTimeout = null;
         const tttScore = { X: 0, O: 0, D: 0 };
-        const winLines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+        const winLines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
         function resetTic() {
             clearTimeout(aiTimeout); aiTimeout = null;
             tttBoard.fill(''); tttTurn = 'X'; tttActive = true;
@@ -1106,9 +1629,9 @@
                 aiTimeout = setTimeout(() => {
                     const empty = tttBoard.map((v, idx) => (v ? null : idx)).filter((v) => v !== null);
                     const pickLine = (p) => {
-                        for (const [a,b,c] of winLines) {
+                        for (const [a, b, c] of winLines) {
                             const line = [tttBoard[a], tttBoard[b], tttBoard[c]];
-                            if (line.filter((x) => x === p).length === 2 && line.includes('')) return [a,b,c][line.indexOf('')];
+                            if (line.filter((x) => x === p).length === 2 && line.includes('')) return [a, b, c][line.indexOf('')];
                         }
                         return -1;
                     };
@@ -1154,7 +1677,7 @@
             wsFound.clear();
             document.getElementById('ws-found-count').textContent = '0';
             document.getElementById('ws-win').classList.add('hidden');
-            const dirs = [[0,1],[1,0],[1,1],[0,-1]];
+            const dirs = [[0, 1], [1, 0], [1, 1], [0, -1]];
             let allPlaced = false;
             for (let attempt = 0; attempt < 20 && !allPlaced; attempt++) {
                 wsGrid = Array.from({ length: 8 }, () => Array(8).fill(''));
@@ -1166,8 +1689,8 @@
                         const r0 = Math.floor(Math.random() * 8), c0 = Math.floor(Math.random() * 8);
                         const r1 = r0 + dr * (word.length - 1), c1 = c0 + dc * (word.length - 1);
                         if (r1 < 0 || r1 >= 8 || c1 < 0 || c1 >= 8) continue;
-                        if ([...word].some((ch, k) => wsGrid[r0+dr*k][c0+dc*k] && wsGrid[r0+dr*k][c0+dc*k] !== ch)) continue;
-                        [...word].forEach((ch, k) => { wsGrid[r0+dr*k][c0+dc*k] = ch; });
+                        if ([...word].some((ch, k) => wsGrid[r0 + dr * k][c0 + dc * k] && wsGrid[r0 + dr * k][c0 + dc * k] !== ch)) continue;
+                        [...word].forEach((ch, k) => { wsGrid[r0 + dr * k][c0 + dc * k] = ch; });
                         placed = true; break;
                     }
                     if (!placed) { allPlaced = false; break; }
@@ -1191,7 +1714,7 @@
             const dr = r2 - r1, dc = c2 - c1, steps = Math.max(Math.abs(dr), Math.abs(dc));
             if (steps === 0) wsCells.push({ r: r1, c: c1 });
             else if (dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc)) {
-                for (let k = 0; k <= steps; k++) wsCells.push({ r: r1 + Math.sign(dr)*k, c: c1 + Math.sign(dc)*k });
+                for (let k = 0; k <= steps; k++) wsCells.push({ r: r1 + Math.sign(dr) * k, c: c1 + Math.sign(dc) * k });
             }
             wsCells.forEach((p) => document.querySelector(`.ws-cell[data-r="${p.r}"][data-c="${p.c}"]`)?.classList.add('selected'));
         }
@@ -1217,4 +1740,5 @@
         });
     </script>
 </body>
+
 </html>
