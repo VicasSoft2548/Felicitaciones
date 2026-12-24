@@ -868,6 +868,45 @@
             font-size: 1.06rem;
         }
 
+        /* Sopa de letras: selección compatible con móviles */
+        .ws-grid {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .ws-cell {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            cursor: pointer;
+        }
+
+        .ws-grid {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .ws-cell {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            cursor: pointer;
+        }
+
+        .ws-cell.selected {
+            background: #e6bd65;
+            color: #202020;
+        }
+
+        .ws-cell.found {
+            background: #78b98b;
+            color: #fff;
+        }
+
         footer {
             text-align: center;
             color: var(--muted);
@@ -1673,71 +1712,217 @@
             }
             wsCells = [];
         });
+
         function initWordSearch() {
             wsFound.clear();
+            wsSelecting = false;
+            wsStart = null;
+
             document.getElementById('ws-found-count').textContent = '0';
             document.getElementById('ws-win').classList.add('hidden');
+
             const dirs = [[0, 1], [1, 0], [1, 1], [0, -1]];
+
             let allPlaced = false;
+
             for (let attempt = 0; attempt < 20 && !allPlaced; attempt++) {
                 wsGrid = Array.from({ length: 8 }, () => Array(8).fill(''));
                 allPlaced = true;
+
                 for (const word of wsWords) {
                     let placed = false;
+
                     for (let t = 0; t < 180; t++) {
                         const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
-                        const r0 = Math.floor(Math.random() * 8), c0 = Math.floor(Math.random() * 8);
-                        const r1 = r0 + dr * (word.length - 1), c1 = c0 + dc * (word.length - 1);
+
+                        const r0 = Math.floor(Math.random() * 8);
+                        const c0 = Math.floor(Math.random() * 8);
+
+                        const r1 = r0 + dr * (word.length - 1);
+                        const c1 = c0 + dc * (word.length - 1);
+
                         if (r1 < 0 || r1 >= 8 || c1 < 0 || c1 >= 8) continue;
-                        if ([...word].some((ch, k) => wsGrid[r0 + dr * k][c0 + dc * k] && wsGrid[r0 + dr * k][c0 + dc * k] !== ch)) continue;
-                        [...word].forEach((ch, k) => { wsGrid[r0 + dr * k][c0 + dc * k] = ch; });
-                        placed = true; break;
+
+                        if ([...word].some((ch, k) =>
+                            wsGrid[r0 + dr * k][c0 + dc * k] &&
+                            wsGrid[r0 + dr * k][c0 + dc * k] !== ch
+                        )) continue;
+
+                        [...word].forEach((ch, k) => {
+                            wsGrid[r0 + dr * k][c0 + dc * k] = ch;
+                        });
+
+                        placed = true;
+                        break;
                     }
-                    if (!placed) { allPlaced = false; break; }
+
+                    if (!placed) {
+                        allPlaced = false;
+                        break;
+                    }
                 }
             }
-            const abc = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
-            for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (!wsGrid[r][c]) wsGrid[r][c] = abc[Math.floor(Math.random() * abc.length)];
-            renderWsList();
-            const grid = document.getElementById('ws-grid'); grid.innerHTML = '';
-            for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-                const div = document.createElement('div');
-                div.className = 'ws-cell'; div.textContent = wsGrid[r][c]; div.dataset.r = String(r); div.dataset.c = String(c);
-                div.addEventListener('pointerdown', (e) => { e.preventDefault(); wsSelecting = true; wsStart = { r, c }; highlightWs(r, c, r, c); });
-                div.addEventListener('pointerenter', () => { if (wsSelecting && wsStart) highlightWs(wsStart.r, wsStart.c, r, c); });
-                grid.appendChild(div);
-            }
-        }
-        function highlightWs(r1, c1, r2, c2) {
-            document.querySelectorAll('.ws-cell.selected').forEach((c) => c.classList.remove('selected'));
-            wsCells = [];
-            const dr = r2 - r1, dc = c2 - c1, steps = Math.max(Math.abs(dr), Math.abs(dc));
-            if (steps === 0) wsCells.push({ r: r1, c: c1 });
-            else if (dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc)) {
-                for (let k = 0; k <= steps; k++) wsCells.push({ r: r1 + Math.sign(dr) * k, c: c1 + Math.sign(dc) * k });
-            }
-            wsCells.forEach((p) => document.querySelector(`.ws-cell[data-r="${p.r}"][data-c="${p.c}"]`)?.classList.add('selected'));
-        }
-        function renderWsList() {
-            const ul = document.getElementById('ws-word-list'); ul.innerHTML = '';
-            wsWords.forEach((w) => {
-                const li = document.createElement('li');
-                li.textContent = wsFound.has(w) ? `✅ ${w}` : `• ${w}`;
-                if (wsFound.has(w)) li.classList.add('found');
-                ul.appendChild(li);
-            });
-        }
-        document.getElementById('ws-reset-btn').addEventListener('click', initWordSearch);
 
-        /* Inicialización única */
-        window.addEventListener('DOMContentLoaded', () => {
-            animateCanvas();
-            initMemoryGame();
-            initTrivia();
-            initHangman();
-            resetTic();
-            initWordSearch();
-        });
+            const abc = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    if (!wsGrid[r][c]) {
+                        wsGrid[r][c] = abc[Math.floor(Math.random() * abc.length)];
+                    }
+                }
+            }
+
+            renderWsList();
+
+            const grid = document.getElementById('ws-grid');
+            grid.innerHTML = '';
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const div = document.createElement('div');
+
+                    div.className = 'ws-cell';
+                    div.textContent = wsGrid[r][c];
+                    div.dataset.r = String(r);
+                    div.dataset.c = String(c);
+
+                    grid.appendChild(div);
+                }
+            }
+
+            // Detectar la celda que está debajo del dedo o mouse
+            function getCellAtPoint(x, y) {
+                const element = document.elementFromPoint(x, y);
+                const cell = element?.closest('.ws-cell');
+
+                if (!cell || !grid.contains(cell)) return null;
+
+                return {
+                    r: Number(cell.dataset.r),
+                    c: Number(cell.dataset.c)
+                };
+            }
+
+            // Comenzar selección
+            grid.onpointerdown = function (e) {
+                const cell = getCellAtPoint(e.clientX, e.clientY);
+
+                if (!cell || e.button !== 0 && e.pointerType === 'mouse') return;
+
+                e.preventDefault();
+
+                wsSelecting = true;
+                wsStart = cell;
+
+                grid.setPointerCapture(e.pointerId);
+
+                highlightWs(cell.r, cell.c, cell.r, cell.c);
+            };
+
+            // Arrastrar
+            grid.onpointermove = function (e) {
+                if (!wsSelecting || !wsStart) return;
+
+                e.preventDefault();
+
+                const cell = getCellAtPoint(e.clientX, e.clientY);
+
+                if (!cell) return;
+
+                highlightWs(
+                    wsStart.r,
+                    wsStart.c,
+                    cell.r,
+                    cell.c
+                );
+            };
+
+            // Finalizar y comprobar palabra
+            function finishSelection(e) {
+                if (!wsSelecting || !wsStart) return;
+
+                const cell = getCellAtPoint(e.clientX, e.clientY);
+
+                if (cell) {
+                    highlightWs(
+                        wsStart.r,
+                        wsStart.c,
+                        cell.r,
+                        cell.c
+                    );
+
+                    checkWsWord();
+                }
+
+                wsSelecting = false;
+                wsStart = null;
+            }
+
+            grid.onpointerup = finishSelection;
+
+            grid.onpointercancel = function () {
+                wsSelecting = false;
+                wsStart = null;
+                document.querySelectorAll('.ws-cell.selected')
+                    .forEach(c => c.classList.remove('selected'));
+            };
+
+            grid.oncontextmenu = e => e.preventDefault();
+
+
+
+
+            function highlightWs(r1, c1, r2, c2) {
+                document.querySelectorAll('.ws-cell.selected')
+                    .forEach(c => c.classList.remove('selected'));
+
+                wsCells = [];
+
+                const dr = r2 - r1;
+                const dc = c2 - c1;
+
+                const steps = Math.max(Math.abs(dr), Math.abs(dc));
+
+                // Solo permitir horizontal, vertical y diagonal
+                if (steps === 0 || dr === 0 || dc === 0 ||
+                    Math.abs(dr) === Math.abs(dc)) {
+
+                    for (let k = 0; k <= steps; k++) {
+                        wsCells.push({
+                            r: r1 + Math.sign(dr) * k,
+                            c: c1 + Math.sign(dc) * k
+                        });
+                    }
+                }
+
+                wsCells.forEach(p => {
+                    document.querySelector(
+                        `.ws-cell[data-r="${p.r}"][data-c="${p.c}"]`
+                    )?.classList.add('selected');
+                });
+            }
+
+            function renderWsList() {
+                const ul = document.getElementById('ws-word-list'); ul.innerHTML = '';
+                wsWords.forEach((w) => {
+                    const li = document.createElement('li');
+                    li.textContent = wsFound.has(w) ? `✅ ${w}` : `• ${w}`;
+                    if (wsFound.has(w)) li.classList.add('found');
+                    ul.appendChild(li);
+                });
+            }
+            document.getElementById('ws-reset-btn').addEventListener('click', initWordSearch);
+
+            /* Inicialización única */
+            window.addEventListener('DOMContentLoaded', () => {
+                animateCanvas();
+                initMemoryGame();
+                initTrivia();
+                initHangman();
+                resetTic();
+                initWordSearch();
+            });
     </script>
 </body>
 
