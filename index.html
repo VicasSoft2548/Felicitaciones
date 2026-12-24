@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>¡Feliz Navidad y Próspero Año Nuevo 2027! — SYNERGIA S.A.</title>
     <style>
         :root {
@@ -29,6 +29,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .hidden {
@@ -52,7 +53,6 @@
             line-height: 1.65;
         }
 
-        /* Sutil retícula futurista de fondo */
         body::before {
             content: '';
             position: fixed;
@@ -74,18 +74,18 @@
             z-index: 1;
         }
 
-        /* Barra superior fija limpia y elegante */
+        /* Barra superior fija */
         .top-nav {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             z-index: 30;
-            background: rgba(5, 11, 22, 0.78);
+            background: rgba(5, 11, 22, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(245, 196, 81, 0.22);
-            padding: 12px 20px;
+            padding: 10px 16px;
         }
 
         .top-nav-inner {
@@ -95,14 +95,14 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
         }
 
         .nav-brand {
             font-weight: 800;
             letter-spacing: 0.16em;
             color: var(--gold-soft);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             text-decoration: none;
             text-transform: uppercase;
             text-shadow: 0 0 12px var(--gold-glow);
@@ -111,19 +111,21 @@
         .nav-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            justify-content: center;
+            gap: 6px;
         }
 
         .nav-link {
             color: var(--white);
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.9rem;
-            padding: 7px 15px;
+            font-size: 0.85rem;
+            padding: 6px 12px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.14);
             transition: all 0.2s ease;
+            touch-action: manipulation;
         }
 
         .nav-link:hover,
@@ -131,14 +133,13 @@
             background: rgba(56, 189, 248, 0.18);
             border-color: var(--cyan);
             box-shadow: 0 0 14px var(--cyan-glow);
-            transform: translateY(-1px);
             outline: none;
         }
 
-        /* Guirnalda de luces minimalista */
+        /* Guirnalda de luces */
         .lights-string {
             position: fixed;
-            top: 56px;
+            top: 52px;
             left: 0;
             width: 100%;
             height: 22px;
@@ -155,39 +156,14 @@
             animation: twinkle 2s infinite alternate ease-in-out;
         }
 
-        .bulb.gold {
-            background: #fde047;
-            box-shadow: 0 0 12px #fde047;
-        }
-
-        .bulb.cyan {
-            background: #38bdf8;
-            box-shadow: 0 0 12px #38bdf8;
-            animation-delay: .5s;
-        }
-
-        .bulb.red {
-            background: #fb7185;
-            box-shadow: 0 0 12px #fb7185;
-            animation-delay: 1s;
-        }
-
-        .bulb.green {
-            background: #34d399;
-            box-shadow: 0 0 12px #34d399;
-            animation-delay: 1.5s;
-        }
+        .bulb.gold { background: #fde047; box-shadow: 0 0 12px #fde047; }
+        .bulb.cyan { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: .5s; }
+        .bulb.red { background: #fb7185; box-shadow: 0 0 12px #fb7185; animation-delay: 1s; }
+        .bulb.green { background: #34d399; box-shadow: 0 0 12px #34d399; animation-delay: 1.5s; }
 
         @keyframes twinkle {
-            0% {
-                opacity: .4;
-                transform: scale(.9);
-            }
-
-            100% {
-                opacity: 1;
-                transform: scale(1.1);
-            }
+            0% { opacity: .4; transform: scale(.9); }
+            100% { opacity: 1; transform: scale(1.1); }
         }
 
         .container {
@@ -195,23 +171,23 @@
             z-index: 10;
             max-width: 1060px;
             margin: 0 auto;
-            padding: 108px 20px 64px;
+            padding: 104px 16px 56px;
             display: flex;
             flex-direction: column;
-            gap: 28px;
+            gap: 24px;
         }
 
         section[id],
         header[id] {
-            scroll-margin-top: 90px;
+            scroll-margin-top: 96px;
         }
 
         header,
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border-glass);
-            border-radius: 28px;
-            padding: 34px;
+            border-radius: 26px;
+            padding: 32px;
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             box-shadow:
@@ -221,7 +197,6 @@
             overflow: hidden;
         }
 
-        /* Línea de luz superior en tarjetas */
         header::before,
         .card::before {
             content: '';
@@ -236,7 +211,7 @@
 
         header {
             text-align: center;
-            padding: 46px 28px 38px;
+            padding: 42px 24px 34px;
             background:
                 linear-gradient(145deg, rgba(225, 29, 72, 0.14), rgba(56, 189, 248, 0.10), rgba(16, 185, 129, 0.12)),
                 var(--bg-card-strong);
@@ -244,23 +219,23 @@
 
         .badge {
             display: inline-block;
-            padding: 6px 20px;
+            padding: 6px 18px;
             border-radius: 999px;
             border: 1px solid rgba(245, 196, 81, 0.55);
             background: rgba(245, 196, 81, 0.08);
             color: var(--gold-soft);
-            font-size: .84rem;
+            font-size: .8rem;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             margin-bottom: 16px;
             box-shadow: 0 0 18px rgba(245, 196, 81, 0.12);
         }
 
         h1 {
-            font-size: clamp(2.1rem, 5.2vw, 3.35rem);
+            font-size: clamp(1.9rem, 5.2vw, 3.3rem);
             font-weight: 800;
-            line-height: 1.14;
+            line-height: 1.15;
             letter-spacing: -0.02em;
             background: linear-gradient(90deg, #ffffff 0%, #fde68a 35%, #38bdf8 70%, #ffffff 100%);
             background-size: 200% auto;
@@ -271,37 +246,34 @@
         }
 
         @keyframes shimmer {
-            to {
-                background-position: 200% center;
-            }
+            to { background-position: 200% center; }
         }
 
         .subtitle {
             color: var(--muted);
             max-width: 720px;
-            margin: 0 auto 28px;
-            font-size: 1.08rem;
+            margin: 0 auto 24px;
+            font-size: 1.04rem;
         }
 
-        /* Contador estilo tablero futurista elegante */
         .countdown-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(72px, 122px));
-            gap: 14px;
+            grid-template-columns: repeat(4, minmax(60px, 122px));
+            gap: 10px;
             justify-content: center;
-            margin: 10px auto 28px;
+            margin: 10px auto 26px;
         }
 
         .time-box {
             background: linear-gradient(180deg, rgba(15, 32, 58, 0.85), rgba(5, 11, 22, 0.95));
             border: 1px solid rgba(56, 189, 248, 0.32);
-            border-radius: 20px;
-            padding: 16px 8px;
+            border-radius: 18px;
+            padding: 14px 6px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
         .time-val {
-            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-size: clamp(1.5rem, 4.5vw, 2.5rem);
             font-weight: 800;
             display: block;
             font-variant-numeric: tabular-nums;
@@ -310,17 +282,17 @@
         }
 
         .time-label {
-            font-size: .74rem;
+            font-size: .7rem;
             color: var(--gold);
             text-transform: uppercase;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.1em;
             font-weight: 700;
         }
 
         .actions-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
             justify-content: center;
         }
 
@@ -328,25 +300,21 @@
             cursor: pointer;
             border: none;
             border-radius: 999px;
-            padding: 12px 24px;
-            min-height: 48px;
+            padding: 12px 22px;
+            min-height: 46px;
             font-weight: 700;
-            font-size: 0.96rem;
+            font-size: 0.94rem;
             color: var(--white);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             transition: transform .16s ease, box-shadow .2s ease, background .2s ease;
+            touch-action: manipulation;
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn:active {
-            transform: translateY(0);
-        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: translateY(0) scale(0.98); }
 
         .btn:focus-visible,
         .tab-btn:focus-visible,
@@ -384,11 +352,10 @@
             border-color: var(--cyan);
         }
 
-        /* Dos columnas editoriales */
         .editorial-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
         }
 
         .section-header {
@@ -398,28 +365,28 @@
 
         .section-header h2 {
             color: var(--gold-soft);
-            font-size: clamp(1.36rem, 2.8vw, 1.82rem);
+            font-size: clamp(1.3rem, 2.8vw, 1.8rem);
             margin-bottom: 6px;
             letter-spacing: -0.01em;
         }
 
         .section-header p {
             color: var(--muted);
-            font-size: 0.98rem;
+            font-size: 0.96rem;
         }
 
         .message-copy p {
             color: var(--muted);
             margin-bottom: 14px;
             text-align: left;
-            font-size: 1.03rem;
+            font-size: 1rem;
         }
 
         .signature-line {
             text-align: center !important;
             color: var(--gold) !important;
             font-weight: 800;
-            margin-top: 16px;
+            margin-top: 14px;
             padding-top: 14px;
             border-top: 1px solid rgba(245, 196, 81, 0.24);
             letter-spacing: 0.04em;
@@ -428,13 +395,13 @@
         .wish-box {
             background: rgba(5, 11, 22, 0.78);
             border: 1px dashed rgba(56, 189, 248, 0.6);
-            border-radius: 22px;
-            padding: 26px;
+            border-radius: 20px;
+            padding: 22px;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             font-style: italic;
-            font-size: 1.18rem;
-            min-height: 98px;
+            font-size: 1.12rem;
+            min-height: 92px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -442,40 +409,41 @@
             transition: opacity 0.2s ease;
         }
 
-        /* Tarjetas de acceso a juegos: amigables para niños y elegantes para adultos */
+        /* Pestañas de juegos */
         .tabs {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-            margin-bottom: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 22px;
         }
 
         .tab-btn {
-            padding: 15px 12px;
-            min-height: 70px;
-            border-radius: 18px;
+            padding: 12px 10px;
+            min-height: 66px;
+            border-radius: 16px;
             cursor: pointer;
             background: rgba(5, 11, 22, 0.72);
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: var(--white);
             font-weight: 700;
-            font-size: 0.94rem;
+            font-size: 0.88rem;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            touch-action: manipulation;
         }
 
         .tab-btn:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             border-color: var(--cyan);
             box-shadow: 0 8px 20px rgba(56, 189, 248, 0.18);
         }
 
         .tab-btn .tab-emoji {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             line-height: 1;
         }
 
@@ -495,15 +463,8 @@
         }
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .game-stats {
@@ -511,13 +472,13 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             background: rgba(5, 11, 22, 0.82);
             border: 1px solid var(--border-cyan);
-            padding: 14px 18px;
+            padding: 12px 16px;
             border-radius: 16px;
-            margin-bottom: 18px;
-            font-size: 1.02rem;
+            margin-bottom: 16px;
+            font-size: 0.96rem;
         }
 
         .game-stats span {
@@ -529,28 +490,33 @@
         .catch-board {
             position: relative;
             width: 100%;
-            height: 340px;
+            height: 320px;
             background: radial-gradient(circle at center, #112d4e 0%, #050d1a 100%);
             border: 1px solid rgba(56, 189, 248, 0.4);
-            border-radius: 22px;
+            border-radius: 20px;
             overflow: hidden;
+            touch-action: manipulation;
         }
 
         .catch-item {
             position: absolute;
-            width: 66px;
-            height: 66px;
-            font-size: 2.35rem;
+            width: 60px;
+            height: 60px;
+            font-size: 2.1rem;
             border-radius: 50%;
             border: 2px solid rgba(255, 255, 255, 0.35);
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.14);
             cursor: pointer;
             box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
-            transition: transform 0.12s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            user-select: none;
         }
 
-        .catch-item:hover {
-            transform: scale(1.14);
+        .catch-item:active {
+            transform: scale(0.92);
         }
 
         .catch-message {
@@ -570,8 +536,8 @@
         .memory-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            max-width: 500px;
+            gap: 10px;
+            max-width: 480px;
             margin: 0 auto;
         }
 
@@ -582,6 +548,7 @@
             background: transparent;
             border: none;
             padding: 0;
+            touch-action: manipulation;
         }
 
         .memory-inner {
@@ -601,12 +568,13 @@
         .memory-back {
             position: absolute;
             inset: 0;
-            border-radius: 18px;
+            border-radius: 16px;
             backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.3rem;
+            font-size: clamp(1.7rem, 6vw, 2.3rem);
         }
 
         .memory-front {
@@ -629,27 +597,28 @@
 
         /* 3. Trivia */
         .trivia-question {
-            font-size: 1.24rem;
-            margin-bottom: 16px;
+            font-size: 1.18rem;
+            margin-bottom: 14px;
         }
 
         .trivia-options {
             display: grid;
-            gap: 12px;
+            gap: 10px;
         }
 
         .trivia-opt {
             text-align: left;
-            padding: 15px 18px;
-            min-height: 54px;
+            padding: 14px 16px;
+            min-height: 50px;
             border-radius: 14px;
             background: rgba(15, 23, 42, 0.88);
             border: 1px solid rgba(148, 163, 184, 0.4);
             color: var(--white);
             cursor: pointer;
-            font-size: 1.02rem;
+            font-size: 0.98rem;
             font-weight: 600;
             transition: border-color 0.15s ease, background 0.15s ease;
+            touch-action: manipulation;
         }
 
         .trivia-opt:hover:not(:disabled) {
@@ -657,21 +626,12 @@
             background: rgba(30, 41, 59, 0.96);
         }
 
-        .trivia-opt.ok {
-            background: #059669;
-            border-color: #6ee7b7;
-            font-weight: 700;
-        }
-
-        .trivia-opt.bad {
-            background: #be123c;
-            border-color: #fda4af;
-            font-weight: 700;
-        }
+        .trivia-opt.ok { background: #059669; border-color: #6ee7b7; font-weight: 700; }
+        .trivia-opt.bad { background: #be123c; border-color: #fda4af; font-weight: 700; }
 
         .feedback {
-            margin-top: 16px;
-            padding: 14px 18px;
+            margin-top: 14px;
+            padding: 12px 16px;
             border-radius: 14px;
             background: rgba(245, 196, 81, 0.12);
             border: 1px solid var(--gold);
@@ -681,15 +641,15 @@
         /* 4. Ahorcado */
         .hangman-layout {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
             align-items: center;
         }
 
         .snowman-box {
             background: rgba(5, 11, 22, .82);
             border-radius: 20px;
-            padding: 16px;
+            padding: 14px;
             text-align: center;
             border: 1px solid var(--border-cyan);
         }
@@ -698,92 +658,76 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
-            margin: 16px 0;
-            font-size: 1.9rem;
+            gap: 6px;
+            margin: 14px 0;
+            font-size: clamp(1.4rem, 5vw, 1.9rem);
             font-weight: 800;
         }
 
         .hm-slot {
-            width: 36px;
+            width: 30px;
             border-bottom: 3px solid var(--cyan);
             text-align: center;
-            min-height: 44px;
+            min-height: 40px;
         }
 
         .hm-keyboard {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
-            margin-top: 18px;
+            gap: 6px;
+            margin-top: 16px;
         }
 
         .hm-key {
-            width: 44px;
-            height: 46px;
-            border-radius: 12px;
+            width: 38px;
+            height: 44px;
+            border-radius: 10px;
             border: 1px solid rgba(148, 163, 184, 0.45);
             background: #132238;
             color: #fff;
             font-weight: 800;
-            font-size: 1.02rem;
+            font-size: 0.98rem;
             cursor: pointer;
-            transition: all 0.15s ease;
+            touch-action: manipulation;
         }
 
-        .hm-key:hover {
-            border-color: var(--cyan);
-        }
-
-        .hm-key.ok {
-            background: #059669;
-            border-color: #6ee7b7;
-        }
-
-        .hm-key.bad {
-            background: #881337;
-            opacity: .5;
-        }
+        .hm-key.ok { background: #059669; border-color: #6ee7b7; }
+        .hm-key.bad { background: #881337; opacity: .5; }
 
         /* 5. Tres en raya */
         .ttt-score {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            max-width: 380px;
-            margin: 0 auto 14px;
+            gap: 8px;
+            max-width: 360px;
+            margin: 0 auto 12px;
             text-align: center;
         }
 
-        .ttt-score>div {
+        .ttt-score > div {
             background: rgba(5, 11, 22, .85);
-            padding: 12px;
-            border-radius: 16px;
+            padding: 10px;
+            border-radius: 14px;
             border: 1px solid var(--border-cyan);
         }
 
         .ttt-board {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            max-width: 340px;
-            margin: 0 auto 16px;
+            gap: 10px;
+            max-width: 320px;
+            margin: 0 auto 14px;
         }
 
         .ttt-cell {
-            height: 98px;
-            border-radius: 20px;
+            aspect-ratio: 1 / 1;
+            border-radius: 18px;
             border: 1px solid rgba(56, 189, 248, 0.4);
             background: rgba(5, 11, 22, .88);
-            font-size: 2.8rem;
+            font-size: clamp(2.1rem, 8vw, 2.8rem);
             cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .ttt-cell:hover {
-            border-color: var(--gold);
-            box-shadow: 0 0 14px var(--gold-glow);
+            touch-action: manipulation;
         }
 
         .ttt-cell.win {
@@ -795,7 +739,7 @@
         .ws-layout {
             display: grid;
             grid-template-columns: 1fr 2fr;
-            gap: 20px;
+            gap: 18px;
             align-items: start;
         }
 
@@ -813,10 +757,11 @@
         }
 
         .ws-list li {
-            padding: 10px 12px;
+            padding: 9px 10px;
             border-radius: 12px;
             background: rgba(5, 11, 22, .82);
             font-weight: 700;
+            font-size: 0.9rem;
             border: 1px solid rgba(255, 255, 255, 0.12);
         }
 
@@ -829,14 +774,17 @@
         .ws-grid {
             display: grid;
             grid-template-columns: repeat(8, 1fr);
-            gap: 6px;
-            max-width: 460px;
+            gap: 5px;
+            max-width: 440px;
             margin: 0 auto;
             touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
 
         .ws-cell {
-            aspect-ratio: 1/1;
+            aspect-ratio: 1 / 1;
             border-radius: 10px;
             background: #132238;
             border: 1px solid rgba(148, 163, 184, 0.4);
@@ -844,154 +792,64 @@
             align-items: center;
             justify-content: center;
             font-weight: 800;
-            font-size: 1.05rem;
+            font-size: clamp(0.95rem, 3.5vw, 1.1rem);
             cursor: pointer;
+            touch-action: none;
             user-select: none;
+            -webkit-user-select: none;
         }
 
         .ws-cell.selected {
             background: var(--gold);
             color: #0f172a;
+            border-color: var(--gold-soft);
         }
 
         .ws-cell.found {
             background: #059669;
+            color: #ffffff;
             border-color: #6ee7b7;
         }
 
         .game-banner {
             text-align: center;
-            margin-top: 14px;
+            margin-top: 12px;
             font-weight: 800;
             color: var(--gold-soft);
             min-height: 26px;
-            font-size: 1.06rem;
-        }
-
-        /* Sopa de letras: selección compatible con móviles */
-        .ws-grid {
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-touch-callout: none;
-        }
-
-        .ws-cell {
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
-            cursor: pointer;
-        }
-
-        .ws-grid {
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-touch-callout: none;
-        }
-
-        .ws-cell {
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
-            cursor: pointer;
-        }
-
-        .ws-cell.selected {
-            background: #e6bd65;
-            color: #202020;
-        }
-
-        .ws-cell.found {
-            background: #78b98b;
-            color: #fff;
+            font-size: 1.04rem;
         }
 
         footer {
             text-align: center;
             color: var(--muted);
-            font-size: .95rem;
-            padding: 14px 0 28px;
+            font-size: .9rem;
+            padding: 12px 0 28px;
         }
 
         @media (max-width: 640px) {
-            .top-nav-inner {
-                justify-content: center;
-            }
-
-            .container {
-                padding-top: 138px;
-            }
-
-            .lights-string {
-                top: 96px;
-            }
-
-            header,
-            .card {
-                padding: 24px 16px;
-            }
+            .top-nav-inner { justify-content: center; }
+            .container { padding-top: 128px; }
+            .lights-string { top: 88px; }
+            header, .card { padding: 22px 14px; border-radius: 22px; }
+            .tabs { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media print {
-            body {
-                background: #fff !important;
-                color: #0f172a !important;
-            }
-
-            body::before,
-            .top-nav,
-            #bg-canvas,
-            .lights-string,
-            .actions-row,
-            #games-section {
-                display: none !important;
-            }
-
-            .container {
-                padding-top: 20px;
-            }
-
-            header,
-            .card {
-                background: #fff !important;
-                border: 2px solid #d99b1e !important;
-                box-shadow: none !important;
-            }
-
-            header::before,
-            .card::before {
-                display: none;
-            }
-
-            h1 {
-                -webkit-text-fill-color: #b45309 !important;
-                background: none !important;
-                animation: none;
-            }
-
-            .subtitle,
-            .message-copy p,
-            footer {
-                color: #334155 !important;
-            }
-
-            .section-header h2,
-            .time-label,
-            .signature-line {
-                color: #92400e !important;
-            }
-
-            .time-val {
-                color: #0f172a !important;
-                text-shadow: none;
-            }
+            body { background: #fff !important; color: #0f172a !important; }
+            body::before, .top-nav, #bg-canvas, .lights-string, .actions-row, #games-section { display: none !important; }
+            .container { padding-top: 20px; }
+            header, .card { background: #fff !important; border: 2px solid #d99b1e !important; box-shadow: none !important; }
+            header::before, .card::before { display: none; }
+            h1 { -webkit-text-fill-color: #b45309 !important; background: none !important; animation: none; }
+            .subtitle, .message-copy p, footer { color: #334155 !important; }
+            .section-header h2, .time-label, .signature-line { color: #92400e !important; }
+            .time-val { color: #0f172a !important; text-shadow: none; }
         }
     </style>
 </head>
 
 <body>
-    <!-- Barra de navegación limpia y fija -->
     <nav class="top-nav" aria-label="Accesos rápidos">
         <div class="top-nav-inner">
             <a class="nav-brand" href="#inicio">SYNERGIA S.A.</a>
@@ -1015,14 +873,10 @@
                 alegría, paz y grandes momentos.</p>
 
             <div class="countdown-grid" aria-label="Cuenta regresiva para Año Nuevo 2027">
-                <div class="time-box"><span class="time-val" id="days">00</span><span class="time-label">Días</span>
-                </div>
-                <div class="time-box"><span class="time-val" id="hours">00</span><span class="time-label">Horas</span>
-                </div>
-                <div class="time-box"><span class="time-val" id="minutes">00</span><span class="time-label">Min</span>
-                </div>
-                <div class="time-box"><span class="time-val" id="seconds">00</span><span class="time-label">Seg</span>
-                </div>
+                <div class="time-box"><span class="time-val" id="days">00</span><span class="time-label">Días</span></div>
+                <div class="time-box"><span class="time-val" id="hours">00</span><span class="time-label">Horas</span></div>
+                <div class="time-box"><span class="time-val" id="minutes">00</span><span class="time-label">Min</span></div>
+                <div class="time-box"><span class="time-val" id="seconds">00</span><span class="time-label">Seg</span></div>
             </div>
 
             <div class="actions-row">
@@ -1037,62 +891,22 @@
                 <div class="section-header">
                     <h2>🌟 El Valor de Estar Juntos</h2>
                 </div>
-                <p>La Navidad es mucho más que una celebración; es una
-                    oportunidad para detenernos por un momento, mirar el
-                    camino recorrido y recordar aquello que verdaderamente da
-                    sentido a nuestras vidas: la familia, el amor, la unión y las
-                    personas que nos acompañan en cada etapa de nuestro
-                    camino.</p>
-                <p>Es tiempo de reencontrarnos, de compartir una mesa, de
-                    disfrutar de un abrazo sincero y de crear recuerdos que
-                    permanezcan en nuestros corazones. Es también una ocasión
-                    para agradecer por las experiencias vividas, por los desafíos
-                    superados y por cada oportunidad que nos permitió aprender,
-                    crecer y seguir adelante.
-                </p>
-
-                <p>En estas fechas tan especiales, queremos recordar que detrás
-                    de cada proyecto, cada esfuerzo y cada logro existen personas
-                    con sueños, familias que inspiran y seres queridos que nos
-                    brindan fortaleza para continuar.</p>
-                <p>A todos quienes forman parte de nuestra historia, gracias por
-                    su confianza, por su compromiso y por permitirnos compartir
-                    un año más de crecimiento y experiencias.</p>
-                <p>Deseamos que esta Navidad llegue a cada hogar con paz,
-                    alegría y esperanza; que no falten los motivos para sonreír,
-                    que los abrazos sean sinceros y que el amor de la familia sea
-                    siempre el regalo más valioso.</p>
+                <p>La Navidad es mucho más que una celebración; es una oportunidad para detenernos por un momento, mirar el camino recorrido y recordar aquello que verdaderamente da sentido a nuestras vidas: la familia, el amor, la unión y las personas que nos acompañan en cada etapa de nuestro camino.</p>
+                <p>Es tiempo de reencontrarnos, de compartir una mesa, de disfrutar de un abrazo sincero y de crear recuerdos que permanezcan en nuestros corazones. Es también una ocasión para agradecer por las experiencias vividas, por los desafíos superados y por cada oportunidad que nos permitió aprender, crecer y seguir adelante.</p>
+                <p>En estas fechas tan especiales, queremos recordar que detrás de cada proyecto, cada esfuerzo y cada logro existen personas con sueños, familias que inspiran y seres queridos que nos brindan fortaleza para continuar.</p>
+                <p>A todos quienes forman parte de nuestra historia, gracias por su confianza, por su compromiso y por permitirnos compartir un año más de crecimiento y experiencias.</p>
+                <p>Deseamos que esta Navidad llegue a cada hogar con paz, alegría y esperanza; que no falten los motivos para sonreír, que los abrazos sean sinceros y que el amor de la familia sea siempre el regalo más valioso.</p>
             </section>
 
             <section class="card message-copy">
                 <div class="section-header">
                     <h2>🌟 Nuevos Sueños y Oportunidades</h2>
                 </div>
-                <p>Deseamos que esta Navidad llegue a cada hogar con paz,
-                    alegría y esperanza; que no falten los motivos para sonreír,
-                    que los abrazos sean sinceros y que el amor de la familia sea
-                    siempre el regalo más valioso.</p>
-                <p>Es el momento de renovar nuestros sueños, establecer nuevos propósitos
-                    y continuar construyendo aquello en lo que creemos. Que cada desafío se
-                    convierta en una oportunidad, cada esfuerzo nos acerque a nuestras
-                    metas y cada paso esté acompañado de confianza, perseverancia y
-                    esperanza.</p>
-                <p>En SYNERGIA S.A. creemos que el verdadero crecimiento no se mide
-                    únicamente por los objetivos alcanzados, sino también por las relaciones
-                    que construimos, la confianza que cultivamos y el impacto positivo que
-                    dejamos en las personas que nos rodean.</p>
-                <p>Por ello, renovamos nuestro compromiso de seguir trabajando con
-                    responsabilidad, innovación y dedicación, valorando a cada persona que
-                    forma parte de nuestro camino: accionistas, clientes, proveedores,
-                    colaboradores y aliados estratégicos.</p>
-                <p>A ustedes y a sus familias les deseamos un año lleno de salud, bienestar,
-                    prosperidad y nuevas oportunidades. Que nunca falten los sueños por
-                    cumplir, los proyectos por realizar y las personas con quienes compartir
-                    cada alegría.
-                </p>
-                <p class="signature-line">CON LOS MEJORES DESEOS,
-                    ¡FELIZ NAVIDAD Y PRÓSPERO AÑO NUEVO!
-                </p>
+                <p>Es el momento de renovar nuestros sueños, establecer nuevos propósitos y continuar construyendo aquello en lo que creemos. Que cada desafío se convierta en una oportunidad, cada esfuerzo nos acerque a nuestras metas y cada paso esté acompañado de confianza, perseverancia y esperanza.</p>
+                <p>En SYNERGIA S.A. creemos que el verdadero crecimiento no se mide únicamente por los objetivos alcanzados, sino también por las relaciones que construimos, la confianza que cultivamos y el impacto positivo que dejamos en las personas que nos rodean.</p>
+                <p>Por ello, renovamos nuestro compromiso de seguir trabajando con responsabilidad, innovación y dedicación, valorando a cada persona que forma parte de nuestro camino: accionistas, clientes, proveedores, colaboradores y aliados estratégicos.</p>
+                <p>A ustedes y a sus familias les deseamos un año lleno de salud, bienestar, prosperidad y nuevas oportunidades. Que nunca falten los sueños por cumplir, los proyectos por realizar y las personas con quienes compartir cada alegría.</p>
+                <p class="signature-line">CON LOS MEJORES DESEOS, ¡FELIZ NAVIDAD Y PRÓSPERO AÑO NUEVO!</p>
                 <p class="signature-line">SYNERGIA S.A.</p>
             </section>
         </div>
@@ -1102,8 +916,7 @@
                 <h2>🌟 Generador de Deseos y Propósitos 2027</h2>
                 <p>Descubre una frase inspiradora para el nuevo año.</p>
             </div>
-            <div class="wish-box" id="wish-text">"Haz clic en el botón de abajo y descubre tu deseo especial para el
-                2027."</div>
+            <div class="wish-box" id="wish-text">"Haz clic en el botón de abajo y descubre tu deseo especial para el 2027."</div>
             <div class="actions-row">
                 <button class="btn btn-green" id="wish-btn" type="button">✨ Generar Nuevo Deseo</button>
                 <button class="btn btn-ghost" id="copy-wish-btn" type="button">📋 Copiar Deseo</button>
@@ -1193,7 +1006,7 @@
                 </div>
                 <div class="hangman-layout">
                     <div class="snowman-box">
-                        <svg viewBox="0 0 220 220" width="200" height="200" aria-label="Muñeco de nieve">
+                        <svg viewBox="0 0 220 220" width="190" height="190" aria-label="Muñeco de nieve">
                             <ellipse cx="110" cy="200" rx="85" ry="12" fill="#e2e8f0" opacity=".3" />
                             <circle id="sm-part-1" cx="110" cy="158" r="38" fill="#f8fafc" style="display:none" />
                             <circle id="sm-part-2" cx="110" cy="105" r="28" fill="#f8fafc" style="display:none" />
@@ -1246,6 +1059,9 @@
                 <div class="ws-layout">
                     <ul class="ws-list" id="ws-word-list"></ul>
                     <div>
+                        <p style="text-align:center; font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
+                            Arrastra el dedo o el mouse en línea recta sobre las letras.
+                        </p>
                         <div class="ws-grid" id="ws-grid"></div>
                         <div class="game-banner hidden" id="ws-win">🎉 ¡Encontraste todas las palabras!</div>
                     </div>
@@ -1285,7 +1101,7 @@
         });
         document.getElementById('print-btn').addEventListener('click', () => window.print());
 
-        /* Copiar texto con fallback para file:// */
+        /* Copiar texto con fallback */
         async function copyText(text, btn) {
             const prev = btn.textContent;
             let ok = false;
@@ -1453,9 +1269,10 @@
                 const item = document.createElement('button');
                 item.type = 'button'; item.className = 'catch-item'; item.textContent = isGift ? '🎁' : '🪨';
                 item.setAttribute('aria-label', isGift ? 'Regalo (+10)' : 'Carbón (-5)');
-                item.style.left = `${Math.random() * Math.max(10, catchBoard.clientWidth - 76)}px`;
-                item.style.top = `${Math.random() * Math.max(10, catchBoard.clientHeight - 76)}px`;
-                item.addEventListener('click', () => {
+                item.style.left = `${Math.random() * Math.max(10, catchBoard.clientWidth - 70)}px`;
+                item.style.top = `${Math.random() * Math.max(10, catchBoard.clientHeight - 70)}px`;
+                item.addEventListener('pointerdown', (e) => {
+                    e.preventDefault();
                     score = Math.max(0, score + (isGift ? 10 : -5));
                     document.getElementById('catch-score').textContent = String(score);
                     playTone(isGift ? 820 : 240, 0.08);
@@ -1689,241 +1506,166 @@
             document.getElementById('ttt-mode-ai').className = 'btn btn-ghost'; resetTic();
         });
 
-        /* Juego 6: Sopa de letras */
+        /* Juego 6: Sopa de letras (100% compatible con móvil y escritorio) */
         const wsWords = ['PAZ', 'AMOR', 'NIEVE', 'LUZ', 'ARBOL', 'RENO'];
         let wsGrid = [], wsFound = new Set(), wsSelecting = false, wsStart = null, wsCells = [];
-        window.addEventListener('pointerup', () => {
-            if (!wsSelecting) return;
-            wsSelecting = false;
+        const wsGridEl = document.getElementById('ws-grid');
+
+        function getCellAtPoint(x, y) {
+            const element = document.elementFromPoint(x, y);
+            const cell = element?.closest('.ws-cell');
+            if (!cell || !wsGridEl.contains(cell)) return null;
+            return { r: Number(cell.dataset.r), c: Number(cell.dataset.c) };
+        }
+
+        function highlightWs(r1, c1, r2, c2) {
+            wsGridEl.querySelectorAll('.ws-cell.selected').forEach((c) => c.classList.remove('selected'));
+            wsCells = [];
+            const dr = r2 - r1;
+            const dc = c2 - c1;
+            const steps = Math.max(Math.abs(dr), Math.abs(dc));
+            if (steps === 0 || dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc)) {
+                for (let k = 0; k <= steps; k++) {
+                    wsCells.push({ r: r1 + Math.sign(dr) * k, c: c1 + Math.sign(dc) * k });
+                }
+            }
+            wsCells.forEach((p) => {
+                wsGridEl.querySelector(`.ws-cell[data-r="${p.r}"][data-c="${p.c}"]`)?.classList.add('selected');
+            });
+        }
+
+        function checkWsWord() {
             const word = wsCells.map((p) => wsGrid[p.r][p.c]).join('');
             const rev = word.split('').reverse().join('');
             const match = wsWords.find((w) => !wsFound.has(w) && (w === word || w === rev));
             if (match) {
                 wsFound.add(match);
                 wsCells.forEach((p) => {
-                    const cell = document.querySelector(`.ws-cell[data-r="${p.r}"][data-c="${p.c}"]`);
-                    cell?.classList.remove('selected'); cell?.classList.add('found');
+                    const cell = wsGridEl.querySelector(`.ws-cell[data-r="${p.r}"][data-c="${p.c}"]`);
+                    cell?.classList.remove('selected');
+                    cell?.classList.add('found');
                 });
                 document.getElementById('ws-found-count').textContent = String(wsFound.size);
-                renderWsList(); playTone(800, 0.12);
-                if (wsFound.size === wsWords.length) { document.getElementById('ws-win').classList.remove('hidden'); launchFirework(); }
+                renderWsList();
+                playTone(800, 0.12);
+                if (wsFound.size === wsWords.length) {
+                    document.getElementById('ws-win').classList.remove('hidden');
+                    launchFirework();
+                }
             } else {
-                document.querySelectorAll('.ws-cell.selected').forEach((c) => c.classList.remove('selected'));
+                wsGridEl.querySelectorAll('.ws-cell.selected').forEach((c) => c.classList.remove('selected'));
             }
             wsCells = [];
-        });
+        }
+
+        function renderWsList() {
+            const ul = document.getElementById('ws-word-list');
+            ul.innerHTML = '';
+            wsWords.forEach((w) => {
+                const li = document.createElement('li');
+                li.textContent = wsFound.has(w) ? `✅ ${w}` : `• ${w}`;
+                if (wsFound.has(w)) li.classList.add('found');
+                ul.appendChild(li);
+            });
+        }
 
         function initWordSearch() {
             wsFound.clear();
             wsSelecting = false;
             wsStart = null;
-
+            wsCells = [];
             document.getElementById('ws-found-count').textContent = '0';
             document.getElementById('ws-win').classList.add('hidden');
 
             const dirs = [[0, 1], [1, 0], [1, 1], [0, -1]];
-
             let allPlaced = false;
 
-            for (let attempt = 0; attempt < 20 && !allPlaced; attempt++) {
+            for (let attempt = 0; attempt < 25 && !allPlaced; attempt++) {
                 wsGrid = Array.from({ length: 8 }, () => Array(8).fill(''));
                 allPlaced = true;
-
                 for (const word of wsWords) {
                     let placed = false;
-
                     for (let t = 0; t < 180; t++) {
                         const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
-
                         const r0 = Math.floor(Math.random() * 8);
                         const c0 = Math.floor(Math.random() * 8);
-
                         const r1 = r0 + dr * (word.length - 1);
                         const c1 = c0 + dc * (word.length - 1);
-
                         if (r1 < 0 || r1 >= 8 || c1 < 0 || c1 >= 8) continue;
-
-                        if ([...word].some((ch, k) =>
-                            wsGrid[r0 + dr * k][c0 + dc * k] &&
-                            wsGrid[r0 + dr * k][c0 + dc * k] !== ch
-                        )) continue;
-
-                        [...word].forEach((ch, k) => {
-                            wsGrid[r0 + dr * k][c0 + dc * k] = ch;
-                        });
-
+                        if ([...word].some((ch, k) => wsGrid[r0 + dr * k][c0 + dc * k] && wsGrid[r0 + dr * k][c0 + dc * k] !== ch)) continue;
+                        [...word].forEach((ch, k) => { wsGrid[r0 + dr * k][c0 + dc * k] = ch; });
                         placed = true;
                         break;
                     }
-
-                    if (!placed) {
-                        allPlaced = false;
-                        break;
-                    }
+                    if (!placed) { allPlaced = false; break; }
                 }
             }
 
             const abc = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
-
             for (let r = 0; r < 8; r++) {
                 for (let c = 0; c < 8; c++) {
-                    if (!wsGrid[r][c]) {
-                        wsGrid[r][c] = abc[Math.floor(Math.random() * abc.length)];
-                    }
+                    if (!wsGrid[r][c]) wsGrid[r][c] = abc[Math.floor(Math.random() * abc.length)];
                 }
             }
 
             renderWsList();
-
-            const grid = document.getElementById('ws-grid');
-            grid.innerHTML = '';
-
+            wsGridEl.innerHTML = '';
             for (let r = 0; r < 8; r++) {
                 for (let c = 0; c < 8; c++) {
                     const div = document.createElement('div');
-
                     div.className = 'ws-cell';
                     div.textContent = wsGrid[r][c];
                     div.dataset.r = String(r);
                     div.dataset.c = String(c);
-
-                    grid.appendChild(div);
+                    wsGridEl.appendChild(div);
                 }
             }
-          }
+        }
 
-            // Detectar la celda que está debajo del dedo o mouse
-            function getCellAtPoint(x, y) {
-                const element = document.elementFromPoint(x, y);
-                const cell = element?.closest('.ws-cell');
+        wsGridEl.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            const cell = getCellAtPoint(e.clientX, e.clientY);
+            if (!cell) return;
+            e.preventDefault();
+            wsSelecting = true;
+            wsStart = cell;
+            highlightWs(cell.r, cell.c, cell.r, cell.c);
+        });
 
-                if (!cell || !grid.contains(cell)) return null;
+        wsGridEl.addEventListener('pointermove', (e) => {
+            if (!wsSelecting || !wsStart) return;
+            e.preventDefault();
+            const cell = getCellAtPoint(e.clientX, e.clientY);
+            if (!cell) return;
+            highlightWs(wsStart.r, wsStart.c, cell.r, cell.c);
+        });
 
-                return {
-                    r: Number(cell.dataset.r),
-                    c: Number(cell.dataset.c)
-                };
-            }
+        function finishWsSelection() {
+            if (!wsSelecting) return;
+            checkWsWord();
+            wsSelecting = false;
+            wsStart = null;
+        }
 
-            // Comenzar selección
-            grid.onpointerdown = function (e) {
-                const cell = getCellAtPoint(e.clientX, e.clientY);
+        window.addEventListener('pointerup', finishWsSelection);
+        window.addEventListener('pointercancel', () => {
+            wsSelecting = false;
+            wsStart = null;
+            wsGridEl.querySelectorAll('.ws-cell.selected').forEach((c) => c.classList.remove('selected'));
+            wsCells = [];
+        });
+        wsGridEl.addEventListener('contextmenu', (e) => e.preventDefault());
+        document.getElementById('ws-reset-btn').addEventListener('click', initWordSearch);
 
-                if (!cell || e.button !== 0 && e.pointerType === 'mouse') return;
-
-                e.preventDefault();
-
-                wsSelecting = true;
-                wsStart = cell;
-
-                grid.setPointerCapture(e.pointerId);
-
-                highlightWs(cell.r, cell.c, cell.r, cell.c);
-            };
-
-            // Arrastrar
-            grid.onpointermove = function (e) {
-                if (!wsSelecting || !wsStart) return;
-
-                e.preventDefault();
-
-                const cell = getCellAtPoint(e.clientX, e.clientY);
-
-                if (!cell) return;
-
-                highlightWs(
-                    wsStart.r,
-                    wsStart.c,
-                    cell.r,
-                    cell.c
-                );
-            };
-
-            // Finalizar y comprobar palabra
-            function finishSelection(e) {
-                if (!wsSelecting || !wsStart) return;
-
-                const cell = getCellAtPoint(e.clientX, e.clientY);
-
-                if (cell) {
-                    highlightWs(
-                        wsStart.r,
-                        wsStart.c,
-                        cell.r,
-                        cell.c
-                    );
-
-                    checkWsWord();
-                }
-
-                wsSelecting = false;
-                wsStart = null;
-            }
-
-            grid.onpointerup = finishSelection;
-
-            grid.onpointercancel = function () {
-                wsSelecting = false;
-                wsStart = null;
-                document.querySelectorAll('.ws-cell.selected')
-                    .forEach(c => c.classList.remove('selected'));
-            };
-
-            grid.oncontextmenu = e => e.preventDefault();
-
-
-
-
-            function highlightWs(r1, c1, r2, c2) {
-                document.querySelectorAll('.ws-cell.selected')
-                    .forEach(c => c.classList.remove('selected'));
-
-                wsCells = [];
-
-                const dr = r2 - r1;
-                const dc = c2 - c1;
-
-                const steps = Math.max(Math.abs(dr), Math.abs(dc));
-
-                // Solo permitir horizontal, vertical y diagonal
-                if (steps === 0 || dr === 0 || dc === 0 ||
-                    Math.abs(dr) === Math.abs(dc)) {
-
-                    for (let k = 0; k <= steps; k++) {
-                        wsCells.push({
-                            r: r1 + Math.sign(dr) * k,
-                            c: c1 + Math.sign(dc) * k
-                        });
-                    }
-                }
-
-                wsCells.forEach(p => {
-                    document.querySelector(
-                        `.ws-cell[data-r="${p.r}"][data-c="${p.c}"]`
-                    )?.classList.add('selected');
-                });
-            }
-
-            function renderWsList() {
-                const ul = document.getElementById('ws-word-list'); ul.innerHTML = '';
-                wsWords.forEach((w) => {
-                    const li = document.createElement('li');
-                    li.textContent = wsFound.has(w) ? `✅ ${w}` : `• ${w}`;
-                    if (wsFound.has(w)) li.classList.add('found');
-                    ul.appendChild(li);
-                });
-            }
-            document.getElementById('ws-reset-btn').addEventListener('click', initWordSearch);
-
-            /* Inicialización única */
-            window.addEventListener('DOMContentLoaded', () => {
-                animateCanvas();
-                initMemoryGame();
-                initTrivia();
-                initHangman();
-                resetTic();
-                initWordSearch();
-            });
+        /* Inicialización única */
+        window.addEventListener('DOMContentLoaded', () => {
+            animateCanvas();
+            initMemoryGame();
+            initTrivia();
+            initHangman();
+            resetTic();
+            initWordSearch();
+        });
     </script>
 </body>
 
